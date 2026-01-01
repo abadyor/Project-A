@@ -1,0 +1,15 @@
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.Accounting.Application.csproj.AssemblyReference.cache
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.Accounting.Application.GeneratedMSBuildEditorConfig.editorconfig
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.Accounting.Application.AssemblyInfoInputs.cache
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.Accounting.Application.AssemblyInfo.cs
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.Accounting.Application.csproj.CoreCompileInputs.cache
+E:\Anas Sert Company\AnasSert.Accounting.Application\bin\Debug\net9.0\AnasSert.Accounting.Application.deps.json
+E:\Anas Sert Company\AnasSert.Accounting.Application\bin\Debug\net9.0\AnasSert.Accounting.Application.dll
+E:\Anas Sert Company\AnasSert.Accounting.Application\bin\Debug\net9.0\AnasSert.Accounting.Application.pdb
+E:\Anas Sert Company\AnasSert.Accounting.Application\bin\Debug\net9.0\AnasSert.Accounting.Domain.dll
+E:\Anas Sert Company\AnasSert.Accounting.Application\bin\Debug\net9.0\AnasSert.Accounting.Domain.pdb
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.67E2251D.Up2Date
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.Accounting.Application.dll
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\refint\AnasSert.Accounting.Application.dll
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\AnasSert.Accounting.Application.pdb
+E:\Anas Sert Company\AnasSert.Accounting.Application\obj\Debug\net9.0\ref\AnasSert.Accounting.Application.dll
