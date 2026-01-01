@@ -13,6 +13,7 @@ namespace AnasSert.Accounting.Domain.Entities
     public class Company : BaseEntity
     {
         public string CompanyName { get; set; } = string.Empty;
+        public string CompanyNameAR { get; set; } = string.Empty;
         public string? CompanyNameEN { get; set; }
         public string TaxNumber { get; set; } = string.Empty;
         public string? CommercialRegister { get; set; }

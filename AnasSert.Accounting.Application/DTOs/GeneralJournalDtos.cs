@@ -27,17 +27,7 @@ namespace AnasSert.Accounting.Application.DTOs
     }
 
 
-    public class EntryDetailDto
-    {
-        public int Id { get; set; }
-        public int AccountId { get; set; }
-        public string AccountName { get; set; } = string.Empty;
-        public decimal DebitAmount { get; set; }
-        public decimal CreditAmount { get; set; }
-        public string? Description { get; set; }
-        public int? ProjectId { get; set; }
-        public int? CostCenterId { get; set; }
-    }
+
 
     public class CreateGeneralJournalDto
     {
@@ -50,15 +40,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public List<CreateEntryDetailDto> EntryDetails { get; set; } = new();
     }
 
-    public class CreateEntryDetailDto
-    {
-        public int AccountId { get; set; }
-        public decimal DebitAmount { get; set; }
-        public decimal CreditAmount { get; set; }
-        public string? Description { get; set; }
-        public int? ProjectId { get; set; }
-        public int? CostCenterId { get; set; }
-    }
+
 
     public class UpdateGeneralJournalDto : CreateGeneralJournalDto { }
 

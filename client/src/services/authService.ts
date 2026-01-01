@@ -22,6 +22,7 @@ export interface User {
     isActive: boolean;
     lastLoginDate?: string;
     roles: Role[];
+    permissions?: Permission[];
     companyIds: number[];
 }
 
@@ -62,14 +63,14 @@ class AuthService {
     login = async (request: LoginRequest): Promise<LoginResponse> => {
         const response = await api.post<LoginResponse>(`${this.endpoint}/login`, request);
         const { token } = response.data;
-        
+
         // Store token
         localStorage.setItem('token', token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
-        
+
         // Set default authorization header
         api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-        
+
         return response.data;
     };
 

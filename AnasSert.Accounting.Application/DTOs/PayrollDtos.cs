@@ -9,6 +9,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public int Id { get; set; }
         public int EmployeeId { get; set; }
         public string? EmployeeName { get; set; }
+        public int PayrollPeriodId { get; set; }
         public DateTime PayrollDate { get; set; }
         public decimal BasicSalary { get; set; }
         public decimal Allowances { get; set; }
@@ -22,6 +23,7 @@ namespace AnasSert.Accounting.Application.DTOs
     public class CreatePayrollDto
     {
         public int EmployeeId { get; set; }
+        public int PayrollPeriodId { get; set; }
         public DateTime PayrollDate { get; set; }
         public decimal BasicSalary { get; set; }
         public decimal Allowances { get; set; }

@@ -1,5 +1,6 @@
 using AnasSert.Accounting.Application.DTOs;
-using AnasSert.Accounting.Application.Services;
+using AnasSert.Accounting.Application.Interfaces;
+using AnasSert.Accounting.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,80 +9,52 @@ namespace AnasSert.Accounting.API.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
-    public class UsersController : ControllerBase
+    public class UsersController : BaseController<User, UserDto, CreateUserDto, UpdateUserDto>
     {
-        private readonly IAuthenticationService _authService;
+        private readonly IAsyncRepository<UserRole> _userRoleRepository;
+        private readonly IAsyncRepository<Role> _roleRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UsersController(IAuthenticationService authService)
+        public UsersController(
+            IGenericService<User, UserDto, CreateUserDto, UpdateUserDto> service,
+            IAsyncRepository<UserRole> userRoleRepository,
+            IAsyncRepository<Role> roleRepository,
+            IUnitOfWork unitOfWork) : base(service)
         {
-            _authService = authService;
+            _userRoleRepository = userRoleRepository;
+            _roleRepository = roleRepository;
+            _unitOfWork = unitOfWork;
         }
 
-        [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<UserDto>>> GetAllUsers()
+        [HttpPost("{userId}/roles/{roleId}")]
+        public async Task<IActionResult> AssignRole(int userId, int roleId)
         {
-            // Note: This would need to be implemented in AuthenticationService
-            // For now, returning empty list
-            return Ok(new List<UserDto>());
-        }
+            var user = await _service.GetByIdAsync(userId);
+            if (user == null) return NotFound("User not found");
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<UserDto>> GetUserById(int id)
-        {
-            // Note: This would need to be implemented in AuthenticationService
-            return NotFound();
-        }
+            var role = await _roleRepository.GetByIdAsync(roleId);
+            if (role == null) return NotFound("Role not found");
 
-        [HttpPost]
-        public async Task<ActionResult<UserDto>> CreateUser(CreateUserDto request)
-        {
-            try
+            // Check if user already has this role
+            var existingUserRole = (await _userRoleRepository.ListAllAsync())
+                .FirstOrDefault(ur => ur.UserId == userId && ur.RoleId == roleId && !ur.IsDeleted);
+
+            if (existingUserRole != null)
+                return BadRequest("User already has this role");
+
+            var userRole = new UserRole
             {
-                // Use register method for now
-                var registerRequest = new RegisterRequestDto
-                {
-                    Username = request.Username,
-                    Email = request.Email,
-                    Password = request.Password,
-                    FirstName = request.FirstName,
-                    LastName = request.LastName,
-                    PhoneNumber = request.PhoneNumber
-                };
-                var result = await _authService.RegisterAsync(registerRequest);
-                return Ok(result);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-        }
+                UserId = userId,
+                RoleId = roleId,
+                IsActive = true,
+                AssignedDate = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow
+            };
 
-        [HttpPut("{id}")]
-        public async Task<ActionResult> UpdateUser(int id, UpdateUserDto request)
-        {
-            // Note: This would need to be implemented in AuthenticationService
-            return BadRequest(new { message = "Not implemented yet" });
-        }
+            _userRoleRepository.Add(userRole);
+            await _unitOfWork.SaveChangesAsync();
 
-        [HttpDelete("{id}")]
-        public async Task<ActionResult> DeleteUser(int id)
-        {
-            // Note: This would need to be implemented in AuthenticationService
-            return BadRequest(new { message = "Not implemented yet" });
-        }
-
-        [HttpPost("{id}/assign-roles")]
-        public async Task<ActionResult> AssignRoles(int id, [FromBody] List<int> roleIds)
-        {
-            // Note: This would need to be implemented in AuthenticationService
-            return BadRequest(new { message = "Not implemented yet" });
-        }
-
-        [HttpPost("{id}/assign-companies")]
-        public async Task<ActionResult> AssignCompanies(int id, [FromBody] List<int> companyIds)
-        {
-            // Note: This would need to be implemented in AuthenticationService
-            return BadRequest(new { message = "Not implemented yet" });
+            return Ok(new { message = "Role assigned successfully" });
         }
     }
 }

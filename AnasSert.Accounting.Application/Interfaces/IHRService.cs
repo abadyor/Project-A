@@ -13,6 +13,7 @@ namespace AnasSert.Accounting.Application.Interfaces
         Task<EmployeeAttendanceDto?> GetAttendanceByIdAsync(int id);
         Task<IReadOnlyList<EmployeeAttendanceDto>> GetAttendancesByEmployeeAsync(int employeeId);
         Task<IReadOnlyList<EmployeeAttendanceDto>> GetAttendancesByDateRangeAsync(DateTime startDate, DateTime endDate);
+        Task<IReadOnlyList<EmployeeAttendanceDto>> GetAttendanceReportAsync(int? employeeId, DateTime? startDate, DateTime? endDate);
         Task<EmployeeAttendanceDto> CreateAttendanceAsync(CreateEmployeeAttendanceDto dto);
         Task UpdateAttendanceAsync(int id, UpdateEmployeeAttendanceDto dto);
         Task DeleteAttendanceAsync(int id);
@@ -25,6 +26,8 @@ namespace AnasSert.Accounting.Application.Interfaces
         Task<LeaveRequestDto> CreateLeaveRequestAsync(CreateLeaveRequestDto dto);
         Task ApproveLeaveRequestAsync(int id, ApproveLeaveRequestDto dto);
         Task RejectLeaveRequestAsync(int id, RejectLeaveRequestDto dto);
+        Task UpdateLeaveRequestAsync(int id, UpdateLeaveRequestDto dto);
+        Task DeleteLeaveRequestAsync(int id);
         Task<EmployeeAcknowledgeDto> AcknowledgeLeaveRequestAsync(int id, EmployeeAcknowledgeDto dto);
 
         // Leave Balance methods
@@ -38,6 +41,8 @@ namespace AnasSert.Accounting.Application.Interfaces
         Task<PayrollComponentDto> CreatePayrollComponentAsync(CreatePayrollComponentDto dto);
         Task UpdatePayrollComponentAsync(int id, UpdatePayrollComponentDto dto);
         Task DeletePayrollComponentAsync(int id);
+        Task<IReadOnlyList<PayrollComponentDto>> GetActivePayrollComponentsAsync();
+        Task<IReadOnlyList<PayrollComponentDto>> GetPayrollComponentsByTypeAsync(string componentType);
 
         // Payroll Entry methods
         Task<IReadOnlyList<PayrollEntryDto>> GetAllPayrollEntriesAsync();

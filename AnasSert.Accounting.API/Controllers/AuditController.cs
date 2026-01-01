@@ -1,5 +1,6 @@
 using AnasSert.Accounting.Application.DTOs;
 using AnasSert.Accounting.Application.Interfaces;
+using AnasSert.Accounting.Application.Services;
 using AnasSert.Accounting.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,13 +14,16 @@ namespace AnasSert.Accounting.API.Controllers
     {
         private readonly IGenericService<AuditEntry, AuditEntryDto, CreateAuditEntryDto, UpdateAuditEntryDto> _auditService;
         private readonly IGenericService<AuditReport, AuditReportDto, CreateAuditReportDto, UpdateAuditReportDto> _reportService;
+        private readonly IAuditService _auditLogService;
 
         public AuditController(
             IGenericService<AuditEntry, AuditEntryDto, CreateAuditEntryDto, UpdateAuditEntryDto> auditService,
-            IGenericService<AuditReport, AuditReportDto, CreateAuditReportDto, UpdateAuditReportDto> reportService)
+            IGenericService<AuditReport, AuditReportDto, CreateAuditReportDto, UpdateAuditReportDto> reportService,
+            IAuditService auditLogService)
         {
             _auditService = auditService;
             _reportService = reportService;
+            _auditLogService = auditLogService;
         }
 
         [HttpGet("entries")]
@@ -217,6 +221,38 @@ namespace AnasSert.Accounting.API.Controllers
                 };
 
                 return Ok(summary);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // Audit Logs endpoints
+        [HttpGet("logs")]
+        public async Task<ActionResult<IReadOnlyList<AuditLogDto>>> GetAuditLogs([FromQuery] AuditLogFilterDto filter)
+        {
+            try
+            {
+                var logs = await _auditLogService.GetAuditLogsAsync(filter);
+                return Ok(logs);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("logs/{id}")]
+        public async Task<ActionResult<AuditLogDto>> GetAuditLog(int id)
+        {
+            try
+            {
+                var log = await _auditLogService.GetAuditLogByIdAsync(id);
+                if (log == null)
+                    return NotFound("Audit log not found");
+
+                return Ok(log);
             }
             catch (Exception ex)
             {

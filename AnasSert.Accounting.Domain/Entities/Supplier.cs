@@ -15,6 +15,7 @@ namespace AnasSert.Accounting.Domain.Entities
     {
         public string SupplierCode { get; set; } = string.Empty;
         public string SupplierName { get; set; } = string.Empty;
+        public string SupplierNameAR { get; set; } = string.Empty;
         public SupplierType SupplierType { get; set; }
         public string? TaxNumber { get; set; }
         public string? TaxCardNumber { get; set; }

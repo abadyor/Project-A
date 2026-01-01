@@ -33,6 +33,7 @@ namespace AnasSert.Accounting.Domain.Entities
         
         public DateTime InvoiceDate { get; set; }
         public DateTime DueDate { get; set; }
+        public DateTime? PaymentDate { get; set; }
         
         public decimal TotalAmount { get; set; }
         public decimal TaxAmount { get; set; } = 0;

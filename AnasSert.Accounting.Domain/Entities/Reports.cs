@@ -13,7 +13,9 @@ namespace AnasSert.Accounting.Domain.Entities
         Tax,
         Inventory,
         Assets,
-        Payroll
+        Payroll,
+        HR,
+        Banking
     }
 
     public enum ReportType
@@ -21,7 +23,8 @@ namespace AnasSert.Accounting.Domain.Entities
         Summary,
         Detail,
         Analysis,
-        Comparison
+        Comparison,
+        Financial
     }
 
     public enum ParameterType

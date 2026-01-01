@@ -16,12 +16,12 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
 
         public async Task<IReadOnlyList<T>> RawSqlQueryAsync<T>(string sql, params object[] parameters) where T : class
         {
-            return await _dbContext.Set<T>().FromSqlRaw(sql, parameters).ToListAsync();
+            return await _dbContext.Database.SqlQueryRaw<T>(sql, parameters).ToListAsync();
         }
 
         public async Task<T?> RawSqlFirstOrDefaultAsync<T>(string sql, params object[] parameters) where T : class
         {
-            var results = await _dbContext.Set<T>().FromSqlRaw(sql, parameters).ToListAsync();
+            var results = await _dbContext.Database.SqlQueryRaw<T>(sql, parameters).ToListAsync();
             return results.FirstOrDefault();
         }
     }

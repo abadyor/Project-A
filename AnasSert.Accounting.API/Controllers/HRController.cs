@@ -20,61 +20,8 @@ namespace AnasSert.Accounting.API.Controllers
             _hrService = hrService;
         }
 
-        #region Employee Attendance Endpoints
-
-        [HttpGet("attendance")]
-        public async Task<ActionResult<IReadOnlyList<EmployeeAttendanceDto>>> GetAllAttendances()
-        {
-            var attendances = await _hrService.GetAllAttendancesAsync();
-            return Ok(attendances);
-        }
-
-        [HttpGet("attendance/{id}")]
-        public async Task<ActionResult<EmployeeAttendanceDto>> GetAttendanceById(int id)
-        {
-            var attendance = await _hrService.GetAttendanceByIdAsync(id);
-            if (attendance == null)
-                return NotFound();
-
-            return Ok(attendance);
-        }
-
-        [HttpGet("employees/{employeeId}/attendance")]
-        public async Task<ActionResult<IReadOnlyList<EmployeeAttendanceDto>>> GetAttendancesByEmployee(int employeeId)
-        {
-            var attendances = await _hrService.GetAttendancesByEmployeeAsync(employeeId);
-            return Ok(attendances);
-        }
-
-        [HttpGet("attendance/date-range")]
-        public async Task<ActionResult<IReadOnlyList<EmployeeAttendanceDto>>> GetAttendancesByDateRange(
-            [FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
-        {
-            var attendances = await _hrService.GetAttendancesByDateRangeAsync(startDate, endDate);
-            return Ok(attendances);
-        }
-
-        [HttpPost("attendance")]
-        public async Task<ActionResult<EmployeeAttendanceDto>> CreateAttendance(CreateEmployeeAttendanceDto dto)
-        {
-            var attendance = await _hrService.CreateAttendanceAsync(dto);
-            return CreatedAtAction(nameof(GetAttendanceById), new { id = attendance.Id }, attendance);
-        }
-
-        [HttpPut("attendance/{id}")]
-        public async Task<IActionResult> UpdateAttendance(int id, UpdateEmployeeAttendanceDto dto)
-        {
-            await _hrService.UpdateAttendanceAsync(id, dto);
-            return NoContent();
-        }
-
-        [HttpDelete("attendance/{id}")]
-        public async Task<IActionResult> DeleteAttendance(int id)
-        {
-            await _hrService.DeleteAttendanceAsync(id);
-            return NoContent();
-        }
-
+        #region Employee Attendance Endpoints (Moved to EmployeeAttendanceController)
+        // Note: Attendance endpoints have been moved to EmployeeAttendanceController to avoid route conflicts
         #endregion
 
         #region Leave Request Endpoints
@@ -131,6 +78,19 @@ namespace AnasSert.Accounting.API.Controllers
             return NoContent();
         }
 
+        [HttpPut("leave-requests/{id}")]
+        public async Task<IActionResult> UpdateLeaveRequest(int id, UpdateLeaveRequestDto dto)
+        {
+            await _hrService.UpdateLeaveRequestAsync(id, dto);
+            return NoContent();
+        }
+
+        [HttpDelete("leave-requests/{id}")]
+        public async Task<IActionResult> DeleteLeaveRequest(int id)
+        {
+            await _hrService.DeleteLeaveRequestAsync(id);
+            return NoContent();
+        }
         [HttpPost("leave-requests/{id}/acknowledge")]
         public async Task<IActionResult> AcknowledgeLeaveRequest(int id, EmployeeAcknowledgeDto dto)
         {
@@ -191,11 +151,18 @@ namespace AnasSert.Accounting.API.Controllers
             return NoContent();
         }
 
-        [HttpDelete("payroll-components/{id}")]
-        public async Task<IActionResult> DeletePayrollComponent(int id)
+        [HttpGet("payroll-components/active")]
+        public async Task<ActionResult<IReadOnlyList<PayrollComponentDto>>> GetActivePayrollComponents()
         {
-            await _hrService.DeletePayrollComponentAsync(id);
-            return NoContent();
+            var components = await _hrService.GetActivePayrollComponentsAsync();
+            return Ok(components);
+        }
+
+        [HttpGet("payroll-components/type/{componentType}")]
+        public async Task<ActionResult<IReadOnlyList<PayrollComponentDto>>> GetPayrollComponentsByType(string componentType)
+        {
+            var components = await _hrService.GetPayrollComponentsByTypeAsync(componentType);
+            return Ok(components);
         }
 
         #endregion

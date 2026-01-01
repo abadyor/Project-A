@@ -7,6 +7,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public int Id { get; set; }
         public string CostCenterCode { get; set; } = string.Empty;
         public string CostCenterName { get; set; } = string.Empty;
+        public string CostCenterNameAR { get; set; } = string.Empty;
         public CostCenterType Type { get; set; }
         public int? ParentCostCenterId { get; set; }
         public int? ManagerId { get; set; }
@@ -19,6 +20,7 @@ namespace AnasSert.Accounting.Application.DTOs
     {
         public string CostCenterCode { get; set; } = string.Empty;
         public string CostCenterName { get; set; } = string.Empty;
+        public string CostCenterNameAR { get; set; } = string.Empty;
         public CostCenterType Type { get; set; }
         public int? ParentCostCenterId { get; set; }
         public int? ManagerId { get; set; }

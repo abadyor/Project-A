@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 using AnasSert.Accounting.Domain.Entities;
 
 namespace AnasSert.Accounting.Application.DTOs
@@ -133,7 +134,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public int Id { get; set; }
         public SecurityEventType EventType { get; set; }
         public SecuritySeverity Severity { get; set; } = SecuritySeverity.Information;
-        public string? UserId { get; set; }
+        public int? UserId { get; set; }
         public string? UserName { get; set; }
         public int? CompanyId { get; set; }
         public string? CompanyName { get; set; }
@@ -159,18 +160,31 @@ namespace AnasSert.Accounting.Application.DTOs
 
     public class CreateSecurityEventDto
     {
-        public SecurityEventType EventType { get; set; }
-        public SecuritySeverity Severity { get; set; } = SecuritySeverity.Information;
-        public string? UserId { get; set; }
+        [JsonPropertyName("eventType")]
+        public string EventType { get; set; } = string.Empty; // Changed from SecurityEventType to string
+        [JsonPropertyName("severity")]
+        public string Severity { get; set; } = "Information"; // Changed from SecuritySeverity to string
+        [JsonPropertyName("userId")]
+        public int? UserId { get; set; }
+        [JsonPropertyName("companyId")]
         public int? CompanyId { get; set; }
+        [JsonPropertyName("ipAddress")]
         public string IPAddress { get; set; } = string.Empty;
+        [JsonPropertyName("userAgent")]
         public string? UserAgent { get; set; }
+        [JsonPropertyName("sessionId")]
         public string? SessionId { get; set; }
+        [JsonPropertyName("description")]
         public string Description { get; set; } = string.Empty;
+        [JsonPropertyName("details")]
         public string? Details { get; set; }
+        [JsonPropertyName("riskScore")]
         public int RiskScore { get; set; } = 0;
+        [JsonPropertyName("isBlocked")]
         public bool IsBlocked { get; set; } = false;
+        [JsonPropertyName("blockReason")]
         public string? BlockReason { get; set; }
+        [JsonPropertyName("correlationId")]
         public string? CorrelationId { get; set; }
     }
 
@@ -417,8 +431,8 @@ namespace AnasSert.Accounting.Application.DTOs
         public int WarningEventsToday { get; set; }
         public int ErrorEventsToday { get; set; }
         public int ActiveBlockedIPs { get; set; }
-        public Dictionary<SecurityEventType, int> EventsByType { get; set; } = new Dictionary<SecurityEventType, int>();
-        public Dictionary<SecuritySeverity, int> EventsBySeverity { get; set; } = new Dictionary<SecuritySeverity, int>();
+        public Dictionary<string, int> EventsByType { get; set; } = new Dictionary<string, int>();
+        public Dictionary<string, int> EventsBySeverity { get; set; } = new Dictionary<string, int>();
         public List<RecentSecurityEventDto> RecentEvents { get; set; } = new List<RecentSecurityEventDto>();
     }
 

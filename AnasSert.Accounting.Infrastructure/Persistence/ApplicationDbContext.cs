@@ -55,6 +55,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
         public DbSet<UserRole> UserRoles { get; set; }
         public DbSet<Permission> Permissions { get; set; }
         public DbSet<RolePermission> RolePermissions { get; set; }
+        public DbSet<UserPermission> UserPermissions { get; set; }
         public DbSet<UserCompany> UserCompanies { get; set; }
 
         // Audit Trail
@@ -102,6 +103,17 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
         public DbSet<BankIntegrationLog> BankIntegrationLogs { get; set; }
         public DbSet<BankApiConfiguration> BankApiConfigurations { get; set; }
 
+        // SP Result DTOs (Keyless Entities)
+        public DbSet<TrialBalanceSPResultDto> TrialBalanceResults { get; set; }
+        public DbSet<BalanceSheetSPResultDto> BalanceSheetResults { get; set; }
+        public DbSet<IncomeStatementSPResultDto> IncomeStatementResults { get; set; }
+        public DbSet<AgingSPResultDto> AgingResults { get; set; }
+        public DbSet<TaxReportSPResultDto> TaxReportResults { get; set; }
+        public DbSet<GeneralLedgerSPResultDto> GeneralLedgerResults { get; set; }
+        public DbSet<SalesByCustomerSPResultDto> SalesByCustomerResults { get; set; }
+        public DbSet<InventoryMovementSPResultDto> InventoryMovementResults { get; set; }
+        public DbSet<CashFlowSPResultDto> CashFlowResults { get; set; }
+
         // Security & Audit Enhancements
         public DbSet<AuditEntry> AuditEntries { get; set; }
         public DbSet<AuditConfiguration> AuditConfigurations { get; set; }
@@ -115,7 +127,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-            
+
             // Apply all configurations in this assembly
             builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
@@ -126,6 +138,17 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
             builder.Entity<RevenueByProjectReportDto>().HasNoKey();
             builder.Entity<SlowMovingInventoryReportDto>().HasNoKey();
 
+            // Register SP Result DTOs as Keyless Entities
+            builder.Entity<TrialBalanceSPResultDto>().HasNoKey();
+            builder.Entity<BalanceSheetSPResultDto>().HasNoKey();
+            builder.Entity<IncomeStatementSPResultDto>().HasNoKey();
+            builder.Entity<AgingSPResultDto>().HasNoKey();
+            builder.Entity<TaxReportSPResultDto>().HasNoKey();
+            builder.Entity<GeneralLedgerSPResultDto>().HasNoKey();
+            builder.Entity<SalesByCustomerSPResultDto>().HasNoKey();
+            builder.Entity<InventoryMovementSPResultDto>().HasNoKey();
+            builder.Entity<CashFlowSPResultDto>().HasNoKey();
+
             // Global Query Filter for Soft Delete
             foreach (var entityType in builder.Model.GetEntityTypes())
             {
@@ -134,7 +157,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
                     builder.Entity(entityType.ClrType).HasQueryFilter(ConvertFilterExpression(entityType.ClrType));
                 }
             }
-            
+
             // Decimal Precision
             foreach (var property in builder.Model.GetEntityTypes()
                 .SelectMany(t => t.GetProperties())

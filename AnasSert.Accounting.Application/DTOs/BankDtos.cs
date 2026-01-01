@@ -9,6 +9,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public int Id { get; set; }
         public string AccountNumber { get; set; } = string.Empty;
         public string BankName { get; set; } = string.Empty;
+        public string BankNameAR { get; set; } = string.Empty;
         public string? BranchName { get; set; }
         public BankAccountType AccountType { get; set; }
         public string CurrencyCode { get; set; } = "LYD";
@@ -24,6 +25,7 @@ namespace AnasSert.Accounting.Application.DTOs
     {
         public string AccountNumber { get; set; } = string.Empty;
         public string BankName { get; set; } = string.Empty;
+        public string BankNameAR { get; set; } = string.Empty;
         public string? BranchName { get; set; }
         public BankAccountType AccountType { get; set; }
         public string CurrencyCode { get; set; } = "LYD";

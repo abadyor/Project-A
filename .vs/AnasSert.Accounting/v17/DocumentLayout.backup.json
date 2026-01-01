@@ -3,6 +3,81 @@
   "WorkspaceRootPath": "E:\\Anas Sert Company\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\payrollcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\payrollcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\dbexecutor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\dbexecutor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\efrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\efrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\configurations\\configurations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\configurations\\configurations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{894726BC-D6F3-43BE-B627-0393EB0ECAC0}|AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj|e:\\anas sert company\\anassert.accounting.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894726BC-D6F3-43BE-B627-0393EB0ECAC0}|AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj|solutionrelative:anassert.accounting.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\seed\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\seed\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\services\\hrservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\hrservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\services\\advancedreportsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\advancedreportsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\services\\employeeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\employeeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{894726BC-D6F3-43BE-B627-0393EB0ECAC0}|AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj|e:\\anas sert company\\anassert.accounting.domain\\entities\\payroll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894726BC-D6F3-43BE-B627-0393EB0ECAC0}|AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj|solutionrelative:anassert.accounting.domain\\entities\\payroll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\services\\inventoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\inventoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -23,10 +98,6 @@
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\paymentbatchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\payrollcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\payrollcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\leaverequestscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\leaverequestscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -43,24 +114,12 @@
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\employeeattendancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\services\\hrservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\hrservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\interfaces\\iasyncrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\interfaces\\iasyncrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\specifications\\attendancespecifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\specifications\\attendancespecifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\bankaccountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -79,20 +138,12 @@
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\employeescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\paymentorderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\paymentorderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\supplierinvoicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\supplierinvoicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\fixedassetscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -123,20 +174,8 @@
       "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\customerinvoiceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|solutionrelative:anassert.accounting.application\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\efrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\efrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\controllers\\permissionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\controllers\\permissionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B38EDD8F-D6F3-4535-A221-E0961D6F3592}|AnasSert.Accounting.Application\\AnasSert.Accounting.Application.csproj|e:\\anas sert company\\anassert.accounting.application\\dtos\\reportdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -151,16 +190,8 @@
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{894726BC-D6F3-43BE-B627-0393EB0ECAC0}|AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj|e:\\anas sert company\\anassert.accounting.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{894726BC-D6F3-43BE-B627-0393EB0ECAC0}|AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj|solutionrelative:anassert.accounting.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|solutionrelative:anassert.accounting.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|e:\\anas sert company\\anassert.accounting.infrastructure\\persistence\\configurations\\configurations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CB802E18-8C7F-411A-A254-D804836FD665}|AnasSert.Accounting.Infrastructure\\AnasSert.Accounting.Infrastructure.csproj|solutionrelative:anassert.accounting.infrastructure\\persistence\\configurations\\configurations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C43005FB-6738-496E-9B9D-99856834043D}|AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj|e:\\anas sert company\\anassert.accounting.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -246,7 +277,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -258,41 +289,64 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AssetsInventoryController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAtwCoAAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T07:51:42.742Z",
+              "DocumentIndex": 0,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAANcTAAAAAAAAAAAhwOcTAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-12-27T09:47:28.584Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DbSeeder.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\DbSeeder.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\DbSeeder.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\DbSeeder.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Infrastructure\\Persistence\\DbSeeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T22:41:58.281Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "PerformanceReviewController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
-              "ViewState": "AgIAAIcAAAAAAAAAAIAywJMAAAAwAAAAAAAAAA==",
+              "Title": "PayrollController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAWwJAAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:11:27.55Z",
+              "WhenOpened": "2025-12-25T15:11:54.89Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "InventoryService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\InventoryService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\InventoryService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\InventoryService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\InventoryService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAoAAAAhAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "InventoryController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAWwCYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T03:40:24.446Z",
+              "WhenOpened": "2025-12-25T08:03:11.457Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ReportService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\ReportService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\ReportService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\ReportService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\ReportService.cs",
+              "ViewState": "AgIAALYAAAAAAAAAAAAhwLoAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T04:45:23.23Z",
               "EditorCaption": ""
             },
             {
@@ -302,450 +356,92 @@
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "SecurityController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
-              "ViewState": "AgIAAIwAAAAAAAAAAAAswJsAAAA1AAAAAAAAAA==",
+              "Title": "DbExecutor.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\DbExecutor.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\DbExecutor.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\DbExecutor.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Infrastructure\\Persistence\\DbExecutor.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAqwA0AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:08:03.448Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "PaymentBatchController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAWwGQAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:11:19.926Z",
+              "WhenOpened": "2025-12-25T22:42:01.406Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "PayrollController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PayrollController.cs",
-              "ViewState": "AgIAAJIAAAAAAAAAAAAWwJ8AAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:11:54.89Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "BankIntegrationController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
-              "ViewState": "AgIAAHoAAAAAAAAAAIAywIcAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:05:40.903Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "LeaveRequestsController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
-              "ViewState": "AgIAAGcAAAAAAAAAAAD4v3MAAABcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:09:47.945Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "BankReconciliationController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAWwCwAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:11:09.482Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "EmployeeAttendanceController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAD4v0EAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T15:05:52.185Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "AttendanceSpecifications.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
-              "ViewState": "AgIAAFQAAAAAAAAAAAAYwF8AAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T14:14:31.988Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "HRService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\HRService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\HRService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\HRService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\HRService.cs",
-              "ViewState": "AgIAACsBAAAAAAAAAAD4vzoBAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T13:51:54.848Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "IAsyncRepository.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAA0wC8AAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-18T03:12:10.238Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "EmployeesController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAjwBQAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:03:17.69Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "DependencyInjection.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DependencyInjection.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\DependencyInjection.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DependencyInjection.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\DependencyInjection.cs",
-              "ViewState": "AgIAADkAAAAAAAAAAAAWwFcAAAAKAQAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-18T05:29:05.952Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "GeneralJournalsController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAWwBQAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:03:29.974Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "BankAccountsController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAWwBIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:03:35.638Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Program.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Program.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Program.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Program.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Program.cs",
-              "ViewState": "AgIAAHIAAAAAAAAAAAAAAHcAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-18T03:13:51.514Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "InventoryController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\InventoryController.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAWwBQAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:03:11.457Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "CustomerInvoicesController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAWwBQAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T22:46:13.818Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "PaymentOrdersController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAArwBQAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:03:05.383Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "SupplierInvoicesController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAArwBQAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:02:54.793Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "HRController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\HRController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\HRController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\HRController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\HRController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:02:47.307Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "FixedAssetsController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAIwAoAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T08:02:32.113Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "PaymentInvoicingService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
-              "ViewState": "AgIAAHIAAAAAAAAAAAAWwH0AAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T07:47:03.368Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "SupplierService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\SupplierService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\SupplierService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\SupplierService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\SupplierService.cs",
-              "ViewState": "AgIAAFsAAAAAAAAAAAAcwGMAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T07:33:32.566Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "CurrencyService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAWwBoAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-25T07:32:42.274Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "MiscellaneousServices.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
-              "ViewState": "AgIAAOoAAAAAAAAAAAAWwPcAAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T23:37:31.728Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "CustomerInvoiceService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T23:34:41.376Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "PaymentOrderService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAAADQAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T03:39:51.627Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "ReportService.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\ReportService.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\ReportService.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\ReportService.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\ReportService.cs",
-              "ViewState": "AgIAAMkEAAAAAAAAAAAqwNIEAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T04:45:23.23Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "User.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\User.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\User.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\User.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Domain\\Entities\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T04:38:05.002Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "ReportDtos.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
-              "ViewState": "AgIAABIBAAAAAAAAAIAywB4BAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T04:45:44.188Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
-              "RelativeToolTip": "AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAIA7wBoAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-18T03:12:41.775Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
               "Title": "EfRepository.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\EfRepository.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\EfRepository.cs",
               "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\EfRepository.cs",
               "RelativeToolTip": "AnasSert.Accounting.Infrastructure\\Persistence\\EfRepository.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAiwBkAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAABkAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-18T04:49:46.784Z"
+              "WhenOpened": "2025-12-18T04:49:46.784Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "PermissionsController.cs",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
-              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABoAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\DependencyInjection.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DependencyInjection.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\DependencyInjection.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAWwBMAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T04:55:04.784Z"
+              "WhenOpened": "2025-12-18T05:29:05.952Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.json",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\appsettings.json",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.json",
-              "RelativeToolTip": "AnasSert.Accounting.API\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-12-19T18:10:01.173Z"
+              "DocumentIndex": 7,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\UnitOfWork.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\UnitOfWork.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Infrastructure\\Persistence\\UnitOfWork.cs",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAnwLQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T19:59:54.096Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 11,
+              "Title": "DataSeeder.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\Seed\\DataSeeder.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\Seed\\DataSeeder.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\Seed\\DataSeeder.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Infrastructure\\Persistence\\Seed\\DataSeeder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T22:41:10.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "EmployeeService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\EmployeeService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\EmployeeService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\EmployeeService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\EmployeeService.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAD4v2AAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T19:36:59.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "BaseEntity.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Common\\BaseEntity.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Common\\BaseEntity.cs",
               "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Common\\BaseEntity.cs",
               "RelativeToolTip": "AnasSert.Accounting.Domain\\Common\\BaseEntity.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAA1wAYAAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAxwAYAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-18T03:12:26.153Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "appsettings.Development.json",
-              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.Development.json",
-              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\appsettings.Development.json",
-              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.Development.json",
-              "RelativeToolTip": "AnasSert.Accounting.API\\appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-12-18T04:15:01.914Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 9,
               "Title": "Configurations.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\Configurations\\Configurations.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\Configurations\\Configurations.cs",
@@ -757,7 +453,427 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AdvancedReportsService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\AdvancedReportsService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\AdvancedReportsService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\AdvancedReportsService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\AdvancedReportsService.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAWwEYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T19:22:05.643Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Infrastructure\\Persistence\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAAAA8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T03:12:41.775Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Program.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Program.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Program.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Program.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAAAF4AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T03:13:51.514Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "HRService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\HRService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\HRService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\HRService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\HRService.cs",
+              "ViewState": "AgIAAM4AAAAAAAAAAAD4v90AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T13:51:54.848Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "HRController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\HRController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\HRController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\HRController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\HRController.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAWwFgAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:02:47.307Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Payroll.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\Payroll.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\Payroll.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\Payroll.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Domain\\Entities\\Payroll.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAWwBcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T19:32:37.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "InventoryService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\InventoryService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\InventoryService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\InventoryService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\InventoryService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T03:40:24.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PerformanceReviewController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PerformanceReviewController.cs",
+              "ViewState": "AgIAAIcAAAAAAAAAAIAywJMAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T15:11:27.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AssetsInventoryController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\AssetsInventoryController.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAtwCoAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T07:51:42.742Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "SecurityController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\SecurityController.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAswJsAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T15:08:03.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "PaymentBatchController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PaymentBatchController.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAWwGQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T15:11:19.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "BankIntegrationController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\BankIntegrationController.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAIAywIcAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T15:05:40.903Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "LeaveRequestsController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\LeaveRequestsController.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAD4v3MAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T15:09:47.945Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "BankReconciliationController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\BankReconciliationController.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAWwCwAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T15:11:09.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "EmployeeAttendanceController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\EmployeeAttendanceController.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAD4v0EAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T15:05:52.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "AttendanceSpecifications.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Specifications\\AttendanceSpecifications.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAYwF8AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T14:14:31.988Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "IAsyncRepository.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Interfaces\\IAsyncRepository.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAA0wC8AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T03:12:10.238Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "EmployeesController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\EmployeesController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAjwBQAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:03:17.69Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "GeneralJournalsController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\GeneralJournalsController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAWwBQAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:03:29.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "BankAccountsController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\BankAccountsController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAWwBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:03:35.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "CustomerInvoicesController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\CustomerInvoicesController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAWwBQAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T22:46:13.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "PaymentOrdersController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PaymentOrdersController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAArwBQAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:03:05.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "SupplierInvoicesController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\SupplierInvoicesController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAArwBQAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:02:54.793Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "FixedAssetsController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\FixedAssetsController.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAIwAoAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:02:32.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "PaymentInvoicingService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\PaymentInvoicingService.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAWwH0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T07:47:03.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "SupplierService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\SupplierService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\SupplierService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\SupplierService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\SupplierService.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAcwGMAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T07:33:32.566Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 40,
+              "Title": "CurrencyService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\CurrencyService.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAWwBoAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T07:32:42.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "MiscellaneousServices.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\MiscellaneousServices.cs",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAWwPcAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T23:37:31.728Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "CustomerInvoiceService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\CustomerInvoiceService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T23:34:41.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "PaymentOrderService.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\Services\\PaymentOrderService.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAADQAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T03:39:51.627Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "User.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\User.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\User.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\User.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Domain\\Entities\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T04:38:05.002Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "ReportDtos.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
+              "RelativeToolTip": "AnasSert.Accounting.Application\\DTOs\\ReportDtos.cs",
+              "ViewState": "AgIAABIBAAAAAAAAAIAywB4BAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T04:45:44.188Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "PermissionsController.cs",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
+              "RelativeToolTip": "AnasSert.Accounting.API\\Controllers\\PermissionsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T04:55:04.784Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.json",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\appsettings.json",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.json",
+              "RelativeToolTip": "AnasSert.Accounting.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-19T18:10:01.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "AnasSert.Accounting.API\\appsettings.Development.json",
+              "ToolTip": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\appsettings.Development.json",
+              "RelativeToolTip": "AnasSert.Accounting.API\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-18T04:15:01.914Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
               "Title": "launchSettings.json",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Properties\\launchSettings.json",
@@ -769,7 +885,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 49,
               "Title": "DependencyInjection.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\DependencyInjection.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\DependencyInjection.cs",
@@ -781,7 +897,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 50,
               "Title": "Class1.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Infrastructure\\Class1.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Infrastructure\\Class1.cs",
@@ -793,7 +909,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 51,
               "Title": "CostCenter.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\CostCenter.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\CostCenter.cs",
@@ -805,7 +921,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 58,
               "Title": "AccountDtos.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\DTOs\\AccountDtos.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\DTOs\\AccountDtos.cs",
@@ -817,7 +933,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 59,
               "Title": "AccountService.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\AccountService.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\AccountService.cs",
@@ -829,7 +945,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 53,
               "Title": "IGenericService.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Interfaces\\IGenericService.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Interfaces\\IGenericService.cs",
@@ -841,7 +957,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 52,
               "Title": "CompanyService.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CompanyService.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\CompanyService.cs",
@@ -853,7 +969,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 54,
               "Title": "CompaniesController.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\Controllers\\CompaniesController.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.API\\Controllers\\CompaniesController.cs",
@@ -865,7 +981,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 60,
               "Title": "BusinessPartner.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\BusinessPartner.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\BusinessPartner.cs",
@@ -877,7 +993,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 61,
               "Title": "JournalEntryService.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\JournalEntryService.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\JournalEntryService.cs",
@@ -889,7 +1005,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 62,
               "Title": "Account.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\Account.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\Account.cs",
@@ -901,7 +1017,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 63,
               "Title": "JournalEntry.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\JournalEntry.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\JournalEntry.cs",
@@ -913,7 +1029,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 55,
               "Title": "Company.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\Company.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\Company.cs",
@@ -925,7 +1041,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 64,
               "Title": "Invoice.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\Invoice.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\Invoice.cs",
@@ -937,7 +1053,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 66,
               "Title": "Currency.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\Entities\\Currency.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Domain\\Entities\\Currency.cs",
@@ -949,7 +1065,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 65,
               "Title": "BusinessPartnerService.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\BusinessPartnerService.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\BusinessPartnerService.cs",
@@ -961,7 +1077,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 56,
               "Title": "CostCenterService.cs",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.Application\\Services\\CostCenterService.cs",
               "RelativeDocumentMoniker": "AnasSert.Accounting.Application\\Services\\CostCenterService.cs",
@@ -973,7 +1089,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 57,
               "Title": "AnasSert.Accounting.API.csproj",
               "DocumentMoniker": "E:\\Anas Sert Company\\AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj",
               "RelativeDocumentMoniker": "AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj",
@@ -981,7 +1097,8 @@
               "RelativeToolTip": "AnasSert.Accounting.API\\AnasSert.Accounting.API.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-12-18T04:16:00.304Z"
+              "WhenOpened": "2025-12-18T04:16:00.304Z",
+              "EditorCaption": ""
             }
           ]
         }

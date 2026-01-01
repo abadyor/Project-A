@@ -47,6 +47,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public bool IsActive { get; set; }
         public DateTime? LastLoginDate { get; set; }
         public List<RoleDto> Roles { get; set; } = new List<RoleDto>();
+        public List<PermissionDto> Permissions { get; set; } = new List<PermissionDto>();
         public List<int> CompanyIds { get; set; } = new List<int>();
     }
 
@@ -59,6 +60,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public string LastName { get; set; } = string.Empty;
         public string? PhoneNumber { get; set; }
         public List<int> RoleIds { get; set; } = new List<int>();
+        public List<int> PermissionIds { get; set; } = new List<int>();
         public List<int> CompanyIds { get; set; } = new List<int>();
     }
 
@@ -70,6 +72,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public string? PhoneNumber { get; set; }
         public bool IsActive { get; set; }
         public List<int> RoleIds { get; set; } = new List<int>();
+        public List<int> PermissionIds { get; set; } = new List<int>();
         public List<int> CompanyIds { get; set; } = new List<int>();
     }
 
@@ -97,14 +100,19 @@ namespace AnasSert.Accounting.Application.DTOs
         public List<int> PermissionIds { get; set; } = new List<int>();
     }
 
+    public class UpdateRolePermissionsDto
+    {
+        public List<int> PermissionIds { get; set; } = new List<int>();
+    }
+
     // Permission DTOs
     public class PermissionDto
     {
         public int Id { get; set; }
         public string PermissionName { get; set; } = string.Empty;
         public string? Description { get; set; }
-        public ModuleType Module { get; set; }
-        public PermissionType PermissionType { get; set; }
+        public string Module { get; set; } = string.Empty; // Changed from ModuleType to string
+        public string PermissionType { get; set; } = string.Empty; // Changed from PermissionType to string
         public string? Resource { get; set; }
     }
 
@@ -112,8 +120,8 @@ namespace AnasSert.Accounting.Application.DTOs
     {
         public string PermissionName { get; set; } = string.Empty;
         public string? Description { get; set; }
-        public ModuleType Module { get; set; }
-        public PermissionType PermissionType { get; set; }
+        public string Module { get; set; } = string.Empty; // Changed from ModuleType to string
+        public string PermissionType { get; set; } = string.Empty; // Changed from PermissionType to string
         public string? Resource { get; set; }
     }
 
@@ -121,8 +129,8 @@ namespace AnasSert.Accounting.Application.DTOs
     {
         public string PermissionName { get; set; } = string.Empty;
         public string? Description { get; set; }
-        public ModuleType Module { get; set; }
-        public PermissionType PermissionType { get; set; }
+        public string Module { get; set; } = string.Empty; // Changed from ModuleType to string
+        public string PermissionType { get; set; } = string.Empty; // Changed from PermissionType to string
         public string? Resource { get; set; }
     }
 

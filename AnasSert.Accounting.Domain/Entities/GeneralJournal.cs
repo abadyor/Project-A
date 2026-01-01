@@ -38,7 +38,10 @@ namespace AnasSert.Accounting.Domain.Entities
         public string? ReferenceType { get; set; }
 
         public JournalStatus Status { get; set; } = JournalStatus.Draft;
-        public bool Posted => Status == JournalStatus.Posted;
+        
+        // Persisted to database
+        public bool Posted { get; set; } = false;
+        
         public string? PostedBy { get; set; }
         public DateTime? PostedDate { get; set; }
         public string? SubmittedBy { get; set; }

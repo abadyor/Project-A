@@ -3,6 +3,7 @@ using AnasSert.Accounting.Application.Interfaces;
 using AnasSert.Accounting.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq;
 using System.Security.Claims;
 
 namespace AnasSert.Accounting.API.Controllers
@@ -21,21 +22,29 @@ namespace AnasSert.Accounting.API.Controllers
             _attendanceService = attendanceService;
         }
 
-        [HttpPost("checkin/{employeeId}")]
-        public async Task<ActionResult<EmployeeAttendanceDto>> CheckIn(int employeeId)
+        // Override GetAll to avoid route conflict with HRController
+        [HttpGet]
+        public override async Task<ActionResult<IReadOnlyList<EmployeeAttendanceDto>>> GetAll()
+        {
+            return await base.GetAll();
+        }
+
+        [HttpGet("by-date")]
+        public async Task<ActionResult<IReadOnlyList<EmployeeAttendanceDto>>> GetByDate([FromQuery] DateTime date)
+        {
+            var attendances = await _attendanceService.GetAllAsync();
+            var filtered = attendances.Where(a => a.AttendanceDate.Date == date.Date).ToList();
+            return Ok(filtered);
+        }
+
+        [HttpPost("check-in")]
+        public async Task<ActionResult<EmployeeAttendanceDto>> CheckIn(CreateEmployeeAttendanceDto dto)
         {
             try
             {
                 var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? User.Identity?.Name ?? "System";
 
-                var checkInDto = new CreateEmployeeAttendanceDto
-                {
-                    EmployeeId = employeeId,
-                    CheckInTime = DateTime.UtcNow,
-                    AttendanceType = "Regular"
-                };
-
-                var result = await _attendanceService.CreateAsync(checkInDto, userId);
+                var result = await _attendanceService.CreateAsync(dto, userId);
                 return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (Exception ex)
@@ -44,7 +53,7 @@ namespace AnasSert.Accounting.API.Controllers
             }
         }
 
-        [HttpPut("checkout/{attendanceId}")]
+        [HttpPut("check-out/{attendanceId}")]
         public async Task<ActionResult<EmployeeAttendanceDto>> CheckOut(int attendanceId)
         {
             try
@@ -61,9 +70,8 @@ namespace AnasSert.Accounting.API.Controllers
                     CheckOutTime = DateTime.UtcNow
                 };
 
-                await _attendanceService.UpdateAsync(attendanceId, updateDto, userId);
-                return Ok();
-                return Ok();
+                var updatedAttendance = await _attendanceService.GetByIdAsync(attendanceId);
+                return Ok(updatedAttendance);
             }
             catch (Exception ex)
             {
@@ -86,6 +94,24 @@ namespace AnasSert.Accounting.API.Controllers
                     filteredAttendances = filteredAttendances.Where(a => a.AttendanceDate <= endDate.Value);
 
                 return Ok(filteredAttendances.ToList());
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("range")]
+        public async Task<ActionResult<IReadOnlyList<EmployeeAttendanceDto>>> GetByDateRange(DateTime startDate, DateTime endDate)
+        {
+            try
+            {
+                var attendances = await _attendanceService.GetAllAsync();
+                var filteredAttendances = attendances.Where(a =>
+                    a.AttendanceDate >= startDate &&
+                    a.AttendanceDate <= endDate).ToList();
+
+                return Ok(filteredAttendances);
             }
             catch (Exception ex)
             {

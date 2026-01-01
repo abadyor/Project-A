@@ -101,7 +101,7 @@ DELETE /api/ChartOfAccounts/{id}
 ### Backend Features
 - ✅ RESTful API
 - ✅ Entity Framework Core
-- ✅ SQL Server Database
+- ✅ SQL Server / MySQL Support
 - ✅ Repository Pattern
 - ✅ Dependency Injection
 - ✅ CORS Support
@@ -122,8 +122,37 @@ DELETE /api/ChartOfAccounts/{id}
 ## 📝 ملاحظات
 
 1. **Database**: تأكد من تحديث connection string في `appsettings.json`
-2. **CORS**: مفعل للسماح بالاتصال من Frontend
-3. **Swagger**: متوفر على `http://localhost:5202/swagger`
+2. **Database Provider**: يمكن اختيار SQL Server أو MySQL من خلال إعداد `DatabaseProvider`
+3. **CORS**: مفعل للسماح بالاتصال من Frontend
+4. **Swagger**: متوفر على `http://localhost:5202/swagger`
+
+## 🗄️ إعداد قاعدة البيانات
+
+### اختيار نوع قاعدة البيانات
+
+يمكنك الآن اختيار نوع قاعدة البيانات من خلال إعداد `DatabaseProvider` في `appsettings.json`:
+
+#### لـ SQL Server (افتراضي):
+```json
+{
+  "DatabaseProvider": "SqlServer",
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=.;Database=AnasSertAccountingDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+  }
+}
+```
+
+#### لـ MySQL:
+```json
+{
+  "DatabaseProvider": "MySql",
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost;Database=anas_sert_accounting;User=anas_user;Password=YourPassword;Port=3306;"
+  }
+}
+```
+
+**ملاحظة**: تأكد من تثبيت MySQL Server وإنشاء قاعدة البيانات قبل التبديل.
 
 ---
 

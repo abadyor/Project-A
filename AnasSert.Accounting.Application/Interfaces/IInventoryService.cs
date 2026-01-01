@@ -38,5 +38,12 @@ namespace AnasSert.Accounting.Application.Interfaces
         Task<IReadOnlyList<InventoryBatchDto>> GetSlowMovingBatchesAsync(int daysThreshold = 90);
         Task<decimal> GetTotalInventoryValueAsync();
         Task<Dictionary<string, decimal>> GetInventoryValueByCostMethodAsync();
+
+        // Inventory Item methods
+        Task<IReadOnlyList<InventoryItemDto>> GetAllItemsAsync();
+        Task<InventoryItemDto?> GetItemByIdAsync(int id);
+        Task<InventoryItemDto> CreateItemAsync(CreateInventoryItemDto dto);
+        Task UpdateItemAsync(int id, UpdateInventoryItemDto dto);
+        Task DeleteItemAsync(int id);
     }
 }

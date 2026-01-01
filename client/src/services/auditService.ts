@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import api from '../lib/axios';
 
 export interface AuditLog {
@@ -422,13 +424,14 @@ export interface AuditSummaryDto {
 }
 
 export interface SecurityDashboardDto {
-    totalEvents: number;
-    criticalEvents: number;
-    blockedIPs: number;
-    activeAlerts: number;
-    recentEvents: SecurityEventDto[];
-    topEventTypes: Record<string, number>;
-    riskScoreTrend: number[];
+    totalEventsToday: number;
+    criticalEventsToday: number;
+    warningEventsToday: number;
+    errorEventsToday: number;
+    activeBlockedIPs: number;
+    eventsByType: Record<string, number>;
+    eventsBySeverity: Record<string, number>;
+    recentEvents: RecentSecurityEventDto[];
 }
 
 export interface RecentSecurityEventDto {
@@ -437,8 +440,8 @@ export interface RecentSecurityEventDto {
     severity: string;
     description: string;
     eventTime: string;
-    user?: string;
-    ipAddress: string;
+    userId?: string;
+    userName?: string;
 }
 
 export interface DateRangeDto {
@@ -448,7 +451,7 @@ export interface DateRangeDto {
 
 // Legacy Audit Service (for backward compatibility)
 class LegacyAuditService {
-    private readonly endpoint = '/Audit';
+    private readonly endpoint = '/Security/audit-logs';
 
     getAll = async (filter?: AuditLogFilter): Promise<AuditLog[]> => {
         const params = new URLSearchParams();
@@ -461,7 +464,7 @@ class LegacyAuditService {
 
         const queryString = params.toString();
         const url = queryString ? `${this.endpoint}?${queryString}` : this.endpoint;
-        
+
         const response = await api.get<AuditLog[]>(url);
         return response.data;
     };
@@ -474,7 +477,7 @@ class LegacyAuditService {
 
 // Enhanced Audit Service
 class AuditService {
-    private readonly endpoint = '/Security/audit-entries';
+    private readonly endpoint = '/Audit/entries';
 
     async getAll(filter?: AuditLogFilter): Promise<AuditEntryDto[]> {
         const params = new URLSearchParams();
@@ -617,7 +620,7 @@ class AuditReportService {
 
 // Security Event Service
 class SecurityEventService {
-    private readonly endpoint = '/Security/security-events';
+    private readonly endpoint = '/Security/events';
 
     async getAll(): Promise<SecurityEventDto[]> {
         const response = await api.get<SecurityEventDto[]>(this.endpoint);
@@ -657,8 +660,8 @@ class SecurityEventService {
         return response.data;
     }
 
-    async getDashboard(): Promise<SecurityDashboardDto> {
-        const response = await api.get<SecurityDashboardDto>(`${this.endpoint}/dashboard`);
+    async getDashboard(): Promise<any> {
+        const response = await api.get<any>('/Security/dashboard');
         return response.data;
     }
 
@@ -673,7 +676,7 @@ class SecurityEventService {
 
 // Security Settings Service
 class SecuritySettingsService {
-    private readonly endpoint = '/Security/security-settings';
+    private readonly endpoint = '/Security/settings';
 
     async get(): Promise<SecuritySettingsDto> {
         const response = await api.get<SecuritySettingsDto>(this.endpoint);

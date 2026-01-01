@@ -42,7 +42,6 @@ namespace AnasSert.Accounting.API.Controllers
 
                 await _reconciliationService.UpdateAsync(reconciliationId, updateDto, userId);
                 return Ok();
-                return Ok();
             }
             catch (Exception ex)
             {

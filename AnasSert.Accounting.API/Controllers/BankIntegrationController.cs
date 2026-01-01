@@ -111,7 +111,6 @@ namespace AnasSert.Accounting.API.Controllers
 
                 await _integrationService.UpdateAsync(integrationId, updateDto, userId);
                 return Ok();
-                return Ok();
             }
             catch (Exception ex)
             {
@@ -132,7 +131,6 @@ namespace AnasSert.Accounting.API.Controllers
                 };
 
                 await _integrationService.UpdateAsync(integrationId, updateDto, userId);
-                return Ok();
                 return Ok();
             }
             catch (Exception ex)

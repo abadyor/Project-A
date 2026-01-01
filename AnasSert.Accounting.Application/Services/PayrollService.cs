@@ -45,6 +45,7 @@ namespace AnasSert.Accounting.Application.Services
             var entity = new Payroll
             {
                 EmployeeId = createDto.EmployeeId,
+                PayrollPeriodId = createDto.PayrollPeriodId,
                 PayrollDate = createDto.PayrollDate,
                 BasicSalary = createDto.BasicSalary,
                 Allowances = createDto.Allowances,
@@ -67,6 +68,7 @@ namespace AnasSert.Accounting.Application.Services
             if (entity != null)
             {
                 entity.EmployeeId = updateDto.EmployeeId;
+                entity.PayrollPeriodId = updateDto.PayrollPeriodId;
                 entity.PayrollDate = updateDto.PayrollDate;
                 entity.BasicSalary = updateDto.BasicSalary;
                 entity.Allowances = updateDto.Allowances;
@@ -97,6 +99,7 @@ namespace AnasSert.Accounting.Application.Services
             {
                 Id = e.Id,
                 EmployeeId = e.EmployeeId,
+                PayrollPeriodId = e.PayrollPeriodId,
                 PayrollDate = e.PayrollDate,
                 BasicSalary = e.BasicSalary,
                 Allowances = e.Allowances,

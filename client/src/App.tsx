@@ -33,6 +33,7 @@ import { useState } from 'react';
 import { SearchProvider, useSearch } from './context/SearchContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { PermissionGuard } from './components/PermissionGuard';
 
 const queryClient = new QueryClient();
 
@@ -50,7 +51,7 @@ function App() {
                 path="/*"
                 element={
                   <ProtectedRoute>
-                    <div className="flex h-screen bg-background text-foreground overflow-hidden" dir="rtl">
+                    <div className="flex h-screen overflow-hidden bg-background text-foreground" dir="rtl">
                       <AppContent isSidebarOpen={isSidebarOpen} setSidebarOpen={setSidebarOpen} />
                     </div>
                   </ProtectedRoute>
@@ -76,15 +77,15 @@ function AppContent({ isSidebarOpen, setSidebarOpen }: any) {
             bg-white border-l border-border flex flex-col transition-all duration-300 ease-in-out z-30
           `}>
         {/* Logo Section */}
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center justify-between p-6 border-b border-gray-100">
           {isSidebarOpen && (
-            <h1 className="text-xl font-bold bg-gradient-to-l from-blue-600 to-indigo-600 bg-clip-text text-transparent truncate">
+            <h1 className="text-xl font-bold text-transparent truncate bg-gradient-to-l from-blue-600 to-indigo-600 bg-clip-text">
               أنس سيرت للمحاسبة
             </h1>
           )}
           <button
             onClick={() => setSidebarOpen(!isSidebarOpen)}
-            className="p-2 hover:bg-accent rounded-lg text-gray-400 transition-colors"
+            className="p-2 text-gray-400 transition-colors rounded-lg hover:bg-accent"
           >
             {isSidebarOpen ? <ChevronLeft size={20} /> : <Menu size={20} />}
           </button>
@@ -92,45 +93,87 @@ function AppContent({ isSidebarOpen, setSidebarOpen }: any) {
 
         {/* Navigation */}
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-          <NavItem to="/" icon={<LayoutDashboard size={20} />} label="لوحة التحكم" isOpen={isSidebarOpen} />
-          <NavItem to="/companies" icon={<Building2 size={20} />} label="الشركات" isOpen={isSidebarOpen} />
-          <NavItem to="/projects" icon={<FolderKanban size={20} />} label="المشاريع" isOpen={isSidebarOpen} />
-          <NavItem to="/employees" icon={<UsersIcon size={20} />} label="الموظفين" isOpen={isSidebarOpen} />
-          <NavItem to="/master-data" icon={<Database size={20} />} label="البيانات الأساسية" isOpen={isSidebarOpen} />
+          <PermissionGuard module="Reports" permissionType="View">
+            <NavItem to="/" icon={<LayoutDashboard size={20} />} label="لوحة التحكم" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Companies" permissionType="View">
+            <NavItem to="/companies" icon={<Building2 size={20} />} label="الشركات" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Projects" permissionType="View">
+            <NavItem to="/projects" icon={<FolderKanban size={20} />} label="المشاريع" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Employees" permissionType="View">
+            <NavItem to="/employees" icon={<UsersIcon size={20} />} label="الموظفين" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="MasterData" permissionType="View">
+            <NavItem to="/master-data" icon={<Database size={20} />} label="البيانات الأساسية" isOpen={isSidebarOpen} />
+          </PermissionGuard>
 
-          <div className="pt-6 pb-2 px-4">
+          <div className="px-4 pt-6 pb-2">
             {isSidebarOpen ? (
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">المالية</span>
+              <span className="text-xs font-semibold tracking-widest text-gray-400 uppercase">المالية</span>
             ) : (
-              <div className="h-px bg-gray-100 mx-2" />
+              <div className="h-px mx-2 bg-gray-100" />
             )}
           </div>
 
-          <NavItem to="/accounts" icon={<Landmark size={20} />} label="دليل الحسابات" isOpen={isSidebarOpen} />
-          <NavItem to="/banking" icon={<Landmark size={20} />} label="البنوك" isOpen={isSidebarOpen} />
-          <NavItem to="/inventory" icon={<Package size={20} />} label="الأصول والمخزون" isOpen={isSidebarOpen} />
-          <NavItem to="/inventory-batches" icon={<Package size={20} />} label="دفعات المخزون" isOpen={isSidebarOpen} />
-          <NavItem to="/employee-attendance" icon={<UsersIcon size={20} />} label="حضور الموظفين" isOpen={isSidebarOpen} />
-          <NavItem to="/bank-reconciliation" icon={<Landmark size={20} />} label="تسوية البنك" isOpen={isSidebarOpen} />
-          <NavItem to="/journals" icon={<FileText size={20} />} label="قيود اليومية" isOpen={isSidebarOpen} />
-          <NavItem to="/invoices" icon={<Receipt size={20} />} label="الفواتير" isOpen={isSidebarOpen} />
-          <NavItem to="/payments" icon={<Wallet size={20} />} label="المدفوعات" isOpen={isSidebarOpen} />
-          <NavItem to="/reports" icon={<PieChart size={20} />} label="التقارير" isOpen={isSidebarOpen} />
-          
-          <div className="pt-6 pb-2 px-4">
+          <PermissionGuard module="ChartOfAccounts" permissionType="View">
+            <NavItem to="/accounts" icon={<Landmark size={20} />} label="دليل الحسابات" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Banks" permissionType="View">
+            <NavItem to="/banking" icon={<Landmark size={20} />} label="البنوك" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Inventory" permissionType="View">
+            <NavItem to="/inventory" icon={<Package size={20} />} label="الأصول والمخزون" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Inventory" permissionType="View">
+            <NavItem to="/inventory-batches" icon={<Package size={20} />} label="دفعات المخزون" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Employees" permissionType="View">
+            <NavItem to="/employee-attendance" icon={<UsersIcon size={20} />} label="حضور الموظفين" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Banks" permissionType="View">
+            <NavItem to="/bank-reconciliation" icon={<Landmark size={20} />} label="تسوية البنك" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="GeneralJournals" permissionType="View">
+            <NavItem to="/journals" icon={<FileText size={20} />} label="قيود اليومية" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Invoices" permissionType="View">
+            <NavItem to="/invoices" icon={<Receipt size={20} />} label="الفواتير" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Payments" permissionType="View">
+            <NavItem to="/payments" icon={<Wallet size={20} />} label="المدفوعات" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Reports" permissionType="View">
+            <NavItem to="/reports" icon={<PieChart size={20} />} label="التقارير" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+
+          <div className="px-4 pt-6 pb-2">
             {isSidebarOpen ? (
-              <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">الإدارة</span>
+              <span className="text-xs font-semibold tracking-widest text-gray-400 uppercase">الإدارة</span>
             ) : (
-              <div className="h-px bg-gray-100 mx-2" />
+              <div className="h-px mx-2 bg-gray-100" />
             )}
           </div>
 
-          <NavItem to="/consolidation" icon={<TrendingUp size={20} />} label="الدمج المالي" isOpen={isSidebarOpen} />
-          <NavItem to="/security-events" icon={<Shield size={20} />} label="أحداث الأمان" isOpen={isSidebarOpen} />
-          <NavItem to="/audit-logs" icon={<Shield size={20} />} label="سجلات التدقيق" isOpen={isSidebarOpen} />
-          <NavItem to="/users" icon={<UsersIcon size={20} />} label="المستخدمين" isOpen={isSidebarOpen} />
-          <NavItem to="/roles" icon={<Shield size={20} />} label="الأدوار" isOpen={isSidebarOpen} />
-          <NavItem to="/permissions" icon={<Shield size={20} />} label="الصلاحيات" isOpen={isSidebarOpen} />
+          <PermissionGuard module="Consolidation" permissionType="View">
+            <NavItem to="/consolidation" icon={<TrendingUp size={20} />} label="الدمج المالي" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="SecurityEvents" permissionType="View">
+            <NavItem to="/security-events" icon={<Shield size={20} />} label="أحداث الأمان" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="AuditLogs" permissionType="View">
+            <NavItem to="/audit-logs" icon={<Shield size={20} />} label="سجلات التدقيق" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Users" permissionType="View">
+            <NavItem to="/users" icon={<UsersIcon size={20} />} label="المستخدمين" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Roles" permissionType="View">
+            <NavItem to="/roles" icon={<Shield size={20} />} label="الأدوار" isOpen={isSidebarOpen} />
+          </PermissionGuard>
+          <PermissionGuard module="Permissions" permissionType="View">
+            <NavItem to="/permissions" icon={<Shield size={20} />} label="الصلاحيات" isOpen={isSidebarOpen} />
+          </PermissionGuard>
         </nav>
 
         {/* Footer / Settings */}
@@ -142,18 +185,18 @@ function AppContent({ isSidebarOpen, setSidebarOpen }: any) {
       {/* Main Content */}
       <main className="flex-1 relative overflow-auto bg-[#F8FAFC]">
         {/* Header / Top Bar Area */}
-        <header className="h-16 px-8 flex items-center justify-between glass-panel sticky top-0 z-20">
-          <div className="flex items-center gap-6 flex-1">
-            <h2 className="font-semibold text-gray-600 whitespace-nowrap hidden lg:block">النظام المحاسبي</h2>
+        <header className="sticky top-0 z-20 flex items-center justify-between h-16 px-8 glass-panel">
+          <div className="flex items-center flex-1 gap-6">
+            <h2 className="hidden font-semibold text-gray-600 whitespace-nowrap lg:block">النظام المحاسبي</h2>
 
-            <div className="relative max-w-md w-full group">
-              <Search className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-600 transition-colors" size={18} />
+            <div className="relative w-full max-w-md group">
+              <Search className="absolute text-gray-400 transition-colors -translate-y-1/2 right-4 top-1/2 group-focus-within:text-blue-600" size={18} />
               <input
                 type="text"
                 placeholder="بحث سريع في كل النظام..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pr-12 pl-4 py-2 bg-gray-50 border border-gray-100 focus:border-blue-500/30 focus:bg-white rounded-xl outline-none transition-all font-medium text-sm shadow-sm"
+                className="w-full py-2 pl-4 pr-12 text-sm font-medium transition-all border border-gray-100 shadow-sm outline-none bg-gray-50 focus:border-blue-500/30 focus:bg-white rounded-xl"
               />
             </div>
           </div>
@@ -165,14 +208,14 @@ function AppContent({ isSidebarOpen, setSidebarOpen }: any) {
                   <p className="text-sm font-medium text-gray-900">{user.firstName} {user.lastName}</p>
                   <p className="text-xs text-gray-500">{user.email}</p>
                 </div>
-                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center text-white font-semibold">
+                <div className="flex items-center justify-center w-10 h-10 font-semibold text-white rounded-full bg-gradient-to-br from-blue-600 to-indigo-600">
                   {user.firstName.charAt(0)}{user.lastName.charAt(0)}
                 </div>
               </div>
             )}
             <button
               onClick={logout}
-              className="flex items-center gap-2 px-3 py-2 bg-white/50 hover:bg-white/80 rounded-full border border-white/40 transition-colors"
+              className="flex items-center gap-2 px-3 py-2 transition-colors border rounded-full bg-white/50 hover:bg-white/80 border-white/40"
               title="تسجيل الخروج"
             >
               <LogOut className="w-4 h-4 text-gray-600" />
@@ -187,27 +230,27 @@ function AppContent({ isSidebarOpen, setSidebarOpen }: any) {
         {/* Page Content */}
         <div className="p-8">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/companies" element={<Companies />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/master-data" element={<MasterData />} />
-            <Route path="/accounts" element={<ChartOfAccounts />} />
-            <Route path="/journals" element={<JournalEntries />} />
-            <Route path="/invoices" element={<Invoices />} />
-            <Route path="/payments" element={<Payments />} />
-            <Route path="/reports" element={<Reports />} />
-            <Route path="/employees" element={<Employees />} />
-            <Route path="/employee-attendance" element={<EmployeeAttendance />} />
-            <Route path="/inventory" element={<AssetsInventory />} />
-            <Route path="/inventory-batches" element={<InventoryBatches />} />
-            <Route path="/banking" element={<Banking />} />
-            <Route path="/bank-reconciliation" element={<BankReconciliation />} />
-            <Route path="/security-events" element={<SecurityEvents />} />
-            <Route path="/consolidation" element={<Consolidation />} />
-            <Route path="/audit-logs" element={<AuditLogs />} />
-            <Route path="/users" element={<UsersPage />} />
-            <Route path="/roles" element={<Roles />} />
-            <Route path="/permissions" element={<Permissions />} />
+            <Route path="/" element={<PermissionGuard module="Reports" permissionType="View"><Dashboard /></PermissionGuard>} />
+            <Route path="/companies" element={<PermissionGuard module="Companies" permissionType="View"><Companies /></PermissionGuard>} />
+            <Route path="/projects" element={<PermissionGuard module="Projects" permissionType="View"><Projects /></PermissionGuard>} />
+            <Route path="/master-data" element={<PermissionGuard module="MasterData" permissionType="View"><MasterData /></PermissionGuard>} />
+            <Route path="/accounts" element={<PermissionGuard module="ChartOfAccounts" permissionType="View"><ChartOfAccounts /></PermissionGuard>} />
+            <Route path="/journals" element={<PermissionGuard module="GeneralJournals" permissionType="View"><JournalEntries /></PermissionGuard>} />
+            <Route path="/invoices" element={<PermissionGuard module="Invoices" permissionType="View"><Invoices /></PermissionGuard>} />
+            <Route path="/payments" element={<PermissionGuard module="Payments" permissionType="View"><Payments /></PermissionGuard>} />
+            <Route path="/reports" element={<PermissionGuard module="Reports" permissionType="View"><Reports /></PermissionGuard>} />
+            <Route path="/employees" element={<PermissionGuard module="Employees" permissionType="View"><Employees /></PermissionGuard>} />
+            <Route path="/employee-attendance" element={<PermissionGuard module="Employees" permissionType="View"><EmployeeAttendance /></PermissionGuard>} />
+            <Route path="/inventory" element={<PermissionGuard module="Inventory" permissionType="View"><AssetsInventory /></PermissionGuard>} />
+            <Route path="/inventory-batches" element={<PermissionGuard module="Inventory" permissionType="View"><InventoryBatches /></PermissionGuard>} />
+            <Route path="/banking" element={<PermissionGuard module="Banks" permissionType="View"><Banking /></PermissionGuard>} />
+            <Route path="/bank-reconciliation" element={<PermissionGuard module="Banks" permissionType="View"><BankReconciliation /></PermissionGuard>} />
+            <Route path="/security-events" element={<PermissionGuard module="SecurityEvents" permissionType="View"><SecurityEvents /></PermissionGuard>} />
+            <Route path="/consolidation" element={<PermissionGuard module="Consolidation" permissionType="View"><Consolidation /></PermissionGuard>} />
+            <Route path="/audit-logs" element={<PermissionGuard module="AuditLogs" permissionType="View"><AuditLogs /></PermissionGuard>} />
+            <Route path="/users" element={<PermissionGuard module="Users" permissionType="View"><UsersPage /></PermissionGuard>} />
+            <Route path="/roles" element={<PermissionGuard module="Roles" permissionType="View"><Roles /></PermissionGuard>} />
+            <Route path="/permissions" element={<PermissionGuard module="Permissions" permissionType="View"><Permissions /></PermissionGuard>} />
           </Routes>
         </div>
       </main>
@@ -231,7 +274,7 @@ function NavItem({ to, icon, label, isOpen }: { to: string; icon: React.ReactNod
       </span>
       {isOpen && <span className="font-medium">{label}</span>}
       {!isOpen && (
-        <div className="absolute right-full mr-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity">
+        <div className="absolute px-2 py-1 mr-2 text-xs text-white transition-opacity bg-gray-900 rounded opacity-0 pointer-events-none right-full group-hover:opacity-100">
           {label}
         </div>
       )}

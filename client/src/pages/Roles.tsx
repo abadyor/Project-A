@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import roleService, { type Role, type CreateRoleDto } from '../services/roleService';
+import roleService, { type Role, type CreateRoleDto, type UpdateRoleDto } from '../services/roleService';
 import permissionService from '../services/permissionService';
 import { Plus } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
@@ -33,7 +33,7 @@ const Roles = () => {
     });
 
     const updateMutation = useMutation({
-        mutationFn: (data: any) => roleService.update(data.id, data),
+        mutationFn: (data: { id: number } & UpdateRoleDto) => roleService.update(data.id, data),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['roles'] });
             setIsModalOpen(false);
@@ -68,9 +68,8 @@ const Roles = () => {
         {
             name: 'permissionIds',
             label: 'الصلاحيات',
-            type: 'multiselect',
+            type: 'checkboxgroup',
             options: permissionOptions,
-            placeholder: 'اختر الصلاحيات'
         },
     ];
 
@@ -101,19 +100,25 @@ const Roles = () => {
 
     const editingRole = editingId ? roles?.find(r => r.id === editingId) : null;
 
+    // Map permissions to permissionIds for form submission
+    const initialData = editingRole ? {
+        ...editingRole,
+        permissionIds: editingRole.permissions?.map(p => p.id) || []
+    } : undefined;
+
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900">إدارة الأدوار</h1>
-                    <p className="text-gray-500 mt-1">إدارة أدوار المستخدمين والصلاحيات</p>
+                    <p className="mt-1 text-gray-500">إدارة أدوار المستخدمين والصلاحيات</p>
                 </div>
                 <button
                     onClick={() => {
                         setEditingId(null);
                         setIsModalOpen(true);
                     }}
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-white transition-colors bg-blue-600 rounded-xl hover:bg-blue-700"
                 >
                     <Plus className="w-4 h-4" />
                     <span>دور جديد</span>
@@ -141,7 +146,7 @@ const Roles = () => {
                 >
                     <EntityForm
                         fields={formFields}
-                        initialData={editingRole}
+                        initialData={initialData}
                         onSubmit={(data) => {
                             if (editingId) {
                                 updateMutation.mutate({ id: editingId, ...data });

@@ -1,3 +1,5 @@
+using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -54,7 +56,7 @@ namespace AnasSert.Accounting.Application.Services
                 TaxNameAR = createDto.TaxNameAR,
                 TaxNameEN = createDto.TaxNameEN,
                 TaxRateValue = createDto.TaxRateValue,
-                TaxType = createDto.TaxType,
+                TaxType = (TaxType)createDto.TaxType,
                 EffectiveDate = createDto.EffectiveDate,
                 CompanyId = createDto.CompanyId,
                 IsActive = true,
@@ -75,7 +77,7 @@ namespace AnasSert.Accounting.Application.Services
                 entity.TaxNameAR = updateDto.TaxNameAR;
                 entity.TaxNameEN = updateDto.TaxNameEN;
                 entity.TaxRateValue = updateDto.TaxRateValue;
-                entity.TaxType = updateDto.TaxType;
+                entity.TaxType = (TaxType)updateDto.TaxType;
                 entity.EffectiveDate = updateDto.EffectiveDate;
                 entity.CompanyId = updateDto.CompanyId;
                 entity.IsActive = updateDto.IsActive;
@@ -104,7 +106,7 @@ namespace AnasSert.Accounting.Application.Services
                 TaxNameAR = e.TaxNameAR,
                 TaxNameEN = e.TaxNameEN,
                 TaxRateValue = e.TaxRateValue,
-                TaxType = e.TaxType,
+                TaxType = (int)e.TaxType,
                 EffectiveDate = e.EffectiveDate,
                 IsActive = e.IsActive,
                 CompanyId = e.CompanyId

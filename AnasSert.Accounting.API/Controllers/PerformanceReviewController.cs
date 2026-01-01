@@ -8,7 +8,7 @@ using System.Security.Claims;
 namespace AnasSert.Accounting.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/HR/performance-reviews")]
     [Authorize]
     public class PerformanceReviewController : BaseController<PerformanceReview, PerformanceReviewDto, CreatePerformanceReviewDto, UpdatePerformanceReviewDto>
     {
@@ -102,7 +102,6 @@ namespace AnasSert.Accounting.API.Controllers
 
                 await _reviewService.UpdateAsync(reviewId, updateDto, userId);
                 return Ok();
-                return Ok();
             }
             catch (Exception ex)
             {
@@ -123,7 +122,6 @@ namespace AnasSert.Accounting.API.Controllers
                 };
 
                 await _reviewService.UpdateAsync(reviewId, updateDto, userId);
-                return Ok();
                 return Ok();
             }
             catch (Exception ex)

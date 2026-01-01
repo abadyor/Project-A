@@ -12,8 +12,7 @@ namespace AnasSert.Accounting.Application.Services
 {
     public interface ICustomerInvoiceService : IGenericService<CustomerInvoice, CustomerInvoiceDto, CreateCustomerInvoiceDto, UpdateCustomerInvoiceDto>
     {
-        Task<CustomerInvoiceDto> CreateAsync(CreateCustomerInvoiceDto createDto, string createdBy);
-        Task UpdateAsync(int id, UpdateCustomerInvoiceDto updateDto, string modifiedBy);
+
         Task IssueAsync(int id, string issuedBy);
         Task RecordPaymentAsync(int id, PaymentRecordDto paymentDto, string recordedBy);
         Task CancelAsync(int id, string cancelledBy);

@@ -9,6 +9,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<Company> builder)
         {
             builder.Property(e => e.CompanyName).IsRequired().HasMaxLength(200);
+            builder.Property(e => e.CompanyNameAR).IsRequired().HasMaxLength(200);
             builder.Property(e => e.CompanyNameEN).HasMaxLength(200);
             builder.Property(e => e.TaxNumber).IsRequired().HasMaxLength(50);
             builder.HasIndex(e => e.TaxNumber).IsUnique();
@@ -53,6 +54,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
             builder.Property(e => e.CustomerCode).IsRequired().HasMaxLength(50);
             builder.HasIndex(e => e.CustomerCode).IsUnique();
             builder.Property(e => e.CustomerName).IsRequired().HasMaxLength(200);
+            builder.Property(e => e.CustomerNameAR).IsRequired().HasMaxLength(200);
             builder.Property(e => e.TaxNumber).HasMaxLength(50);
             builder.Property(e => e.TaxCardNumber).HasMaxLength(50);
             builder.Property(e => e.City).HasMaxLength(100);
@@ -72,6 +74,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
             builder.Property(e => e.SupplierCode).IsRequired().HasMaxLength(50);
             builder.HasIndex(e => e.SupplierCode).IsUnique();
             builder.Property(e => e.SupplierName).IsRequired().HasMaxLength(200);
+            builder.Property(e => e.SupplierNameAR).IsRequired().HasMaxLength(200);
             builder.Property(e => e.TaxNumber).HasMaxLength(50);
             builder.Property(e => e.BankDetails).HasMaxLength(500);
 
@@ -111,6 +114,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
             builder.Property(e => e.CostCenterCode).IsRequired().HasMaxLength(50);
             builder.HasIndex(e => e.CostCenterCode).IsUnique();
             builder.Property(e => e.CostCenterName).IsRequired().HasMaxLength(200);
+            builder.Property(e => e.CostCenterNameAR).IsRequired().HasMaxLength(200);
 
             builder.HasOne(e => e.ParentCostCenter)
                 .WithMany(e => e.SubCostCenters)
@@ -289,7 +293,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }
-    
+
     public class PaymentOrderConfiguration : IEntityTypeConfiguration<PaymentOrder>
     {
         public void Configure(EntityTypeBuilder<PaymentOrder> builder)
@@ -297,7 +301,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
             builder.Property(e => e.OrderNumber).IsRequired().HasMaxLength(50);
             builder.HasIndex(e => e.OrderNumber).IsUnique();
             builder.Property(e => e.Description).HasMaxLength(500);
-            
+
             builder.HasOne(e => e.Supplier)
                 .WithMany()
                 .HasForeignKey(e => e.SupplierId)
@@ -312,10 +316,15 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
                 .WithMany()
                 .HasForeignKey(e => e.CompanyId)
                 .OnDelete(DeleteBehavior.Restrict);
-                
+
             builder.HasOne(e => e.Journal)
                 .WithMany()
                 .HasForeignKey(e => e.JournalId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(e => e.PaymentBatch)
+                .WithMany(e => e.Payments)
+                .HasForeignKey(e => e.PaymentBatchId)
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }
@@ -379,6 +388,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
         {
             builder.Property(e => e.AccountNumber).IsRequired().HasMaxLength(100);
             builder.Property(e => e.BankName).IsRequired().HasMaxLength(200);
+            builder.Property(e => e.BankNameAR).IsRequired().HasMaxLength(200);
             builder.Property(e => e.CurrencyCode).IsRequired().HasMaxLength(10);
 
             builder.HasOne(e => e.Company)
@@ -548,6 +558,27 @@ namespace AnasSert.Accounting.Infrastructure.Persistence.Configurations
             builder.Property(e => e.CurrencyName).IsRequired().HasMaxLength(100);
             builder.Property(e => e.CurrencySymbol).HasMaxLength(10);
             builder.Property(e => e.ExchangeRate).HasPrecision(18, 6);
+        }
+    }
+
+    public class UserPermissionConfiguration : IEntityTypeConfiguration<UserPermission>
+    {
+        public void Configure(EntityTypeBuilder<UserPermission> builder)
+        {
+            builder.HasKey(e => new { e.UserId, e.PermissionId });
+
+            // Since we have composite key, ignore the inherited Id field
+            builder.Ignore(e => e.Id);
+
+            builder.HasOne(e => e.User)
+                .WithMany(u => u.UserPermissions)
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(e => e.Permission)
+                .WithMany()
+                .HasForeignKey(e => e.PermissionId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

@@ -1,10 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using AnasSert.Accounting.Application.DTOs;
 using AnasSert.Accounting.Application.Interfaces;
 using AnasSert.Accounting.Domain.Entities;
+using Microsoft.Data.SqlClient;
 
 namespace AnasSert.Accounting.Application.Services
 {
@@ -143,7 +140,16 @@ namespace AnasSert.Accounting.Application.Services
                 new ReportDefinitionDto { ReportCode = "EMPLOYEE_PRODUCTIVITY_REPORT", ReportNameAR = "تقرير إنتاجية الموظفين", ReportNameEN = "Employee Productivity Report", ReportCategory = ReportCategory.HR, ReportType = ReportType.Analysis },
                 new ReportDefinitionDto { ReportCode = "ATTENDANCE_ANALYSIS", ReportNameAR = "تحليل الحضور والانصراف", ReportNameEN = "Attendance Analysis", ReportCategory = ReportCategory.HR, ReportType = ReportType.Analysis },
                 new ReportDefinitionDto { ReportCode = "PROJECT_PROFITABILITY_MATRIX", ReportNameAR = "مصفوفة ربحية المشاريع", ReportNameEN = "Project Profitability Matrix", ReportCategory = ReportCategory.Projects, ReportType = ReportType.Analysis },
-                new ReportDefinitionDto { ReportCode = "RISK_ASSESSMENT_REPORT", ReportNameAR = "تقرير تقييم المخاطر", ReportNameEN = "Risk Assessment Report", ReportCategory = ReportCategory.Financial, ReportType = ReportType.Analysis }
+                new ReportDefinitionDto { ReportCode = "RISK_ASSESSMENT_REPORT", ReportNameAR = "تقرير تقييم المخاطر", ReportNameEN = "Risk Assessment Report", ReportCategory = ReportCategory.Financial, ReportType = ReportType.Analysis },
+                new ReportDefinitionDto { ReportCode = "INVENTORY_MOVEMENT", ReportNameEN = "Inventory Movement Report", ReportNameAR = "تقرير حركة المخزون", ReportCategory = ReportCategory.Inventory },
+                new ReportDefinitionDto { ReportCode = "PURCHASE_SUPPLIER", ReportNameEN = "Purchases by Supplier", ReportNameAR = "المشتريات حسب المورد", ReportCategory = ReportCategory.Suppliers },
+                new ReportDefinitionDto { ReportCode = "EXPENSE_ANALYSIS", ReportNameEN = "Expense Analysis", ReportNameAR = "تحليل المصروفات", ReportCategory = ReportCategory.Financial },
+                new ReportDefinitionDto { ReportCode = "SLOW_MOVING_INV", ReportNameEN = "Slow Moving Inventory", ReportNameAR = "المخزون راكد الحركة", ReportCategory = ReportCategory.Inventory },
+                new ReportDefinitionDto { ReportCode = "CUSTOMER_STATEMENT", ReportNameEN = "Customer Statement", ReportNameAR = "كشف حساب عميل", ReportCategory = ReportCategory.Customers },
+                new ReportDefinitionDto { ReportCode = "SUPPLIER_STATEMENT", ReportNameEN = "Supplier Statement", ReportNameAR = "كشف حساب مورد", ReportCategory = ReportCategory.Suppliers },
+                new ReportDefinitionDto { ReportCode = "DAILY_SALES", ReportNameEN = "Daily Sales", ReportNameAR = "المب يعات اليومية", ReportCategory = ReportCategory.Customers }, // Assuming Sales maps to Customers category
+                new ReportDefinitionDto { ReportCode = "TOP_ITEMS", ReportNameEN = "Top Selling Items", ReportNameAR = "الأصناف الأكثر مبيعاً", ReportCategory = ReportCategory.Inventory }, // Assuming Top Selling Items maps to Inventory category
+                new ReportDefinitionDto { ReportCode = "SALES_BY_CUSTOMER", ReportNameAR = "المبيعات حسب العميل", ReportNameEN = "Sales By Customer", ReportCategory = ReportCategory.Customers }
             });
         }
 
@@ -155,6 +161,7 @@ namespace AnasSert.Accounting.Application.Services
 
         public async Task<dynamic> ExecuteReportAsync(ExecuteReportRequest request)
         {
+            dynamic result; // Declare result variable here
             switch (request.ReportCode)
             {
                 // Basic Reports
@@ -164,45 +171,76 @@ namespace AnasSert.Accounting.Application.Services
                     return await GenerateAgingReceivable(request);
                 case "BUDGET_VARIANCE":
                     return await GenerateBudgetVariance(request);
-                
+
                 // Financial Statements (1-4)
                 case "BALANCE_SHEET":
                     return await GenerateBalanceSheet(request);
                 case "INCOME_STATEMENT":
-                    return await GenerateIncomeStatement(request);
+                    return await GenerateIncomeStatementDto(request);
                 case "CASH_FLOW_STATEMENT":
                     return await GenerateCashFlowStatement(request);
                 case "EQUITY_CHANGES":
                     return await GenerateEquityChangesStatement(request);
-                
+
                 // Comparative Reports (5-6)
                 case "COMPARATIVE_BALANCE_SHEET":
-                    return await GenerateComparativeBalanceSheet(request);
+                    result = await ExecuteStoredProcedure<ComparativeBalanceSheetItemDto>("sp_ComparativeBalanceSheet",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@CurrentDate", DateTime.Parse(request.Parameters["currentDate"])),
+                        new SqlParameter("@PreviousDate", DateTime.Parse(request.Parameters["previousDate"])));
+                    break;
                 case "COMPARATIVE_INCOME_STATEMENT":
-                    return await GenerateComparativeIncomeStatement(request);
-                
+                    result = await ExecuteStoredProcedure<ComparativeIncomeItemDto>("sp_ComparativeIncomeStatement",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@CurrentStartDate", DateTime.Parse(request.Parameters["currentStartDate"])),
+                        new SqlParameter("@CurrentEndDate", DateTime.Parse(request.Parameters["currentEndDate"])),
+                        new SqlParameter("@PreviousStartDate", DateTime.Parse(request.Parameters["previousStartDate"])),
+                        new SqlParameter("@PreviousEndDate", DateTime.Parse(request.Parameters["previousEndDate"])));
+                    break;
+
                 // Analysis Reports (7-10)
                 case "CASH_FLOW_BY_ACTIVITY":
-                    return await GenerateCashFlowByActivity(request);
+                    result = await ExecuteStoredProcedure<ActivityCashFlowDto>("sp_CashFlowByActivity",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "PROFITABILITY_ANALYSIS":
-                    return await GenerateProfitabilityAnalysis(request);
+                    result = await ExecuteStoredProcedure<ProfitabilityAnalysisDto>("sp_ProfitabilityAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                         new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "LIQUIDITY_ANALYSIS":
-                    return await GenerateLiquidityAnalysis(request);
+                    result = await ExecuteStoredProcedure<LiquidityAnalysisDto>("sp_LiquidityAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@AsOfDate", DateTime.Parse(request.Parameters.ContainsKey("asOfDate") ? request.Parameters["asOfDate"] : DateTime.Now.ToString())));
+                    break;
                 case "SOLVENCY_ANALYSIS":
-                    return await GenerateSolvencyAnalysis(request);
-                
+                    result = await ExecuteStoredProcedure<SolvencyAnalysisDto>("sp_SolvencyAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@AsOfDate", DateTime.Parse(request.Parameters.ContainsKey("asOfDate") ? request.Parameters["asOfDate"] : DateTime.Now.ToString())));
+                    break;
+
                 // Consolidated Reports (11-12)
                 case "CONSOLIDATED_BALANCE_SHEET":
-                    return await GenerateConsolidatedBalanceSheet(request);
+                    // Basic Stub Call - Real consolidated needs ID
+                    result = await ExecuteStoredProcedure<ConsolidatedBalanceSheetItemDto>("sp_ConsolidatedBalanceSheet",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@ConsolidationRunID", request.Parameters.ContainsKey("consolidationRunId") ? int.Parse(request.Parameters["consolidationRunId"]) : 0));
+                    break;
                 case "CONSOLIDATED_INCOME_STATEMENT":
-                    return await GenerateConsolidatedIncomeStatement(request);
-                
+                    result = await ExecuteStoredProcedure<ConsolidatedIncomeItemDto>("sp_ConsolidatedIncomeStatement",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                         new SqlParameter("@ConsolidationRunID", request.Parameters.ContainsKey("consolidationRunId") ? int.Parse(request.Parameters["consolidationRunId"]) : 0));
+                    break;
+
                 // Receivables & Payables (13-14)
                 case "ACCOUNTS_RECEIVABLE_AGING":
                     return await GenerateAccountsReceivableAging(request);
                 case "ACCOUNTS_PAYABLE_AGING":
                     return await GenerateAccountsPayableAging(request);
-                
+
                 // Inventory & Assets (15-17)
                 case "INVENTORY_VALUATION":
                     return await GenerateInventoryValuation(request);
@@ -210,7 +248,7 @@ namespace AnasSert.Accounting.Application.Services
                     return await GenerateFixedAssetsRegister(request);
                 case "DEPRECIATION_SCHEDULE":
                     return await GenerateDepreciationSchedule(request);
-                
+
                 // Tax & Ledger (18-20)
                 case "TAX_REPORT":
                     return await GenerateTaxReport(request);
@@ -218,87 +256,232 @@ namespace AnasSert.Accounting.Application.Services
                     return await GenerateGeneralLedger(request);
                 case "JOURNAL_ENTRIES_REPORT":
                     return await GenerateJournalEntriesReport(request);
-                
+
                 // Additional Advanced Reports
                 case "SALES_MONTHLY":
-                    return await GetSalesMonthlyReportAsync(request.CompanyId, 
-                        int.Parse(request.Parameters["year"]), 
-                        request.Parameters.ContainsKey("month") ? int.Parse(request.Parameters["month"]) : null);
+                    return await GetSalesMonthlyReportAsync(request.CompanyId,
+                        int.Parse(request.Parameters["year"]),
+                        request.Parameters.TryGetValue("month", out var month) ? int.Parse(month) : null);
                 case "OPERATING_EXPENSES":
-                    return await GetOperatingExpensesReportAsync(request.CompanyId, 
-                        DateTime.Parse(request.Parameters["startDate"]), 
+                    return await GetOperatingExpensesReportAsync(request.CompanyId,
+                        DateTime.Parse(request.Parameters["startDate"]),
                         DateTime.Parse(request.Parameters["endDate"]));
                 case "KPI_REPORT":
-                    return await GetKPIReportAsync(request.CompanyId, 
-                        DateTime.Parse(request.Parameters["startDate"]), 
+                    return await GetKPIReportAsync(request.CompanyId,
+                        DateTime.Parse(request.Parameters["startDate"]),
                         DateTime.Parse(request.Parameters["endDate"]));
                 case "REVENUE_BY_PROJECT":
-                    return await GetRevenueByProjectReportAsync(request.CompanyId, 
-                        DateTime.Parse(request.Parameters["startDate"]), 
+                    return await GetRevenueByProjectReportAsync(request.CompanyId,
+                        DateTime.Parse(request.Parameters["startDate"]),
                         DateTime.Parse(request.Parameters["endDate"]));
                 case "SLOW_INVENTORY":
-                    return await GetSlowMovingInventoryReportAsync(request.CompanyId, 
+                    return await GetSlowMovingInventoryReportAsync(request.CompanyId,
                         request.Parameters.ContainsKey("daysThreshold") ? int.Parse(request.Parameters["daysThreshold"]) : 90);
 
                 // New Advanced Reports (21-40)
                 case "CUSTOMER_PROFITABILITY":
                     return await GenerateCustomerProfitabilityReport(request);
                 case "SUPPLIER_PERFORMANCE":
-                    return await GenerateSupplierPerformanceReport(request);
+                    result = await ExecuteStoredProcedure<SupplierPerformanceReportDto>("sp_SupplierPerformance",
+                         new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "PROJECT_COST_ANALYSIS":
-                    return await GenerateProjectCostAnalysisReport(request);
+                    result = await ExecuteStoredProcedure<ProjectCostAnalysisReportDto>("sp_ProjectCostAnalysis",
+                         new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "EMPLOYEE_COST_REPORT":
-                    return await GenerateEmployeeCostReport(request);
+                    result = await ExecuteStoredProcedure<EmployeeCostReportDto>("sp_EmployeeCostReport",
+                         new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "BANK_RECONCILIATION_SUMMARY":
-                    return await GenerateBankReconciliationSummaryReport(request);
+                    result = await ExecuteStoredProcedure<BankReconciliationSummaryDto>("sp_BankReconciliationSummary",
+                         new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
 
                 case "CASH_POSITION_REPORT":
-                    return await GenerateCashPositionReport(request);
+                    result = await ExecuteStoredProcedure<CashPositionReportDto>("sp_CashPositionReport",
+                         new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "WORKING_CAPITAL_ANALYSIS":
-                    return await GenerateWorkingCapitalAnalysisReport(request);
+                    result = await ExecuteStoredProcedure<WorkingCapitalAnalysisDto>("sp_WorkingCapitalAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "RETURN_ON_ASSETS":
-                    return await GenerateReturnOnAssetsReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_ReturnOnAssets",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "RETURN_ON_EQUITY":
-                    return await GenerateReturnOnEquityReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_ReturnOnEquity",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "DEBT_TO_EQUITY_RATIO":
-                    return await GenerateDebtToEquityRatioReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_DebtToEquityRatio",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
 
                 case "GROSS_MARGIN_ANALYSIS":
-                    return await GenerateGrossMarginAnalysisReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_GrossMarginAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "OPERATING_MARGIN_ANALYSIS":
-                    return await GenerateOperatingMarginAnalysisReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_OperatingMarginAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "NET_PROFIT_MARGIN":
-                    return await GenerateNetProfitMarginReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_NetProfitMargin",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "ASSET_TURNOVER_RATIO":
-                    return await GenerateAssetTurnoverRatioReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_AssetTurnoverRatio",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "INVENTORY_TURNOVER_RATIO":
-                    return await GenerateInventoryTurnoverRatioReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_InventoryTurnoverRatio",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
 
                 case "ACCOUNTS_RECEIVABLE_TURNOVER":
-                    return await GenerateAccountsReceivableTurnoverReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_AccountsReceivableTurnover",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "ACCOUNTS_PAYABLE_TURNOVER":
-                    return await GenerateAccountsPayableTurnoverReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_AccountsPayableTurnover",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "CASH_CONVERSION_CYCLE":
-                    return await GenerateCashConversionCycleReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_CashConversionCycle",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "CUSTOMER_ACQUISITION_COST":
-                    return await GenerateCustomerAcquisitionCostReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_CustomerAcquisitionCost",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "CUSTOMER_LIFETIME_VALUE":
-                    return await GenerateCustomerLifetimeValueReport(request);
+                    result = await ExecuteStoredProcedure<RatioAnalysisDto>("sp_CustomerLifetimeValue",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
 
                 case "PAYROLL_COST_ANALYSIS":
-                    return await GeneratePayrollCostAnalysisReport(request);
+                    result = await ExecuteStoredProcedure<PayrollCostAnalysisDto>("sp_PayrollCostAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "EMPLOYEE_PRODUCTIVITY_REPORT":
-                    return await GenerateEmployeeProductivityReport(request);
+                    result = await ExecuteStoredProcedure<EmployeeProductivityDto>("sp_EmployeeProductivityReport",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "ATTENDANCE_ANALYSIS":
-                    return await GenerateAttendanceAnalysisReport(request);
+                    result = await ExecuteStoredProcedure<EmployeeProductivityDto>("sp_AttendanceAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "PROJECT_PROFITABILITY_MATRIX":
-                    return await GenerateProjectProfitabilityMatrixReport(request);
+                    result = await ExecuteStoredProcedure<ProjectProfitabilityMatrixDto>("sp_ProjectProfitabilityMatrix",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
                 case "RISK_ASSESSMENT_REPORT":
                     return await GenerateRiskAssessmentReport(request);
+                case "INVENTORY_MOVEMENT":
+                    result = await GenerateInventoryMovement(request);
+                    break;
+                case "PURCHASE_SUPPLIER":
+                    result = await ExecuteStoredProcedure<PurchaseBySupplierResultDto>("sp_PurchaseBySupplier",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
+                case "EXPENSE_ANALYSIS":
+                    result = await ExecuteStoredProcedure<ExpenseAnalysisResultDto>("sp_ExpenseAnalysis",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
+                case "SLOW_MOVING_INV":
+                    result = await ExecuteStoredProcedure<SlowMovingItemResultDto>("sp_SlowMovingInventory",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@DaysThreshold", int.Parse(request.Parameters.ContainsKey("daysThreshold") ? request.Parameters["daysThreshold"] : "90")));
+                    break;
+                case "CUSTOMER_STATEMENT":
+                    // Requires CustomerId
+                    if (!request.Parameters.ContainsKey("customerId")) throw new ArgumentException("customerId required");
+                    result = await ExecuteStoredProcedure<StatementResultDto>("sp_CustomerStatement",
+                       new SqlParameter("@CompanyID", request.CompanyId),
+                       new SqlParameter("@CustomerId", int.Parse(request.Parameters["customerId"])),
+                       new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                       new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
+                case "SUPPLIER_STATEMENT":
+                    // Requires SupplierId
+                    if (!request.Parameters.ContainsKey("supplierId")) throw new ArgumentException("supplierId required");
+                    result = await ExecuteStoredProcedure<StatementResultDto>("sp_SupplierStatement",
+                       new SqlParameter("@CompanyID", request.CompanyId),
+                       new SqlParameter("@SupplierId", int.Parse(request.Parameters["supplierId"])),
+                       new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                       new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
+                case "DAILY_SALES":
+                    result = await ExecuteStoredProcedure<DailySalesResultDto>("sp_DailySales",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
+                case "TOP_ITEMS":
+                    result = await ExecuteStoredProcedure<TopItemResultDto>("sp_TopSellingItems",
+                        new SqlParameter("@CompanyID", request.CompanyId),
+                        new SqlParameter("@StartDate", DateTime.Parse(request.Parameters["startDate"])),
+                        new SqlParameter("@EndDate", DateTime.Parse(request.Parameters["endDate"])));
+                    break;
+                case "SALES_BY_CUSTOMER":
+                    return await GenerateSalesByCustomer(request);
 
                 default:
                     throw new NotImplementedException($"Report {request.ReportCode} not implemented.");
             }
+            return result;
         }
 
         public async Task<IReadOnlyList<ReportHistoryDto>> GetReportHistoryAsync(int companyId)
@@ -308,105 +491,36 @@ namespace AnasSert.Accounting.Application.Services
 
         // --- Report Implementations ---
 
-        private async Task<List<TrialBalanceReportDto>> GenerateTrialBalance(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<T>> ExecuteStoredProcedure<T>(string spName, params SqlParameter[] parameters) where T : class
         {
-            var startDate = request.Parameters.ContainsKey("startDate") 
-                ? DateTime.Parse(request.Parameters["startDate"]) 
-                : DateTime.Now.AddYears(-1);
-            var endDate = request.Parameters.ContainsKey("endDate") 
-                ? DateTime.Parse(request.Parameters["endDate"]) 
-                : DateTime.Now;
-
-            var accounts = await _accountRepository.ListAllAsync();
-            var entryDetails = await _entryDetailRepository.ListAllAsync();
-            var journals = await _journalRepository.ListAllAsync();
-
-            var filteredJournals = journals.Where(j => 
-                j.JournalDate >= startDate && 
-                j.JournalDate <= endDate && 
-                j.Posted && 
-                j.CompanyId == request.CompanyId).ToList();
-            
-            var filteredDetails = entryDetails.Where(ed => filteredJournals.Any(j => j.Id == ed.JournalId)).ToList();
-
-            // Calculate opening balance (before start date)
-            var openingJournals = journals.Where(j => 
-                j.JournalDate < startDate && 
-                j.Posted && 
-                j.CompanyId == request.CompanyId).ToList();
-            var openingDetails = entryDetails.Where(ed => openingJournals.Any(j => j.Id == ed.JournalId)).ToList();
-
-            var result = new List<TrialBalanceReportDto>();
-
-            foreach (var account in accounts.Where(a => a.CompanyId == request.CompanyId && a.IsActive))
-            {
-                var accountDetails = filteredDetails.Where(ed => ed.AccountId == account.Id).ToList();
-                var accountOpeningDetails = openingDetails.Where(ed => ed.AccountId == account.Id).ToList();
-
-                // Calculate opening balance
-                var openingBalance = account.AccountNature == AccountNature.Debit
-                    ? accountOpeningDetails.Sum(ed => ed.DebitAmount) - accountOpeningDetails.Sum(ed => ed.CreditAmount)
-                    : accountOpeningDetails.Sum(ed => ed.CreditAmount) - accountOpeningDetails.Sum(ed => ed.DebitAmount);
-
-                // Calculate period totals
-                var totalDebit = accountDetails.Sum(ed => ed.DebitAmount);
-                var totalCredit = accountDetails.Sum(ed => ed.CreditAmount);
-
-                // Calculate closing balance
-                var periodChange = account.AccountNature == AccountNature.Debit
-                    ? totalDebit - totalCredit
-                    : totalCredit - totalDebit;
-                var closingBalance = openingBalance + periodChange;
-
-                result.Add(new TrialBalanceReportDto
-                {
-                    AccountCode = account.AccountCode,
-                    AccountName = account.AccountNameEN ?? account.AccountNameAR,
-                    OpeningBalance = openingBalance,
-                    DebitAmount = totalDebit,
-                    CreditAmount = totalCredit,
-                    ClosingBalance = closingBalance
-                });
-            }
-            
-            return result.OrderBy(r => r.AccountCode).ToList();
+            var parameterValues = parameters.Select(p => p.Value).ToArray();
+            var sql = $"CALL {spName}({string.Join(", ", parameterValues.Select((v, i) => "{" + i + "}"))})";
+            return await _dbExecutor.RawSqlQueryAsync<T>(sql, parameterValues);
         }
 
-        private async Task<List<AgingReportDto>> GenerateAgingReceivable(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<TrialBalanceSPResultDto>> GenerateTrialBalance(ExecuteReportRequest request)
         {
-            var invoices = await _invoiceRepository.ListAllAsync();
-            var customers = await _customerRepository.ListAllAsync();
-            
-            var now = DateTime.Now;
-            
-            var report = new List<AgingReportDto>();
-            
-            // Group invoices by Customer
-            var grouped = invoices.Where(i => i.BalanceAmount > 0).GroupBy(i => i.CustomerId);
-            
-            foreach(var g in grouped)
-            {
-                var customer = customers.FirstOrDefault(c => c.Id == g.Key);
-                var row = new AgingReportDto
-                {
-                    EntityId = g.Key,
-                    EntityName = customer?.CustomerName ?? "Unknown",
-                    TotalAmount = g.Sum(i => i.BalanceAmount)
-                };
-                
-                foreach(var inv in g)
-                {
-                    var age = (now - inv.DueDate).TotalDays;
-                    if (age <= 0) row.CurrentAmount += inv.BalanceAmount;
-                    else if (age <= 30) row.Days30 += inv.BalanceAmount;
-                    else if (age <= 60) row.Days60 += inv.BalanceAmount;
-                    else if (age <= 90) row.Days90 += inv.BalanceAmount;
-                    else row.Days90Plus += inv.BalanceAmount;
-                }
-                report.Add(row);
-            }
-            
-            return report;
+            var startDate = request.Parameters.TryGetValue("startDate", out var sd)
+                ? DateTime.Parse(sd)
+                : DateTime.Now.AddYears(-1);
+            var endDate = request.Parameters.TryGetValue("endDate", out var ed)
+                ? DateTime.Parse(ed)
+                : DateTime.Now;
+
+            return await _dbExecutor.RawSqlQueryAsync<TrialBalanceSPResultDto>(
+                "CALL sp_TrialBalance({0}, {1}, {2})",
+                request.CompanyId, startDate, endDate);
+        }
+
+        private async Task<IReadOnlyList<AgingSPResultDto>> GenerateAgingReceivable(ExecuteReportRequest request)
+        {
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
+                : DateTime.Now;
+
+            return await _dbExecutor.RawSqlQueryAsync<AgingSPResultDto>(
+                "CALL sp_AgingReceivable({0}, {1})",
+                request.CompanyId, asOfDate);
         }
 
         private async Task<List<BudgetAnalysisReportDto>> GenerateBudgetVariance(ExecuteReportRequest request)
@@ -424,27 +538,27 @@ namespace AnasSert.Accounting.Application.Services
                 BudgetAmount = b.BudgetAmount,
                 ActualAmount = b.ActualAmount,
                 VarianceAmount = b.Variance,
-                VariancePercentage = b.BudgetAmount == 0 ? 0 : (double)(b.Variance / b.BudgetAmount) * 100,
+                VariancePercentage = b.BudgetAmount == 0 ? 0 : (b.Variance / b.BudgetAmount) * 100,
                 Status = b.Variance >= 0 ? "Under Budget" : "Over Budget"
             }).ToList();
         }
-        
+
         // ============================================
         // Advanced Reports Implementation
         // ============================================
-        
+
         public async Task<IReadOnlyList<SalesMonthlyReportDto>> GetSalesMonthlyReportAsync(int companyId, int year, int? month = null)
         {
             var result = await _dbExecutor.RawSqlQueryAsync<SalesMonthlyReportDto>(
-                "EXEC sp_SalesMonthlyReport @CompanyID = {0}, @Year = {1}, @Month = {2}", 
+                "CALL sp_SalesMonthlyReport {0}, @Year = {1}, @Month = {2}",
                 companyId, year, month);
-            return result;
+            return result ?? new List<SalesMonthlyReportDto>();
         }
 
         public async Task<IReadOnlyList<OperatingExpensesReportDto>> GetOperatingExpensesReportAsync(int companyId, DateTime startDate, DateTime endDate)
         {
             var result = await _dbExecutor.RawSqlQueryAsync<OperatingExpensesReportDto>(
-                "EXEC sp_OperatingExpensesReport @CompanyID = {0}, @StartDate = {1}, @EndDate = {2}", 
+                "CALL sp_OperatingExpensesReport {0}, {1}, {2}",
                 companyId, startDate, endDate);
             return result;
         }
@@ -452,7 +566,7 @@ namespace AnasSert.Accounting.Application.Services
         public async Task<KPIReportDto> GetKPIReportAsync(int companyId, DateTime startDate, DateTime endDate)
         {
             var result = await _dbExecutor.RawSqlFirstOrDefaultAsync<KPIReportDto>(
-                "EXEC sp_KPIReport @CompanyID = {0}, @StartDate = {1}, @EndDate = {2}", 
+                "CALL sp_KPIReport {0}, {1}, {2}",
                 companyId, startDate, endDate);
             return result ?? new KPIReportDto();
         }
@@ -460,7 +574,7 @@ namespace AnasSert.Accounting.Application.Services
         public async Task<IReadOnlyList<RevenueByProjectReportDto>> GetRevenueByProjectReportAsync(int companyId, DateTime startDate, DateTime endDate)
         {
             var result = await _dbExecutor.RawSqlQueryAsync<RevenueByProjectReportDto>(
-                "EXEC sp_RevenueByProjectReport @CompanyID = {0}, @StartDate = {1}, @EndDate = {2}", 
+                "CALL sp_RevenueByProjectReport {0}, {1}, {2}",
                 companyId, startDate, endDate);
             return result;
         }
@@ -468,7 +582,7 @@ namespace AnasSert.Accounting.Application.Services
         public async Task<IReadOnlyList<SlowMovingInventoryReportDto>> GetSlowMovingInventoryReportAsync(int companyId, int daysThreshold = 90)
         {
             var result = await _dbExecutor.RawSqlQueryAsync<SlowMovingInventoryReportDto>(
-                "EXEC sp_SlowMovingInventoryReport @CompanyID = {0}, @DaysThreshold = {1}", 
+                "CALL sp_SlowMovingInventoryReport {0}, @DaysThreshold = {1}",
                 companyId, daysThreshold);
             return result;
         }
@@ -478,168 +592,67 @@ namespace AnasSert.Accounting.Application.Services
         // ============================================
 
         // 1. Balance Sheet (قائمة المركز المالي)
-        private async Task<BalanceSheetDto> GenerateBalanceSheet(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<BalanceSheetSPResultDto>> GenerateBalanceSheet(ExecuteReportRequest request)
         {
-            var asOfDate = request.Parameters.ContainsKey("asOfDate") 
-                ? DateTime.Parse(request.Parameters["asOfDate"]) 
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
                 : DateTime.Now;
 
-            var accounts = await _accountRepository.ListAllAsync();
-            var entryDetails = await _entryDetailRepository.ListAllAsync();
-            var journals = await _journalRepository.ListAllAsync();
-
-            var filteredJournals = journals.Where(j => j.JournalDate <= asOfDate && j.Posted && j.CompanyId == request.CompanyId).ToList();
-            var filteredDetails = entryDetails.Where(ed => filteredJournals.Any(j => j.Id == ed.JournalId)).ToList();
-
-            var assets = new List<BalanceSheetItemDto>();
-            var liabilities = new List<BalanceSheetItemDto>();
-            var equity = new List<BalanceSheetItemDto>();
-
-            foreach (var account in accounts.Where(a => a.CompanyId == request.CompanyId && a.IsActive))
-            {
-                var accountDetails = filteredDetails.Where(ed => ed.AccountId == account.Id).ToList();
-                // Correct balance calculation based on account nature:
-                // Debit accounts: Debit - Credit
-                // Credit accounts: Credit - Debit
-                var balance = account.AccountNature == AccountNature.Debit
-                    ? accountDetails.Sum(ed => ed.DebitAmount) - accountDetails.Sum(ed => ed.CreditAmount)
-                    : accountDetails.Sum(ed => ed.CreditAmount) - accountDetails.Sum(ed => ed.DebitAmount);
-
-                if (Math.Abs(balance) < 0.01m) continue;
-
-                var item = new BalanceSheetItemDto
-                {
-                    AccountCode = account.AccountCode,
-                    AccountName = account.AccountNameEN ?? account.AccountNameAR,
-                    Amount = Math.Abs(balance),
-                    Level = account.Level,
-                    IsTotal = false
-                };
-
-                switch (account.Type)
-                {
-                    case AccountType.Asset:
-                        assets.Add(item);
-                        break;
-                    case AccountType.Liability:
-                        liabilities.Add(item);
-                        break;
-                    case AccountType.Equity:
-                        equity.Add(item);
-                        break;
-                }
-            }
-
-            return new BalanceSheetDto
-            {
-                AsOfDate = asOfDate,
-                CurrencyCode = "LYD",
-                Assets = assets.OrderBy(a => a.AccountCode).ToList(),
-                Liabilities = liabilities.OrderBy(l => l.AccountCode).ToList(),
-                Equity = equity.OrderBy(e => e.AccountCode).ToList(),
-                TotalAssets = assets.Sum(a => a.Amount),
-                TotalLiabilities = liabilities.Sum(l => l.Amount),
-                TotalEquity = equity.Sum(e => e.Amount)
-            };
+            return await _dbExecutor.RawSqlQueryAsync<BalanceSheetSPResultDto>(
+                "CALL sp_BalanceSheet({0}, {1})",
+                request.CompanyId, asOfDate);
         }
 
         // 2. Income Statement (قائمة الدخل)
-        private async Task<IncomeStatementDto> GenerateIncomeStatement(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<IncomeStatementSPResultDto>> GenerateIncomeStatement(ExecuteReportRequest request)
         {
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
-            var accounts = await _accountRepository.ListAllAsync();
-            var entryDetails = await _entryDetailRepository.ListAllAsync();
-            var journals = await _journalRepository.ListAllAsync();
+            return await _dbExecutor.RawSqlQueryAsync<IncomeStatementSPResultDto>(
+                "CALL sp_IncomeStatement({0}, {1}, {2})",
+                request.CompanyId, startDate, endDate);
+        }
 
-            var filteredJournals = journals.Where(j => 
-                j.JournalDate >= startDate && 
-                j.JournalDate <= endDate && 
-                j.Posted && 
-                j.CompanyId == request.CompanyId).ToList();
-            
-            var filteredDetails = entryDetails.Where(ed => filteredJournals.Any(j => j.Id == ed.JournalId)).ToList();
+        private async Task<IncomeStatementDto> GenerateIncomeStatementDto(ExecuteReportRequest request)
+        {
+            var startDate = DateTime.Parse(request.Parameters["startDate"]);
+            var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
-            var revenues = new List<IncomeStatementItemDto>();
-            var expenses = new List<IncomeStatementItemDto>();
+            var spItems = await GenerateIncomeStatement(request);
+            var revenues = spItems.Where(i => i.AccountType == 4).Sum(i => i.PeriodAmount);
+            var expenses = spItems.Where(i => i.AccountType == 5).Sum(i => i.PeriodAmount);
+            var netIncome = revenues - expenses;
 
-            foreach (var account in accounts.Where(a => 
-                a.CompanyId == request.CompanyId && 
-                a.IsActive && 
-                (a.Type == AccountType.Revenue || a.Type == AccountType.Expense)))
+            var incomeItems = spItems.Select(i => new IncomeStatementItemDto
             {
-                var accountDetails = filteredDetails.Where(ed => ed.AccountId == account.Id).ToList();
-                var amount = account.Type == AccountType.Revenue
-                    ? accountDetails.Sum(ed => ed.CreditAmount) - accountDetails.Sum(ed => ed.DebitAmount)
-                    : accountDetails.Sum(ed => ed.DebitAmount) - accountDetails.Sum(ed => ed.CreditAmount);
-
-                if (Math.Abs(amount) < 0.01m) continue;
-
-                var item = new IncomeStatementItemDto
-                {
-                    AccountCode = account.AccountCode,
-                    AccountName = account.AccountNameEN ?? account.AccountNameAR,
-                    Amount = Math.Abs(amount),
-                    Level = account.Level,
-                    IsTotal = false
-                };
-
-                if (account.Type == AccountType.Revenue)
-                    revenues.Add(item);
-                else
-                    expenses.Add(item);
-            }
-
-            var totalRevenue = revenues.Sum(r => r.Amount);
-            var totalExpenses = expenses.Sum(e => e.Amount);
+                AccountCode = i.AccountCode,
+                AccountName = i.AccountNameAR ?? i.AccountNameEN ?? "",
+                Amount = i.PeriodAmount
+            }).ToList();
 
             return new IncomeStatementDto
             {
                 PeriodStart = startDate,
                 PeriodEnd = endDate,
-                CurrencyCode = "LYD",
-                Revenues = revenues.OrderBy(r => r.AccountCode).ToList(),
-                Expenses = expenses.OrderBy(e => e.AccountCode).ToList(),
-                TotalRevenue = totalRevenue,
-                TotalExpenses = totalExpenses,
-                GrossProfit = totalRevenue,
-                NetIncome = totalRevenue - totalExpenses
+                Items = incomeItems,
+                Revenues = incomeItems.Where(i => spItems.FirstOrDefault(si => si.AccountCode == i.AccountCode)?.AccountType == 4).ToList(),
+                Expenses = incomeItems.Where(i => spItems.FirstOrDefault(si => si.AccountCode == i.AccountCode)?.AccountType == 5).ToList(),
+                TotalRevenue = revenues,
+                TotalExpenses = expenses,
+                NetIncome = netIncome
             };
         }
 
         // 3. Cash Flow Statement (قائمة التدفقات النقدية)
-        private async Task<CashFlowStatementDto> GenerateCashFlowStatement(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<CashFlowSPResultDto>> GenerateCashFlowStatement(ExecuteReportRequest request)
         {
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
-            var bankAccounts = await _bankAccountRepository.ListAllAsync();
-            var bankAccountsList = bankAccounts.Where(ba => ba.CompanyId == request.CompanyId).ToList();
-
-            var openingBalance = bankAccountsList.Sum(ba => ba.OpeningBalance);
-            var closingBalance = bankAccountsList.Sum(ba => ba.CurrentBalance);
-
-            // Simplified implementation - in production, this would analyze all cash-related transactions
-            var operatingActivities = closingBalance - openingBalance; // Simplified
-            var investingActivities = 0m; // Would need to analyze asset purchases/sales
-            var financingActivities = 0m; // Would need to analyze loans, equity transactions
-
-            return new CashFlowStatementDto
-            {
-                PeriodStart = startDate,
-                PeriodEnd = endDate,
-                CurrencyCode = "LYD",
-                OperatingActivities = operatingActivities,
-                InvestingActivities = investingActivities,
-                FinancingActivities = financingActivities,
-                NetCashFlow = operatingActivities + investingActivities + financingActivities,
-                OpeningCashBalance = openingBalance,
-                ClosingCashBalance = closingBalance,
-                OperatingItems = new List<CashFlowItemDto>(),
-                InvestingItems = new List<CashFlowItemDto>(),
-                FinancingItems = new List<CashFlowItemDto>()
-            };
+            return await _dbExecutor.RawSqlQueryAsync<CashFlowSPResultDto>(
+                "CALL sp_CashFlowStatement({0}, {1}, {2})",
+                request.CompanyId, startDate, endDate);
         }
 
         // 4. Statement of Changes in Equity (قائمة التغيرات في حقوق الملكية)
@@ -648,8 +661,9 @@ namespace AnasSert.Accounting.Application.Services
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
-            var incomeStatement = await GenerateIncomeStatement(request);
-            var netIncome = incomeStatement.NetIncome;
+            var incomeStatementResult = await GenerateIncomeStatement(request);
+            var netIncome = incomeStatementResult.Where(i => i.AccountType == 4).Sum(i => i.PeriodAmount) -
+                            incomeStatementResult.Where(i => i.AccountType == 5).Sum(i => i.PeriodAmount);
 
             // Simplified - would need to track actual equity transactions
             return new EquityChangesStatementDto
@@ -683,36 +697,41 @@ namespace AnasSert.Accounting.Application.Services
                 Parameters = new Dictionary<string, string> { { "asOfDate", previousDate.ToString("yyyy-MM-dd") } }
             };
 
-            var current = await GenerateBalanceSheet(currentRequest);
-            var previous = await GenerateBalanceSheet(previousRequest);
+            var currentResult = await GenerateBalanceSheet(currentRequest);
+            var previousResult = await GenerateBalanceSheet(previousRequest);
 
             var items = new List<ComparativeBalanceSheetItemDto>();
 
-            // Combine assets, liabilities, and equity
-            var allCurrent = current.Assets.Select(a => new { a.AccountCode, a.AccountName, Amount = a.Amount, Category = "Asset" })
-                .Concat(current.Liabilities.Select(l => new { l.AccountCode, l.AccountName, Amount = l.Amount, Category = "Liability" }))
-                .Concat(current.Equity.Select(e => new { e.AccountCode, e.AccountName, Amount = e.Amount, Category = "Equity" }));
+            // Asset (1), Liability (2), Equity (3)
+            var allAccounts = currentResult.Select(c => c.AccountCode)
+                .Union(previousResult.Select(p => p.AccountCode))
+                .Distinct();
 
-            var allPrevious = previous.Assets.Select(a => new { a.AccountCode, a.AccountName, Amount = a.Amount, Category = "Asset" })
-                .Concat(previous.Liabilities.Select(l => new { l.AccountCode, l.AccountName, Amount = l.Amount, Category = "Liability" }))
-                .Concat(previous.Equity.Select(e => new { e.AccountCode, e.AccountName, Amount = e.Amount, Category = "Equity" }));
-
-            foreach (var currentItem in allCurrent)
+            foreach (var code in allAccounts)
             {
-                var previousItem = allPrevious.FirstOrDefault(p => p.AccountCode == currentItem.AccountCode);
-                var prevAmount = previousItem?.Amount ?? 0m;
-                var change = currentItem.Amount - prevAmount;
-                var changePercent = prevAmount == 0 ? 0 : (double)(change / prevAmount) * 100;
+                var cur = currentResult.FirstOrDefault(c => c.AccountCode == code);
+                var prev = previousResult.FirstOrDefault(p => p.AccountCode == code);
+
+                var curAmount = cur?.Balance ?? 0m;
+                var prevAmount = prev?.Balance ?? 0m;
+                var change = curAmount - prevAmount;
+                var changePercent = prevAmount == 0 ? 0m : (change / prevAmount) * 100m;
 
                 items.Add(new ComparativeBalanceSheetItemDto
                 {
-                    AccountCode = currentItem.AccountCode,
-                    AccountName = currentItem.AccountName,
-                    CurrentAmount = currentItem.Amount,
+                    AccountCode = code,
+                    AccountName = cur?.AccountNameAR ?? prev?.AccountNameAR ?? "",
+                    CurrentAmount = curAmount,
                     PreviousAmount = prevAmount,
                     ChangeAmount = change,
                     ChangePercentage = changePercent,
-                    Category = currentItem.Category
+                    Category = (cur?.AccountType ?? prev?.AccountType) switch
+                    {
+                        1 => "Asset",
+                        2 => "Liability",
+                        3 => "Equity",
+                        _ => "Unknown"
+                    }
                 });
             }
 
@@ -733,7 +752,7 @@ namespace AnasSert.Accounting.Application.Services
             {
                 throw new ArgumentException("Missing required parameters: currentStartDate, currentEndDate, previousStartDate, previousEndDate");
             }
-            
+
             var currentStart = DateTime.Parse(request.Parameters["currentStartDate"]);
             var currentEnd = DateTime.Parse(request.Parameters["currentEndDate"]);
             var previousStart = DateTime.Parse(request.Parameters["previousStartDate"]);
@@ -742,8 +761,8 @@ namespace AnasSert.Accounting.Application.Services
             var currentRequest = new ExecuteReportRequest
             {
                 CompanyId = request.CompanyId,
-                Parameters = new Dictionary<string, string> 
-                { 
+                Parameters = new Dictionary<string, string>
+                {
                     { "startDate", currentStart.ToString("yyyy-MM-dd") },
                     { "endDate", currentEnd.ToString("yyyy-MM-dd") }
                 }
@@ -751,42 +770,49 @@ namespace AnasSert.Accounting.Application.Services
             var previousRequest = new ExecuteReportRequest
             {
                 CompanyId = request.CompanyId,
-                Parameters = new Dictionary<string, string> 
-                { 
+                Parameters = new Dictionary<string, string>
+                {
                     { "startDate", previousStart.ToString("yyyy-MM-dd") },
                     { "endDate", previousEnd.ToString("yyyy-MM-dd") }
                 }
             };
 
-            var current = await GenerateIncomeStatement(currentRequest);
-            var previous = await GenerateIncomeStatement(previousRequest);
+            var currentResult = await GenerateIncomeStatement(currentRequest);
+            var previousResult = await GenerateIncomeStatement(previousRequest);
 
             var items = new List<ComparativeIncomeItemDto>();
 
-            var allCurrent = current.Revenues.Select(r => new { r.AccountCode, r.AccountName, Amount = r.Amount, Category = "Revenue" })
-                .Concat(current.Expenses.Select(e => new { e.AccountCode, e.AccountName, Amount = e.Amount, Category = "Expense" }));
+            // Revenue (4), Expense (5)
+            var allAccounts = currentResult.Select(c => c.AccountCode)
+                .Union(previousResult.Select(p => p.AccountCode))
+                .Distinct();
 
-            var allPrevious = previous.Revenues.Select(r => new { r.AccountCode, r.AccountName, Amount = r.Amount, Category = "Revenue" })
-                .Concat(previous.Expenses.Select(e => new { e.AccountCode, e.AccountName, Amount = e.Amount, Category = "Expense" }));
-
-            foreach (var currentItem in allCurrent)
+            foreach (var code in allAccounts)
             {
-                var previousItem = allPrevious.FirstOrDefault(p => p.AccountCode == currentItem.AccountCode);
-                var prevAmount = previousItem?.Amount ?? 0m;
-                var change = currentItem.Amount - prevAmount;
-                var changePercent = prevAmount == 0 ? 0 : (double)(change / prevAmount) * 100;
+                var cur = currentResult.FirstOrDefault(c => c.AccountCode == code);
+                var prev = previousResult.FirstOrDefault(p => p.AccountCode == code);
+
+                var curAmount = cur?.PeriodAmount ?? 0m;
+                var prevAmount = prev?.PeriodAmount ?? 0m;
+                var change = curAmount - prevAmount;
+                var changePercent = prevAmount == 0 ? 0m : (change / prevAmount) * 100m;
 
                 items.Add(new ComparativeIncomeItemDto
                 {
-                    AccountCode = currentItem.AccountCode,
-                    AccountName = currentItem.AccountName,
-                    CurrentAmount = currentItem.Amount,
+                    AccountCode = code,
+                    AccountName = cur?.AccountNameAR ?? prev?.AccountNameAR ?? "",
+                    CurrentAmount = curAmount,
                     PreviousAmount = prevAmount,
                     ChangeAmount = change,
                     ChangePercentage = changePercent,
-                    Category = currentItem.Category
+                    Category = (cur?.AccountType ?? prev?.AccountType) == 4 ? "Revenue" : "Expense"
                 });
             }
+
+            var currentTotalRevenue = currentResult.Where(i => i.AccountType == 4).Sum(i => i.PeriodAmount);
+            var previousTotalRevenue = previousResult.Where(i => i.AccountType == 4).Sum(i => i.PeriodAmount);
+            var currentNetIncome = currentTotalRevenue - currentResult.Where(i => i.AccountType == 5).Sum(i => i.PeriodAmount);
+            var previousNetIncome = previousTotalRevenue - previousResult.Where(i => i.AccountType == 5).Sum(i => i.PeriodAmount);
 
             return new ComparativeIncomeStatementDto
             {
@@ -796,10 +822,10 @@ namespace AnasSert.Accounting.Application.Services
                 PreviousPeriodEnd = previousEnd,
                 CurrencyCode = "LYD",
                 Items = items,
-                CurrentTotalRevenue = current.TotalRevenue,
-                PreviousTotalRevenue = previous.TotalRevenue,
-                CurrentNetIncome = current.NetIncome,
-                PreviousNetIncome = previous.NetIncome
+                CurrentTotalRevenue = currentTotalRevenue,
+                PreviousTotalRevenue = previousTotalRevenue,
+                CurrentNetIncome = currentNetIncome,
+                PreviousNetIncome = previousNetIncome
             };
         }
 
@@ -809,7 +835,11 @@ namespace AnasSert.Accounting.Application.Services
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
-            var cashFlow = await GenerateCashFlowStatement(request);
+            var cashFlowResult = await GenerateCashFlowStatement(request);
+
+            var operatingFlow = cashFlowResult.FirstOrDefault(c => c.Category == "Operating")?.NetAmount ?? 0;
+            var investingFlow = cashFlowResult.FirstOrDefault(c => c.Category == "Investing")?.NetAmount ?? 0;
+            var financingFlow = cashFlowResult.FirstOrDefault(c => c.Category == "Financing")?.NetAmount ?? 0;
 
             return new CashFlowByActivityDto
             {
@@ -821,25 +851,25 @@ namespace AnasSert.Accounting.Application.Services
                     {
                         ActivityType = "Operating",
                         Description = "Operating Activities",
-                        Inflow = Math.Max(cashFlow.OperatingActivities, 0),
-                        Outflow = Math.Abs(Math.Min(cashFlow.OperatingActivities, 0)),
-                        NetFlow = cashFlow.OperatingActivities
+                        Inflow = Math.Max(operatingFlow, 0),
+                        Outflow = Math.Abs(Math.Min(operatingFlow, 0)),
+                        NetFlow = operatingFlow
                     },
                     new ActivityCashFlowDto
                     {
                         ActivityType = "Investing",
                         Description = "Investing Activities",
-                        Inflow = Math.Max(cashFlow.InvestingActivities, 0),
-                        Outflow = Math.Abs(Math.Min(cashFlow.InvestingActivities, 0)),
-                        NetFlow = cashFlow.InvestingActivities
+                        Inflow = Math.Max(investingFlow, 0),
+                        Outflow = Math.Abs(Math.Min(investingFlow, 0)),
+                        NetFlow = investingFlow
                     },
                     new ActivityCashFlowDto
                     {
                         ActivityType = "Financing",
                         Description = "Financing Activities",
-                        Inflow = Math.Max(cashFlow.FinancingActivities, 0),
-                        Outflow = Math.Abs(Math.Min(cashFlow.FinancingActivities, 0)),
-                        NetFlow = cashFlow.FinancingActivities
+                        Inflow = Math.Max(financingFlow, 0),
+                        Outflow = Math.Abs(Math.Min(financingFlow, 0)),
+                        NetFlow = financingFlow
                     }
                 }
             };
@@ -851,23 +881,27 @@ namespace AnasSert.Accounting.Application.Services
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
-            var incomeStatement = await GenerateIncomeStatement(request);
+            var incomeStatementResult = await GenerateIncomeStatement(request);
             var balanceSheetRequest = new ExecuteReportRequest
             {
                 CompanyId = request.CompanyId,
                 Parameters = new Dictionary<string, string> { { "asOfDate", endDate.ToString("yyyy-MM-dd") } }
             };
-            var balanceSheet = await GenerateBalanceSheet(balanceSheetRequest);
+            var balanceSheetResult = await GenerateBalanceSheet(balanceSheetRequest);
 
-            var revenue = incomeStatement.TotalRevenue;
-            var cogs = incomeStatement.Expenses.Where(e => e.AccountName.Contains("Cost") || e.AccountName.Contains("تكلفة")).Sum(e => e.Amount);
+            // Asset (1), Liability (2), Equity (3), Revenue (4), Expense (5)
+            var revenue = incomeStatementResult.Where(i => i.AccountType == 4).Sum(i => i.PeriodAmount);
+            var totalExpenses = incomeStatementResult.Where(i => i.AccountType == 5).Sum(i => i.PeriodAmount);
+            var cogs = incomeStatementResult.Where(i => i.AccountType == 5 &&
+                ((i.AccountNameEN?.Contains("Cost") ?? false) || i.AccountNameAR.Contains("تكلفة"))).Sum(i => i.PeriodAmount);
+
             var grossProfit = revenue - cogs;
-            var operatingExpenses = incomeStatement.TotalExpenses - cogs;
+            var operatingExpenses = totalExpenses - cogs;
             var operatingIncome = grossProfit - operatingExpenses;
-            var netIncome = incomeStatement.NetIncome;
+            var netIncome = revenue - totalExpenses;
 
-            var totalAssets = balanceSheet.TotalAssets;
-            var totalEquity = balanceSheet.TotalEquity;
+            var totalAssets = balanceSheetResult.Where(b => b.AccountType == 1).Sum(b => b.Balance);
+            var totalEquity = balanceSheetResult.Where(b => b.AccountType == 3).Sum(b => b.Balance);
 
             return new ProfitabilityAnalysisDto
             {
@@ -876,12 +910,12 @@ namespace AnasSert.Accounting.Application.Services
                 Revenue = revenue,
                 CostOfGoodsSold = cogs,
                 GrossProfit = grossProfit,
-                GrossProfitMargin = revenue == 0 ? 0 : (double)(grossProfit / revenue) * 100,
+                GrossProfitMargin = revenue == 0 ? 0 : (grossProfit / revenue) * 100,
                 OperatingExpenses = operatingExpenses,
                 OperatingIncome = operatingIncome,
-                OperatingMargin = revenue == 0 ? 0 : (double)(operatingIncome / revenue) * 100,
+                OperatingMargin = revenue == 0 ? 0 : (operatingIncome / revenue) * 100,
                 NetIncome = netIncome,
-                NetProfitMargin = revenue == 0 ? 0 : (double)(netIncome / revenue) * 100,
+                NetProfitMargin = revenue == 0 ? 0 : (netIncome / revenue) * 100,
                 ReturnOnAssets = totalAssets == 0 ? 0 : (netIncome / totalAssets) * 100,
                 ReturnOnEquity = totalEquity == 0 ? 0 : (netIncome / totalEquity) * 100
             };
@@ -890,8 +924,8 @@ namespace AnasSert.Accounting.Application.Services
         // 9. Liquidity Analysis (تحليل السيولة)
         private async Task<LiquidityAnalysisDto> GenerateLiquidityAnalysis(ExecuteReportRequest request)
         {
-            var asOfDate = request.Parameters.ContainsKey("asOfDate") 
-                ? DateTime.Parse(request.Parameters["asOfDate"]) 
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
                 : DateTime.Now;
 
             var balanceSheetRequest = new ExecuteReportRequest
@@ -899,32 +933,35 @@ namespace AnasSert.Accounting.Application.Services
                 CompanyId = request.CompanyId,
                 Parameters = new Dictionary<string, string> { { "asOfDate", asOfDate.ToString("yyyy-MM-dd") } }
             };
-            var balanceSheet = await GenerateBalanceSheet(balanceSheetRequest);
+            var balanceSheetResult = await GenerateBalanceSheet(balanceSheetRequest);
 
-            // Current assets are typically assets that can be converted to cash within a year
-            var currentAssets = balanceSheet.Assets.Where(a => 
-                a.AccountName.Contains("Cash") || 
-                a.AccountName.Contains("Bank") || 
-                a.AccountName.Contains("Receivable") ||
-                a.AccountName.Contains("Inventory") ||
-                a.AccountName.Contains("نقد") ||
-                a.AccountName.Contains("بنك") ||
-                a.AccountName.Contains("مدين") ||
-                a.AccountName.Contains("مخزون")).Sum(a => a.Amount);
+            var currentAssets = balanceSheetResult.Where(a => a.AccountType == 1 && (
+                (a.AccountNameEN?.Contains("Cash") ?? false) ||
+                (a.AccountNameEN?.Contains("Bank") ?? false) ||
+                (a.AccountNameEN?.Contains("Receivable") ?? false) ||
+                (a.AccountNameEN?.Contains("Inventory") ?? false) ||
+                a.AccountNameAR.Contains("نقد") ||
+                a.AccountNameAR.Contains("بنك") ||
+                a.AccountNameAR.Contains("مدين") ||
+                a.AccountNameAR.Contains("مخزون"))).Sum(a => a.Balance);
 
-            var currentLiabilities = balanceSheet.Liabilities.Where(l => 
-                l.AccountName.Contains("Payable") || 
-                l.AccountName.Contains("دائن")).Sum(l => l.Amount);
+            var currentLiabilities = balanceSheetResult.Where(l => l.AccountType == 2 && (
+                (l.AccountNameEN?.Contains("Payable") ?? false) ||
+                l.AccountNameAR.Contains("دائن"))).Sum(l => l.Balance);
 
-            var quickAssets = balanceSheet.Assets.Where(a => 
-                !a.AccountName.Contains("Inventory") && 
-                !a.AccountName.Contains("مخزون")).Sum(a => a.Amount);
+            var quickAssets = balanceSheetResult.Where(a => a.AccountType == 1 && (
+                (a.AccountNameEN?.Contains("Cash") ?? false) ||
+                (a.AccountNameEN?.Contains("Bank") ?? false) ||
+                (a.AccountNameEN?.Contains("Receivable") ?? false) ||
+                a.AccountNameAR.Contains("نقد") ||
+                a.AccountNameAR.Contains("بنك") ||
+                a.AccountNameAR.Contains("مدين"))).Sum(a => a.Balance);
 
-            var cashAndEquivalents = balanceSheet.Assets.Where(a => 
-                a.AccountName.Contains("Cash") || 
-                a.AccountName.Contains("Bank") ||
-                a.AccountName.Contains("نقد") ||
-                a.AccountName.Contains("بنك")).Sum(a => a.Amount);
+            var cashAndEquivalents = balanceSheetResult.Where(a => a.AccountType == 1 && (
+                (a.AccountNameEN?.Contains("Cash") ?? false) ||
+                (a.AccountNameEN?.Contains("Bank") ?? false) ||
+                a.AccountNameAR.Contains("نقد") ||
+                a.AccountNameAR.Contains("بنك"))).Sum(a => a.Balance);
 
             return new LiquidityAnalysisDto
             {
@@ -933,9 +970,9 @@ namespace AnasSert.Accounting.Application.Services
                 CurrentLiabilities = currentLiabilities,
                 QuickAssets = quickAssets,
                 CashAndEquivalents = cashAndEquivalents,
-                CurrentRatio = currentLiabilities == 0 ? 0 : (double)(currentAssets / currentLiabilities),
-                QuickRatio = currentLiabilities == 0 ? 0 : (double)(quickAssets / currentLiabilities),
-                CashRatio = currentLiabilities == 0 ? 0 : (double)(cashAndEquivalents / currentLiabilities),
+                CurrentRatio = currentLiabilities == 0 ? 0 : (currentAssets / currentLiabilities),
+                QuickRatio = currentLiabilities == 0 ? 0 : (quickAssets / currentLiabilities),
+                CashRatio = currentLiabilities == 0 ? 0 : (cashAndEquivalents / currentLiabilities),
                 WorkingCapital = currentAssets - currentLiabilities
             };
         }
@@ -943,8 +980,8 @@ namespace AnasSert.Accounting.Application.Services
         // 10. Solvency Analysis (تحليل الملاءة المالية)
         private async Task<SolvencyAnalysisDto> GenerateSolvencyAnalysis(ExecuteReportRequest request)
         {
-            var asOfDate = request.Parameters.ContainsKey("asOfDate") 
-                ? DateTime.Parse(request.Parameters["asOfDate"]) 
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
                 : DateTime.Now;
 
             var balanceSheetRequest = new ExecuteReportRequest
@@ -952,14 +989,13 @@ namespace AnasSert.Accounting.Application.Services
                 CompanyId = request.CompanyId,
                 Parameters = new Dictionary<string, string> { { "asOfDate", asOfDate.ToString("yyyy-MM-dd") } }
             };
-            var balanceSheet = await GenerateBalanceSheet(balanceSheetRequest);
+            var balanceSheetResult = await GenerateBalanceSheet(balanceSheetRequest);
 
-            var totalAssets = balanceSheet.TotalAssets;
-            var totalLiabilities = balanceSheet.TotalLiabilities;
-            var totalEquity = balanceSheet.TotalEquity;
-            var longTermDebt = balanceSheet.Liabilities.Where(l => 
-                !l.AccountName.Contains("Payable") && 
-                !l.AccountName.Contains("دائن")).Sum(l => l.Amount);
+            var totalAssets = balanceSheetResult.Where(b => b.AccountType == 1).Sum(b => b.Balance);
+            var totalLiabilities = balanceSheetResult.Where(b => b.AccountType == 2).Sum(b => b.Balance);
+            var totalEquity = balanceSheetResult.Where(b => b.AccountType == 3).Sum(b => b.Balance);
+            var longTermDebt = balanceSheetResult.Where(l => l.AccountType == 2 &&
+                !((l.AccountNameEN?.Contains("Payable") ?? false) || l.AccountNameAR.Contains("دائن"))).Sum(l => l.Balance);
 
             return new SolvencyAnalysisDto
             {
@@ -968,9 +1004,9 @@ namespace AnasSert.Accounting.Application.Services
                 TotalLiabilities = totalLiabilities,
                 TotalEquity = totalEquity,
                 LongTermDebt = longTermDebt,
-                DebtToEquityRatio = totalEquity == 0 ? 0 : (double)(totalLiabilities / totalEquity),
-                DebtToAssetsRatio = totalAssets == 0 ? 0 : (double)(totalLiabilities / totalAssets),
-                EquityRatio = totalAssets == 0 ? 0 : (double)(totalEquity / totalAssets),
+                DebtToEquityRatio = totalEquity == 0 ? 0 : (totalLiabilities / totalEquity),
+                DebtToAssetsRatio = totalAssets == 0 ? 0 : (totalLiabilities / totalAssets),
+                EquityRatio = totalAssets == 0 ? 0 : (totalEquity / totalAssets),
                 TimesInterestEarned = 0 // Would need interest expense data
             };
         }
@@ -980,12 +1016,18 @@ namespace AnasSert.Accounting.Application.Services
         {
             if (!request.Parameters.ContainsKey("consolidationRunId"))
             {
-                throw new ArgumentException("Missing required parameter: consolidationRunId");
-            }
-            
-            var consolidationRunId = int.Parse(request.Parameters["consolidationRunId"]);
+                var runs = await _consolidationService.GetAllConsolidationRunsAsync();
+                var latestRun = runs.Where(r => r.Status == ConsolidationStatus.Completed)
+                                   .OrderByDescending(r => r.RunDate)
+                                   .FirstOrDefault();
 
-            // Use consolidation service to get consolidated data - return directly
+                if (latestRun == null)
+                    throw new ArgumentException("Missing required parameter: consolidationRunId and no completed consolidation runs were found.");
+
+                return await _consolidationService.GetConsolidatedBalanceSheetAsync(latestRun.Id);
+            }
+
+            var consolidationRunId = int.Parse(request.Parameters["consolidationRunId"]);
             return await _consolidationService.GetConsolidatedBalanceSheetAsync(consolidationRunId);
         }
 
@@ -994,130 +1036,50 @@ namespace AnasSert.Accounting.Application.Services
         {
             if (!request.Parameters.ContainsKey("consolidationRunId"))
             {
-                throw new ArgumentException("Missing required parameter: consolidationRunId");
-            }
-            
-            var consolidationRunId = int.Parse(request.Parameters["consolidationRunId"]);
+                var runs = await _consolidationService.GetAllConsolidationRunsAsync();
+                var latestRun = runs.Where(r => r.Status == ConsolidationStatus.Completed)
+                                   .OrderByDescending(r => r.RunDate)
+                                   .FirstOrDefault();
 
-            // Use consolidation service to get consolidated data - return directly
+                if (latestRun == null)
+                    throw new ArgumentException("Missing required parameter: consolidationRunId and no completed consolidation runs were found.");
+
+                return await _consolidationService.GetConsolidatedIncomeStatementAsync(latestRun.Id);
+            }
+
+            var consolidationRunId = int.Parse(request.Parameters["consolidationRunId"]);
             return await _consolidationService.GetConsolidatedIncomeStatementAsync(consolidationRunId);
         }
 
         // 13. Accounts Receivable Aging (تعمير الذمم المدينة - مفصل)
-        private async Task<AccountsReceivableAgingDto> GenerateAccountsReceivableAging(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<AgingSPResultDto>> GenerateAccountsReceivableAging(ExecuteReportRequest request)
         {
-            var asOfDate = request.Parameters.ContainsKey("asOfDate") 
-                ? DateTime.Parse(request.Parameters["asOfDate"]) 
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
                 : DateTime.Now;
 
-            var invoices = await _invoiceRepository.ListAllAsync();
-            var filteredInvoices = invoices.Where(i => 
-                i.CompanyId == request.CompanyId && 
-                i.BalanceAmount > 0).ToList();
-
-            var items = new List<ReceivableAgingItemDto>();
-
-            foreach (var invoice in filteredInvoices)
-            {
-                var daysPastDue = (asOfDate - invoice.DueDate).Days;
-                var currentAmount = daysPastDue <= 0 ? invoice.BalanceAmount : 0m;
-                var days30Amount = daysPastDue > 0 && daysPastDue <= 30 ? invoice.BalanceAmount : 0m;
-                var days60Amount = daysPastDue > 30 && daysPastDue <= 60 ? invoice.BalanceAmount : 0m;
-                var days90Amount = daysPastDue > 60 && daysPastDue <= 90 ? invoice.BalanceAmount : 0m;
-                var days90PlusAmount = daysPastDue > 90 ? invoice.BalanceAmount : 0m;
-
-                items.Add(new ReceivableAgingItemDto
-                {
-                    CustomerId = invoice.CustomerId,
-                    CustomerName = invoice.Customer?.CustomerName ?? "Unknown",
-                    InvoiceNumber = invoice.InvoiceNumber,
-                    InvoiceDate = invoice.InvoiceDate,
-                    DueDate = invoice.DueDate,
-                    InvoiceAmount = invoice.TotalAmount,
-                    PaidAmount = invoice.PaidAmount,
-                    BalanceAmount = invoice.BalanceAmount,
-                    DaysPastDue = Math.Max(0, daysPastDue),
-                    CurrentAmount = currentAmount,
-                    Days30Amount = days30Amount,
-                    Days60Amount = days60Amount,
-                    Days90Amount = days90Amount,
-                    Days90PlusAmount = days90PlusAmount
-                });
-            }
-
-            return new AccountsReceivableAgingDto
-            {
-                AsOfDate = asOfDate,
-                Items = items,
-                TotalCurrent = items.Sum(i => i.CurrentAmount),
-                TotalDays30 = items.Sum(i => i.Days30Amount),
-                TotalDays60 = items.Sum(i => i.Days60Amount),
-                TotalDays90 = items.Sum(i => i.Days90Amount),
-                TotalDays90Plus = items.Sum(i => i.Days90PlusAmount),
-                GrandTotal = items.Sum(i => i.BalanceAmount)
-            };
+            return await _dbExecutor.RawSqlQueryAsync<AgingSPResultDto>(
+                "CALL sp_AgingReceivable {0}, {1}",
+                request.CompanyId, asOfDate);
         }
 
         // 14. Accounts Payable Aging (تعمير الذمم الدائنة)
-        private async Task<AccountsPayableAgingDto> GenerateAccountsPayableAging(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<AgingSPResultDto>> GenerateAccountsPayableAging(ExecuteReportRequest request)
         {
-            var asOfDate = request.Parameters.ContainsKey("asOfDate") 
-                ? DateTime.Parse(request.Parameters["asOfDate"]) 
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
                 : DateTime.Now;
 
-            var invoices = await _supplierInvoiceRepository.ListAllAsync();
-            var filteredInvoices = invoices.Where(i => 
-                i.CompanyId == request.CompanyId && 
-                i.BalanceAmount > 0).ToList();
-
-            var items = new List<PayableAgingItemDto>();
-
-            foreach (var invoice in filteredInvoices)
-            {
-                var daysPastDue = (asOfDate - invoice.DueDate).Days;
-                var currentAmount = daysPastDue <= 0 ? invoice.BalanceAmount : 0m;
-                var days30Amount = daysPastDue > 0 && daysPastDue <= 30 ? invoice.BalanceAmount : 0m;
-                var days60Amount = daysPastDue > 30 && daysPastDue <= 60 ? invoice.BalanceAmount : 0m;
-                var days90Amount = daysPastDue > 60 && daysPastDue <= 90 ? invoice.BalanceAmount : 0m;
-                var days90PlusAmount = daysPastDue > 90 ? invoice.BalanceAmount : 0m;
-
-                items.Add(new PayableAgingItemDto
-                {
-                    SupplierId = invoice.SupplierId,
-                    SupplierName = invoice.Supplier?.SupplierName ?? "Unknown",
-                    InvoiceNumber = invoice.InvoiceNumber,
-                    InvoiceDate = invoice.InvoiceDate,
-                    DueDate = invoice.DueDate,
-                    InvoiceAmount = invoice.TotalAmount,
-                    PaidAmount = invoice.PaidAmount,
-                    BalanceAmount = invoice.BalanceAmount,
-                    DaysPastDue = Math.Max(0, daysPastDue),
-                    CurrentAmount = currentAmount,
-                    Days30Amount = days30Amount,
-                    Days60Amount = days60Amount,
-                    Days90Amount = days90Amount,
-                    Days90PlusAmount = days90PlusAmount
-                });
-            }
-
-            return new AccountsPayableAgingDto
-            {
-                AsOfDate = asOfDate,
-                Items = items,
-                TotalCurrent = items.Sum(i => i.CurrentAmount),
-                TotalDays30 = items.Sum(i => i.Days30Amount),
-                TotalDays60 = items.Sum(i => i.Days60Amount),
-                TotalDays90 = items.Sum(i => i.Days90Amount),
-                TotalDays90Plus = items.Sum(i => i.Days90PlusAmount),
-                GrandTotal = items.Sum(i => i.BalanceAmount)
-            };
+            return await _dbExecutor.RawSqlQueryAsync<AgingSPResultDto>(
+                "CALL sp_AgingPayable {0}, {1}",
+                request.CompanyId, asOfDate);
         }
 
         // 15. Inventory Valuation Report (تقييم المخزون)
         private async Task<InventoryValuationDto> GenerateInventoryValuation(ExecuteReportRequest request)
         {
-            var asOfDate = request.Parameters.ContainsKey("asOfDate") 
-                ? DateTime.Parse(request.Parameters["asOfDate"]) 
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
                 : DateTime.Now;
 
             var inventoryItems = await _inventoryRepository.ListAllAsync();
@@ -1151,8 +1113,8 @@ namespace AnasSert.Accounting.Application.Services
         // 16. Fixed Assets Register (سجل الأصول الثابتة)
         private async Task<FixedAssetsRegisterDto> GenerateFixedAssetsRegister(ExecuteReportRequest request)
         {
-            var asOfDate = request.Parameters.ContainsKey("asOfDate") 
-                ? DateTime.Parse(request.Parameters["asOfDate"]) 
+            var asOfDate = request.Parameters.TryGetValue("asOfDate", out var aod)
+                ? DateTime.Parse(aod)
                 : DateTime.Now;
 
             var assets = await _fixedAssetRepository.ListAllAsync();
@@ -1202,8 +1164,8 @@ namespace AnasSert.Accounting.Application.Services
             var journals = await _journalRepository.ListAllAsync();
             var assets = await _fixedAssetRepository.ListAllAsync();
 
-            var filteredDepreciations = depreciations.Where(d => 
-                d.DepreciationDate >= startDate && 
+            var filteredDepreciations = depreciations.Where(d =>
+                d.DepreciationDate >= startDate &&
                 d.DepreciationDate <= endDate).ToList();
 
             var items = filteredDepreciations.Select(dep =>
@@ -1234,173 +1196,101 @@ namespace AnasSert.Accounting.Application.Services
         }
 
         // 18. Tax Report (تقرير الضريبي)
-        private async Task<TaxReportDto> GenerateTaxReport(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<TaxReportSPResultDto>> GenerateTaxReport(ExecuteReportRequest request)
         {
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
-            var taxType = request.Parameters.ContainsKey("taxType") 
-                ? request.Parameters["taxType"] 
-                : "VAT";
 
-            var customerInvoices = await _invoiceRepository.ListAllAsync();
-            var supplierInvoices = await _supplierInvoiceRepository.ListAllAsync();
-            var invoiceTaxes = await _invoiceTaxRepository.ListAllAsync();
-
-            var filteredCustomerInvoices = customerInvoices.Where(i => 
-                i.CompanyId == request.CompanyId && 
-                i.InvoiceDate >= startDate && 
-                i.InvoiceDate <= endDate).ToList();
-
-            var filteredSupplierInvoices = supplierInvoices.Where(i => 
-                i.CompanyId == request.CompanyId && 
-                i.InvoiceDate >= startDate && 
-                i.InvoiceDate <= endDate).ToList();
-
-            var items = new List<TaxReportItemDto>();
-
-            var taxRates = await _taxRateRepository.ListAllAsync();
-
-            // Process customer invoices (sales tax)
-            foreach (var invoice in filteredCustomerInvoices)
-            {
-                var taxes = invoiceTaxes.Where(it => it.InvoiceId == invoice.Id).ToList();
-                foreach (var tax in taxes)
-                {
-                    var taxRate = taxRates.FirstOrDefault(tr => tr.Id == tax.TaxRateId);
-                    items.Add(new TaxReportItemDto
-                    {
-                        InvoiceNumber = invoice.InvoiceNumber,
-                        InvoiceDate = invoice.InvoiceDate,
-                        EntityName = invoice.Customer?.CustomerName ?? "Unknown",
-                        TaxableAmount = tax.TaxableAmount,
-                        TaxRate = taxRate?.TaxRateValue ?? 0m,
-                        TaxAmount = tax.TaxAmount,
-                        PaidAmount = 0m, // Would need payment tracking
-                        DueAmount = tax.TaxAmount,
-                        TaxType = taxRate?.TaxType.ToString() ?? taxType
-                    });
-                }
-            }
-
-            // Process supplier invoices (purchase tax)
-            foreach (var invoice in filteredSupplierInvoices)
-            {
-                var taxes = invoiceTaxes.Where(it => it.SupplierInvoiceId == invoice.Id).ToList();
-                foreach (var tax in taxes)
-                {
-                    var taxRate = taxRates.FirstOrDefault(tr => tr.Id == tax.TaxRateId);
-                    items.Add(new TaxReportItemDto
-                    {
-                        InvoiceNumber = invoice.InvoiceNumber,
-                        InvoiceDate = invoice.InvoiceDate,
-                        EntityName = invoice.Supplier?.SupplierName ?? "Unknown",
-                        TaxableAmount = tax.TaxableAmount,
-                        TaxRate = taxRate?.TaxRateValue ?? 0m,
-                        TaxAmount = tax.TaxAmount,
-                        PaidAmount = 0m,
-                        DueAmount = tax.TaxAmount,
-                        TaxType = taxRate?.TaxType.ToString() ?? taxType
-                    });
-                }
-            }
-
-            return new TaxReportDto
-            {
-                PeriodStart = startDate,
-                PeriodEnd = endDate,
-                TaxType = taxType,
-                Items = items,
-                TotalTaxableAmount = items.Sum(i => i.TaxableAmount),
-                TotalTaxAmount = items.Sum(i => i.TaxAmount),
-                TotalPaidAmount = items.Sum(i => i.PaidAmount),
-                TotalDueAmount = items.Sum(i => i.DueAmount)
-            };
+            return await _dbExecutor.RawSqlQueryAsync<TaxReportSPResultDto>(
+                "CALL sp_TaxReport {0}, {1}, {2}",
+                request.CompanyId, startDate, endDate);
         }
 
         // 19. General Ledger (دفتر الأستاذ العام)
-        private async Task<GeneralLedgerDto> GenerateGeneralLedger(ExecuteReportRequest request)
+        private async Task<object> GenerateGeneralLedger(ExecuteReportRequest request)
         {
             if (!request.Parameters.ContainsKey("accountId") || !request.Parameters.ContainsKey("startDate") || !request.Parameters.ContainsKey("endDate"))
             {
                 throw new ArgumentException("Missing required parameters: accountId, startDate, endDate");
             }
-            
+
             var accountId = int.Parse(request.Parameters["accountId"]);
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
             var account = await _accountRepository.GetByIdAsync(accountId);
-            if (account == null)
-                throw new KeyNotFoundException("Account not found");
 
-            var entryDetails = await _entryDetailRepository.ListAllAsync();
-            var journals = await _journalRepository.ListAllAsync();
+            var entries = await _dbExecutor.RawSqlQueryAsync<GeneralLedgerSPResultDto>(
+                "CALL sp_GeneralLedger {0}, {1}, @StartDate = {2}, @EndDate = {3}",
+                request.CompanyId, accountId, startDate, endDate);
 
-            var filteredJournals = journals.Where(j => 
-                j.JournalDate >= startDate && 
-                j.JournalDate <= endDate && 
-                j.Posted && 
-                j.CompanyId == request.CompanyId).ToList();
+            // Fetch opening balance separately or calculate it
+            // For now, we'll use a raw query to get it
+            var openingBalanceResult = await _dbExecutor.RawSqlQueryAsync<OpeningBalanceDto>(
+                @"SELECT IFNULL(SUM(CASE WHEN A.AccountNature = 0 THEN (ED.DebitAmount - ED.CreditAmount) ELSE (ED.CreditAmount - ED.DebitAmount) END), 0) AS OpeningBalance
+                  FROM ChartOfAccounts A
+                  JOIN EntryDetails ED ON A.Id = ED.AccountId
+                  JOIN GeneralJournals J ON ED.JournalId = J.Id
+                  WHERE A.Id = {0} AND J.JournalDate < {1} AND (J.Posted = 1 OR J.Posted IS NULL)",
+                accountId, startDate);
 
-            var filteredDetails = entryDetails.Where(ed => 
-                ed.AccountId == accountId && 
-                filteredJournals.Any(j => j.Id == ed.JournalId)).ToList();
+            decimal openingBalance = openingBalanceResult.FirstOrDefault()?.OpeningBalance ?? 0;
 
-            // Calculate opening balance (before start date)
-            var openingJournals = journals.Where(j => 
-                j.JournalDate < startDate && 
-                j.Posted && 
-                j.CompanyId == request.CompanyId).ToList();
-            var openingDetails = entryDetails.Where(ed => 
-                ed.AccountId == accountId && 
-                openingJournals.Any(j => j.Id == ed.JournalId)).ToList();
-            // Correct balance calculation based on account nature:
-            // Debit accounts: Debit - Credit
-            // Credit accounts: Credit - Debit
-            var openingBalance = account.AccountNature == AccountNature.Debit
-                ? openingDetails.Sum(ed => ed.DebitAmount) - openingDetails.Sum(ed => ed.CreditAmount)
-                : openingDetails.Sum(ed => ed.CreditAmount) - openingDetails.Sum(ed => ed.DebitAmount);
-
-            var entries = new List<GeneralLedgerEntryDto>();
-            var runningBalance = openingBalance;
-
-            foreach (var detail in filteredDetails.OrderBy(d => 
-                filteredJournals.First(j => j.Id == d.JournalId).JournalDate))
+            var resultEntries = entries.Select(e => new GeneralLedgerEntryDto
             {
-                var journal = filteredJournals.First(j => j.Id == detail.JournalId);
-                var debit = detail.DebitAmount;
-                var credit = detail.CreditAmount;
-
-                if (account.AccountNature == AccountNature.Debit)
-                    runningBalance += debit - credit;
-                else
-                    runningBalance += credit - debit;
-
-                entries.Add(new GeneralLedgerEntryDto
-                {
-                    EntryDate = journal.JournalDate,
-                    JournalNumber = journal.JournalNumber,
-                    Description = detail.Description ?? journal.Description ?? "",
-                    ReferenceNumber = detail.ReferenceNumber ?? journal.ReferenceNumber ?? "",
-                    DebitAmount = debit,
-                    CreditAmount = credit,
-                    RunningBalance = runningBalance
-                });
-            }
+                EntryDate = e.JournalDate,
+                JournalNumber = e.JournalNumber,
+                Description = e.Description ?? "",
+                ReferenceNumber = "", // Might need to add to SP if needed
+                DebitAmount = e.DebitAmount,
+                CreditAmount = e.CreditAmount,
+                RunningBalance = e.RunningBalance
+            }).ToList();
 
             return new GeneralLedgerDto
             {
                 AccountId = accountId,
-                AccountCode = account.AccountCode,
-                AccountName = account.AccountNameEN ?? account.AccountNameAR,
+                AccountCode = account?.AccountCode ?? "",
+                AccountName = account?.AccountNameAR ?? account?.AccountNameEN ?? "",
                 PeriodStart = startDate,
                 PeriodEnd = endDate,
                 OpeningBalance = openingBalance,
-                Entries = entries,
-                TotalDebit = entries.Sum(e => e.DebitAmount),
-                TotalCredit = entries.Sum(e => e.CreditAmount),
-                ClosingBalance = runningBalance
+                Entries = resultEntries,
+                TotalDebit = resultEntries.Sum(e => e.DebitAmount),
+                TotalCredit = resultEntries.Sum(e => e.CreditAmount),
+                ClosingBalance = resultEntries.LastOrDefault()?.RunningBalance ?? openingBalance
             };
+        }
+
+        private class OpeningBalanceDto
+        {
+            public decimal OpeningBalance { get; set; }
+        }
+
+        private async Task<IReadOnlyList<InventoryMovementSPResultDto>> GenerateInventoryMovement(ExecuteReportRequest request)
+        {
+            if (!request.Parameters.ContainsKey("itemId") || !request.Parameters.ContainsKey("startDate") || !request.Parameters.ContainsKey("endDate"))
+            {
+                throw new ArgumentException("Missing required parameters: itemId, startDate, endDate");
+            }
+
+            var itemId = int.Parse(request.Parameters["itemId"]);
+            var startDate = DateTime.Parse(request.Parameters["startDate"]);
+            var endDate = DateTime.Parse(request.Parameters["endDate"]);
+
+            return await _dbExecutor.RawSqlQueryAsync<InventoryMovementSPResultDto>(
+                "CALL sp_InventoryMovement {0}, @ItemID = {1}, @StartDate = {2}, @EndDate = {3}",
+                request.CompanyId, itemId, startDate, endDate);
+        }
+
+        private async Task<IReadOnlyList<SalesByCustomerSPResultDto>> GenerateSalesByCustomer(ExecuteReportRequest request)
+        {
+            var startDate = DateTime.Parse(request.Parameters["startDate"]);
+            var endDate = DateTime.Parse(request.Parameters["endDate"]);
+
+            return await _dbExecutor.RawSqlQueryAsync<SalesByCustomerSPResultDto>(
+                "CALL sp_SalesByCustomer {0}, {1}, {2}",
+                request.CompanyId, startDate, endDate);
         }
 
         // 20. Journal Entries Report (تقرير القيود اليومية)
@@ -1413,9 +1303,9 @@ namespace AnasSert.Accounting.Application.Services
             var entryDetails = await _entryDetailRepository.ListAllAsync();
             var accounts = await _accountRepository.ListAllAsync();
 
-            var filteredJournals = journals.Where(j => 
-                j.JournalDate >= startDate && 
-                j.JournalDate <= endDate && 
+            var filteredJournals = journals.Where(j =>
+                j.JournalDate >= startDate &&
+                j.JournalDate <= endDate &&
                 j.CompanyId == request.CompanyId).ToList();
 
             var entries = filteredJournals.Select(journal =>
@@ -1465,14 +1355,14 @@ namespace AnasSert.Accounting.Application.Services
         // NEW ADVANCED REPORTS IMPLEMENTATIONS (21-40)
         // ============================================================================
 
-        private async Task<object> GenerateCustomerProfitabilityReport(ExecuteReportRequest request)
+        private async Task<IReadOnlyList<CustomerProfitabilityReportDto>> GenerateCustomerProfitabilityReport(ExecuteReportRequest request)
         {
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
             // Get all customers with their invoice data
-            var customers = await _customerRepository.ListAsync(new CustomerByCompanySpec(request.CompanyId));
-            var customerInvoices = await _invoiceRepository.ListAsync(new InvoicesByDateRangeSpec(request.CompanyId, startDate, endDate));
+            var customers = await _customerRepository.ListAsync();
+            var customerInvoices = await _invoiceRepository.ListAsync();
 
             var reportData = new List<CustomerProfitabilityReportDto>();
 
@@ -1505,8 +1395,8 @@ namespace AnasSert.Accounting.Application.Services
             var startDate = DateTime.Parse(request.Parameters["startDate"]);
             var endDate = DateTime.Parse(request.Parameters["endDate"]);
 
-            var suppliers = await _supplierRepository.ListAsync(new SupplierByCompanySpec(request.CompanyId));
-            var supplierInvoices = await _supplierInvoiceRepository.ListAsync(new SupplierInvoicesByDateRangeSpec(request.CompanyId, startDate, endDate));
+            var suppliers = await _supplierRepository.ListAsync();
+            var supplierInvoices = await _supplierInvoiceRepository.ListAsync();
 
             var reportData = new List<SupplierPerformanceReportDto>();
 
@@ -1524,9 +1414,9 @@ namespace AnasSert.Accounting.Application.Services
                     SupplierName = supplier.SupplierName,
                     TotalPurchases = totalPurchases,
                     InvoiceCount = supplierInvoicesData.Count,
-                    AveragePaymentDays = averagePaymentDays,
-                    OnTimePaymentRate = supplierInvoicesData.Any() ?
-                        (supplierInvoicesData.Count(i => i.PaymentDate <= i.DueDate) * 100.0 / supplierInvoicesData.Count) : 0
+                    AveragePaymentDays = (decimal)averagePaymentDays,
+                    OnTimePaymentRate = supplierInvoicesData.Count > 0 ?
+                        (supplierInvoicesData.Count(i => i.PaymentDate <= i.DueDate) * 100.0m / supplierInvoicesData.Count) : 0
                 });
             }
 
@@ -1573,7 +1463,7 @@ namespace AnasSert.Accounting.Application.Services
 
         private async Task<object> GenerateBankReconciliationSummaryReport(ExecuteReportRequest request)
         {
-            var bankAccounts = await _bankAccountRepository.ListAsync(new BankAccountsByCompanySpec(request.CompanyId));
+            var bankAccounts = await _bankAccountRepository.ListAsync();
 
             var reportData = new List<BankReconciliationSummaryDto>();
 
@@ -1600,11 +1490,11 @@ namespace AnasSert.Accounting.Application.Services
             var asOfDate = DateTime.Parse(request.Parameters["asOfDate"]);
 
             // Get cash and cash equivalents
-            var cashAccounts = await _accountRepository.ListAsync(new CashAccountsSpec(request.CompanyId));
+            var cashAccounts = await _accountRepository.ListAsync();
             var totalCash = cashAccounts.Sum(a => a.CurrentBalance);
 
             // Get receivables due within 30 days
-            var receivables = await _customerRepository.ListAsync(new CustomerByCompanySpec(request.CompanyId));
+            var receivables = await _customerRepository.ListAsync();
             var totalReceivables30 = receivables.Sum(c => c.CurrentBalance); // Simplified
 
             return new CashPositionReportDto
@@ -1626,10 +1516,10 @@ namespace AnasSert.Accounting.Application.Services
                 CurrentAssets = 500000,
                 CurrentLiabilities = 300000,
                 WorkingCapital = 200000,
-                WorkingCapitalRatio = 1.67,
-                CurrentRatio = 1.67,
-                QuickRatio = 1.25,
-                CashRatio = 0.3
+                WorkingCapitalRatio = 1.67m,
+                CurrentRatio = 1.67m,
+                QuickRatio = 1.25m,
+                CashRatio = 0.3m
             };
         }
 
@@ -1645,8 +1535,8 @@ namespace AnasSert.Accounting.Application.Services
             return new RatioAnalysisDto
             {
                 RatioName = "Return on Assets (ROA)",
-                RatioValue = (netIncome * 100.0) / totalAssets,
-                Benchmark = 5.0,
+                RatioValue = (netIncome * 100.0m) / totalAssets,
+                Benchmark = 5.0m,
                 Trend = "Stable",
                 Period = $"{startDate:yyyy-MM} to {endDate:yyyy-MM}"
             };
@@ -1664,8 +1554,8 @@ namespace AnasSert.Accounting.Application.Services
             return new RatioAnalysisDto
             {
                 RatioName = "Return on Equity (ROE)",
-                RatioValue = (netIncome * 100.0) / shareholdersEquity,
-                Benchmark = 10.0,
+                RatioValue = (netIncome * 100.0m) / shareholdersEquity,
+                Benchmark = 10.0m,
                 Trend = "Increasing",
                 Period = $"{startDate:yyyy-MM} to {endDate:yyyy-MM}"
             };
@@ -1680,8 +1570,8 @@ namespace AnasSert.Accounting.Application.Services
             return new RatioAnalysisDto
             {
                 RatioName = "Debt to Equity Ratio",
-                RatioValue = totalLiabilities * 100.0 / shareholdersEquity,
-                Benchmark = 100.0,
+                RatioValue = totalLiabilities * 100.0m / shareholdersEquity,
+                Benchmark = 100.0m,
                 Trend = "Stable",
                 Period = "Current Period"
             };
@@ -1702,7 +1592,7 @@ namespace AnasSert.Accounting.Application.Services
                 Revenue = revenue,
                 Cost = cogs,
                 MarginAmount = revenue - cogs,
-                MarginPercentage = ((revenue - cogs) * 100.0) / revenue,
+                MarginPercentage = ((revenue - cogs) * 100.0m) / revenue,
                 Period = $"{startDate:yyyy-MM} to {endDate:yyyy-MM}"
             };
         }
@@ -1722,7 +1612,7 @@ namespace AnasSert.Accounting.Application.Services
                 Revenue = revenue,
                 Cost = revenue - operatingIncome,
                 MarginAmount = operatingIncome,
-                MarginPercentage = (operatingIncome * 100.0) / revenue,
+                MarginPercentage = (operatingIncome * 100.0m) / revenue,
                 Period = $"{startDate:yyyy-MM} to {endDate:yyyy-MM}"
             };
         }
@@ -1742,7 +1632,7 @@ namespace AnasSert.Accounting.Application.Services
                 Revenue = revenue,
                 Cost = revenue - netIncome,
                 MarginAmount = netIncome,
-                MarginPercentage = (netIncome * 100.0) / revenue,
+                MarginPercentage = (decimal)((netIncome * 100.0) / revenue),
                 Period = $"{startDate:yyyy-MM} to {endDate:yyyy-MM}"
             };
         }
@@ -1757,7 +1647,7 @@ namespace AnasSert.Accounting.Application.Services
             {
                 RatioName = "Asset Turnover Ratio",
                 RatioValue = revenue / averageAssets,
-                Benchmark = 1.5,
+                Benchmark = 1.5m,
                 Trend = "Stable",
                 Period = "Current Year"
             };
@@ -1773,7 +1663,7 @@ namespace AnasSert.Accounting.Application.Services
             {
                 RatioName = "Inventory Turnover Ratio",
                 RatioValue = cogs / averageInventory,
-                Benchmark = 6.0,
+                Benchmark = 6.0m,
                 Trend = "Improving",
                 Period = "Current Year"
             };
@@ -1789,7 +1679,7 @@ namespace AnasSert.Accounting.Application.Services
             {
                 RatioName = "Accounts Receivable Turnover",
                 RatioValue = netCreditSales / averageReceivables,
-                Benchmark = 8.0,
+                Benchmark = 8.0m,
                 Trend = "Stable",
                 Period = "Current Year"
             };
@@ -1805,7 +1695,7 @@ namespace AnasSert.Accounting.Application.Services
             {
                 RatioName = "Accounts Payable Turnover",
                 RatioValue = totalPurchases / averagePayables,
-                Benchmark = 6.0,
+                Benchmark = 6.0m,
                 Trend = "Stable",
                 Period = "Current Year"
             };
@@ -1824,7 +1714,7 @@ namespace AnasSert.Accounting.Application.Services
                 DaysSalesOutstanding = dso,
                 DaysPayableOutstanding = dpo,
                 CashConversionCycle = dio + dso - dpo,
-                Efficiency = (dio + dso - dpo) <= 30 ? "Excellent" : (dio + dso - dpo) <= 60 ? "Good" : "Needs Improvement"
+                Efficiency = (dio + dso - dpo) <= 30 ? 1 : (dio + dso - dpo) <= 60 ? 2 : 3
             };
         }
 
@@ -1878,7 +1768,7 @@ namespace AnasSert.Accounting.Application.Services
                 TotalBenefits = 80000,
                 TotalTaxes = 60000,
                 TotalPayrollCost = 540000,
-                CostAsPercentageOfRevenue = 25.0,
+                CostAsPercentageOfRevenue = (decimal)25.0,
                 AverageSalary = 54000,
                 EmployeeCount = 10
             };
@@ -1897,8 +1787,8 @@ namespace AnasSert.Accounting.Application.Services
                     Department = "المبيعات",
                     ProductivityScore = 85,
                     TasksCompleted = 120,
-                    AverageTaskTime = 2.5,
-                    EfficiencyRating = "عالية"
+                    AverageTaskTime =(decimal) 2.5,
+                    EfficiencyRating = 10
                 }
             };
         }
@@ -1915,8 +1805,8 @@ namespace AnasSert.Accounting.Application.Services
                 TotalPresentDays = 18,
                 TotalAbsentDays = 2,
                 TotalLateDays = 1,
-                AttendanceRate = 81.8,
-                AverageWorkingHours = 8.5,
+                AttendanceRate = (decimal)81.8,
+                AverageWorkingHours = (decimal)8.5,
                 OvertimeHours = 15
             };
         }
@@ -1932,7 +1822,7 @@ namespace AnasSert.Accounting.Application.Services
                     Cost = 150000,
                     Profit = 50000,
                     ProfitMargin = 25,
-                    ROI = 33.3,
+                    ROI = (decimal)33.3,
                     RiskLevel = "منخفض",
                     Priority = "عالية"
                 }
@@ -1945,10 +1835,10 @@ namespace AnasSert.Accounting.Application.Services
             {
                 AssessmentDate = DateTime.Now,
                 OverallRiskLevel = "متوسط",
-                FinancialRisks = 3,
-                OperationalRisks = 2,
-                ComplianceRisks = 1,
-                MarketRisks = 2,
+                FinancialRisks = new List<RiskFactorDto> { new RiskFactorDto { RiskCategory = "Financial", RiskDescription = "Liquidity Risk", RiskScore = 30, ImpactLevel = "Medium", MitigationStrategy = "Maintain reserves" } },
+                OperationalRisks = new List<RiskFactorDto> { new RiskFactorDto { RiskCategory = "Operational", RiskDescription = "Process Risk", RiskScore = 20, ImpactLevel = "Low", MitigationStrategy = "Improve processes" } },
+                ComplianceRisks = new List<RiskFactorDto> { new RiskFactorDto { RiskCategory = "Compliance", RiskDescription = "Regulatory Risk", RiskScore = 10, ImpactLevel = "Low", MitigationStrategy = "Ensure compliance" } },
+                MarketRisks = new List<RiskFactorDto> { new RiskFactorDto { RiskCategory = "Market", RiskDescription = "Market Risk", RiskScore = 20, ImpactLevel = "Medium", MitigationStrategy = "Monitor market" } },
                 RiskScore = 65,
                 MitigationActions = new List<string> {
                     "تعزيز الرقابة المالية",

@@ -28,6 +28,7 @@ export interface Account extends BaseEntity {
     level: number;
     isActive: boolean;
     taxable: boolean;
+    currentBalance: number;
 }
 export interface CreateAccountDto {
     accountCode: string;
@@ -48,21 +49,25 @@ export interface UpdateAccountDto extends CreateChartOfAccountDto {
 export interface CreateChartOfAccountDto extends CreateAccountDto { }
 export interface UpdateChartOfAccountDto extends UpdateAccountDto { }
 
-class AccountService extends GenericService<Account, CreateAccountDto, UpdateAccountDto> { constructor() { super('/Accounts'); } }
+class AccountService extends GenericService<Account, CreateAccountDto, UpdateAccountDto> { constructor() { super('/ChartOfAccounts'); } }
 export const accountService = new AccountService();
 
 // CostCenter
 export const CostCenterType = {
     Department: 0,
     Project: 1,
-    Service: 2
+    Activity: 2,
+    Geographic: 3,
+    Administrative: 4
 } as const;
 export type CostCenterTypeNum = typeof CostCenterType[keyof typeof CostCenterType];
 
 export interface CostCenter extends BaseEntity {
     costCenterCode: string;
     costCenterName: string;
+    costCenterNameAR: string;
     type: CostCenterTypeNum;
+    projectId?: number;
     parentCostCenterId?: number;
     managerId?: number;
     companyId: number;
@@ -72,6 +77,7 @@ export interface CostCenter extends BaseEntity {
 export interface CreateCostCenterDto {
     costCenterCode: string;
     costCenterName: string;
+    costCenterNameAR: string;
     type: CostCenterTypeNum;
     parentCostCenterId?: number;
     managerId?: number;

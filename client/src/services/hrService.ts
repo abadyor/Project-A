@@ -88,7 +88,7 @@ export interface EmployeeAttendanceDto {
 
 export interface CreateEmployeeAttendanceDto {
     employeeId: number;
-    checkInTime: string;
+    checkInTime?: string;
     checkOutTime?: string;
     attendanceType?: string;
     notes?: string;
@@ -349,7 +349,7 @@ class PayrollService extends GenericService<Payroll, CreatePayrollDto, CreatePay
 
 // Employee Attendance Service
 class EmployeeAttendanceService {
-    private endpoint = '/HR/attendance';
+    private endpoint = '/EmployeeAttendance';
 
     async getAll(): Promise<EmployeeAttendanceDto[]> {
         const response = await api.get(this.endpoint);
@@ -366,6 +366,11 @@ class EmployeeAttendanceService {
         return response.data;
     }
 
+    async getByDate(date: string): Promise<EmployeeAttendanceDto[]> {
+        const response = await api.get(`${this.endpoint}/by-date?date=${date}`);
+        return response.data;
+    }
+
     async getByDateRange(startDate: string, endDate: string): Promise<EmployeeAttendanceDto[]> {
         const response = await api.get(`${this.endpoint}/range?startDate=${startDate}&endDate=${endDate}`);
         return response.data;
@@ -376,8 +381,9 @@ class EmployeeAttendanceService {
         return response.data;
     }
 
-    async checkOut(id: number, dto: UpdateEmployeeAttendanceDto): Promise<void> {
-        await api.put(`${this.endpoint}/${id}/check-out`, dto);
+    async checkOut(id: number, dto: UpdateEmployeeAttendanceDto): Promise<EmployeeAttendanceDto> {
+        const response = await api.put(`${this.endpoint}/check-out/${id}`, dto);
+        return response.data;
     }
 
     async update(id: number, dto: UpdateEmployeeAttendanceDto): Promise<void> {

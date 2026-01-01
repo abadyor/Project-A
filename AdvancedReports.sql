@@ -10,7 +10,9 @@ GO
 -- ============================================
 -- 1. تقرير المبيعات الشهرية
 -- ============================================
-CREATE OR ALTER PROCEDURE sp_SalesMonthlyReport
+IF OBJECT_ID('sp_SalesMonthlyReport', 'P') IS NOT NULL DROP PROCEDURE sp_SalesMonthlyReport;
+GO
+CREATE PROCEDURE sp_SalesMonthlyReport
     @CompanyID INT,
     @Year INT,
     @Month INT = NULL
@@ -30,7 +32,7 @@ BEGIN
     WHERE ci.CompanyId = @CompanyID
         AND YEAR(ci.InvoiceDate) = @Year
         AND (@Month IS NULL OR MONTH(ci.InvoiceDate) = @Month)
-        AND ci.InvoiceStatus IN (1, 2, 3) -- Paid, PartiallyPaid, Issued
+        AND ci.Status IN (1, 2, 3) -- Paid, PartiallyPaid, Issued
     GROUP BY MONTH(ci.InvoiceDate), DATENAME(MONTH, ci.InvoiceDate)
     ORDER BY MonthNumber;
 END
@@ -39,7 +41,9 @@ GO
 -- ============================================
 -- 2. تقرير المصروفات التشغيلية
 -- ============================================
-CREATE OR ALTER PROCEDURE sp_OperatingExpensesReport
+IF OBJECT_ID('sp_OperatingExpensesReport', 'P') IS NOT NULL DROP PROCEDURE sp_OperatingExpensesReport;
+GO
+CREATE PROCEDURE sp_OperatingExpensesReport
     @CompanyID INT,
     @StartDate DATE,
     @EndDate DATE
@@ -83,7 +87,9 @@ GO
 -- ============================================
 -- 3. تقرير مؤشرات الأداء الرئيسية (KPI)
 -- ============================================
-CREATE OR ALTER PROCEDURE sp_KPIReport
+IF OBJECT_ID('sp_KPIReport', 'P') IS NOT NULL DROP PROCEDURE sp_KPIReport;
+GO
+CREATE PROCEDURE sp_KPIReport
     @CompanyID INT,
     @StartDate DATE,
     @EndDate DATE
@@ -94,10 +100,10 @@ BEGIN
     
     WITH CurrentPeriod AS (
         SELECT 
-            SUM(CASE WHEN a.Type = 3 THEN ed.CreditAmount ELSE 0 END) AS CurrentRevenue,
-            SUM(CASE WHEN a.Type = 4 THEN ed.DebitAmount ELSE 0 END) AS CurrentExpenses,
-            SUM(CASE WHEN a.Type = 0 AND a.AccountNameAR LIKE N'%نقد%' 
-                     THEN ed.DebitAmount - ed.CreditAmount ELSE 0 END) AS CurrentCash,
+            ISNULL(SUM(CASE WHEN a.Type = 3 THEN ed.CreditAmount ELSE 0 END), 0.0) AS CurrentRevenue,
+            ISNULL(SUM(CASE WHEN a.Type = 4 THEN ed.DebitAmount ELSE 0 END), 0.0) AS CurrentExpenses,
+            ISNULL(SUM(CASE WHEN a.Type = 0 AND a.AccountNameAR LIKE N'%نقد%' 
+                     THEN ed.DebitAmount - ed.CreditAmount ELSE 0 END), 0.0) AS CurrentCash,
             COUNT(DISTINCT ci.Id) AS CurrentInvoices,
             COUNT(DISTINCT c.Id) AS CurrentActiveCustomers
         FROM EntryDetails ed
@@ -112,8 +118,8 @@ BEGIN
     ),
     PreviousPeriod AS (
         SELECT 
-            SUM(CASE WHEN a.Type = 3 THEN ed.CreditAmount ELSE 0 END) AS PreviousRevenue,
-            SUM(CASE WHEN a.Type = 4 THEN ed.DebitAmount ELSE 0 END) AS PreviousExpenses
+            ISNULL(SUM(CASE WHEN a.Type = 3 THEN ed.CreditAmount ELSE 0 END), 0.0) AS PreviousRevenue,
+            ISNULL(SUM(CASE WHEN a.Type = 4 THEN ed.DebitAmount ELSE 0 END), 0.0) AS PreviousExpenses
         FROM EntryDetails ed
         JOIN ChartOfAccounts a ON ed.AccountId = a.Id
         JOIN GeneralJournals gj ON ed.JournalId = gj.Id
@@ -122,32 +128,34 @@ BEGIN
             AND gj.Posted = 1
     )
     SELECT 
-        cp.CurrentRevenue AS Revenue,
-        cp.CurrentExpenses AS Expenses,
-        cp.CurrentRevenue - cp.CurrentExpenses AS NetProfit,
-        ROUND((cp.CurrentRevenue - cp.CurrentExpenses) * 100.0 / NULLIF(cp.CurrentRevenue, 0), 2) AS ProfitMargin,
-        ROUND((cp.CurrentRevenue - pp.PreviousRevenue) * 100.0 / NULLIF(pp.PreviousRevenue, 0), 2) AS RevenueGrowth,
-        ROUND((cp.CurrentExpenses - pp.PreviousExpenses) * 100.0 / NULLIF(pp.PreviousExpenses, 0), 2) AS ExpenseGrowth,
-        cp.CurrentActiveCustomers AS ActiveCustomers,
-        cp.CurrentInvoices AS MonthlyInvoices,
-        cp.CurrentCash AS CashBalance,
-        ROUND(cp.CurrentCash * 100.0 / NULLIF(cp.CurrentExpenses, 0), 2) AS CashCoverageRatio,
+        ISNULL(cp.CurrentRevenue, 0.0) AS Revenue,
+        ISNULL(cp.CurrentExpenses, 0.0) AS Expenses,
+        ISNULL(cp.CurrentRevenue - cp.CurrentExpenses, 0.0) AS NetProfit,
+        ROUND(ISNULL((cp.CurrentRevenue - cp.CurrentExpenses) * 100.0 / NULLIF(cp.CurrentRevenue, 0), 0.0), 2) AS ProfitMargin,
+        ROUND(ISNULL((cp.CurrentRevenue - pp.PreviousRevenue) * 100.0 / NULLIF(pp.PreviousRevenue, 0), 0.0), 2) AS RevenueGrowth,
+        ROUND(ISNULL((cp.CurrentExpenses - pp.PreviousExpenses) * 100.0 / NULLIF(pp.PreviousExpenses, 0), 0.0), 2) AS ExpenseGrowth,
+        ISNULL(cp.CurrentActiveCustomers, 0) AS ActiveCustomers,
+        ISNULL(cp.CurrentInvoices, 0) AS MonthlyInvoices,
+        ISNULL(cp.CurrentCash, 0.0) AS CashBalance,
+        ROUND(ISNULL(cp.CurrentCash * 100.0 / NULLIF(cp.CurrentExpenses, 0), 0.0), 2) AS CashCoverageRatio,
         CASE 
-            WHEN (cp.CurrentRevenue - cp.CurrentExpenses) > (pp.PreviousRevenue - pp.PreviousExpenses) 
+            WHEN (ISNULL(cp.CurrentRevenue, 0) - ISNULL(cp.CurrentExpenses, 0)) > (ISNULL(pp.PreviousRevenue, 0) - ISNULL(pp.PreviousExpenses, 0)) 
             THEN N'ممتاز'
-            WHEN (cp.CurrentRevenue - cp.CurrentExpenses) > 0 
+            WHEN (ISNULL(cp.CurrentRevenue, 0) - ISNULL(cp.CurrentExpenses, 0)) > 0 
             THEN N'جيد'
             ELSE N'بحاجة لتحسين'
         END AS PerformanceRating
     FROM CurrentPeriod cp
-    CROSS JOIN PreviousPeriod pp;
+    LEFT JOIN PreviousPeriod pp ON 1=1;
 END
 GO
 
 -- ============================================
 -- 4. تقرير الإيرادات حسب المشروع
 -- ============================================
-CREATE OR ALTER PROCEDURE sp_RevenueByProjectReport
+IF OBJECT_ID('sp_RevenueByProjectReport', 'P') IS NOT NULL DROP PROCEDURE sp_RevenueByProjectReport;
+GO
+CREATE PROCEDURE sp_RevenueByProjectReport
     @CompanyID INT,
     @StartDate DATE,
     @EndDate DATE
@@ -160,17 +168,17 @@ BEGIN
         p.ContractValue,
         p.StartDate,
         p.EndDate,
-        p.ProjectStatus,
+        p.Status,
         COUNT(DISTINCT ci.Id) AS NumberOfInvoices,
         ISNULL(SUM(ci.NetAmount), 0) AS TotalBilled,
         ISNULL(SUM(ci.PaidAmount), 0) AS TotalPaid,
         ISNULL(SUM(ci.BalanceAmount), 0) AS TotalDue,
         ROUND(ISNULL(SUM(ci.PaidAmount), 0) * 100.0 / NULLIF(SUM(ci.NetAmount), 0), 2) AS CollectionPercentage,
         CASE 
-            WHEN p.ProjectStatus = 2 AND ISNULL(SUM(ci.BalanceAmount), 0) = 0 THEN N'مكتمل ومسدد'
-            WHEN p.ProjectStatus = 2 AND ISNULL(SUM(ci.BalanceAmount), 0) > 0 THEN N'مكتمل وغير مسدد'
-            WHEN p.ProjectStatus = 1 AND ISNULL(SUM(ci.NetAmount), 0) < p.ContractValue * 0.5 THEN N'في بدايته'
-            WHEN p.ProjectStatus = 1 AND ISNULL(SUM(ci.NetAmount), 0) >= p.ContractValue * 0.5 THEN N'متقدم'
+            WHEN p.Status = 2 AND ISNULL(SUM(ci.BalanceAmount), 0) = 0 THEN N'مكتمل ومسدد'
+            WHEN p.Status = 2 AND ISNULL(SUM(ci.BalanceAmount), 0) > 0 THEN N'مكتمل وغير مسدد'
+            WHEN p.Status = 1 AND ISNULL(SUM(ci.NetAmount), 0) < p.ContractValue * 0.5 THEN N'في بدايته'
+            WHEN p.Status = 1 AND ISNULL(SUM(ci.NetAmount), 0) >= p.ContractValue * 0.5 THEN N'متقدم'
             ELSE N'قيد التنفيذ'
         END AS ProjectStage
     FROM Projects p
@@ -179,7 +187,7 @@ BEGIN
         AND ci.InvoiceDate BETWEEN @StartDate AND @EndDate
     WHERE p.CompanyId = @CompanyID
     GROUP BY p.Id, p.ProjectCode, p.ProjectName, c.CustomerName, 
-             p.ContractValue, p.StartDate, p.EndDate, p.ProjectStatus
+             p.ContractValue, p.StartDate, p.EndDate, p.Status
     HAVING ISNULL(SUM(ci.NetAmount), 0) > 0
     ORDER BY ISNULL(SUM(ci.NetAmount), 0) DESC;
 END
@@ -188,7 +196,9 @@ GO
 -- ============================================
 -- 5. تقرير المخزون الراكد
 -- ============================================
-CREATE OR ALTER PROCEDURE sp_SlowMovingInventoryReport
+IF OBJECT_ID('sp_SlowMovingInventoryReport', 'P') IS NOT NULL DROP PROCEDURE sp_SlowMovingInventoryReport;
+GO
+CREATE PROCEDURE sp_SlowMovingInventoryReport
     @CompanyID INT,
     @DaysThreshold INT = 90
 AS

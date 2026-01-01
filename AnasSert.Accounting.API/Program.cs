@@ -2,7 +2,6 @@
 using AnasSert.Accounting.Infrastructure;
 using AnasSert.Accounting.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -52,9 +51,27 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// CORS
+// Authorization with Permissions
+builder.Services.AddAuthorization(options =>
+{
+    // Add permission-based policies dynamically
+    // Note: We'll register policies at runtime after database seeding
+});
+
+// Register Permission Authorization Handler
+builder.Services.AddScoped<Microsoft.AspNetCore.Authorization.IAuthorizationHandler, AnasSert.Accounting.API.Authorization.PermissionAuthorizationHandler>();
+
+// CORS - إعدادات خاصة لـ NextJS
 builder.Services.AddCors(options =>
 {
+    options.AddPolicy("AllowNextJS", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000", "http://localhost:3001", "http://localhost:5173")
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+    });
+
     options.AddPolicy("AllowAll", policy =>
     {
         policy.AllowAnyOrigin()
@@ -85,8 +102,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-// CORS - يجب أن يكون قبل UseHttpsRedirection
-app.UseCors("AllowAll");
+// CORS - استخدام NextJS policy
+app.UseCors("AllowNextJS");
 
 // HTTPS Redirection - تعطيل في Development لتجنب مشاكل CORS
 if (!app.Environment.IsDevelopment())

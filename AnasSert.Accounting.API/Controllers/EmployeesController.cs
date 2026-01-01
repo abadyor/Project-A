@@ -7,7 +7,7 @@ using System.Security.Claims;
 namespace AnasSert.Accounting.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/HR/[controller]")]
     public class EmployeesController : BaseController<Employee, EmployeeDto, CreateEmployeeDto, UpdateEmployeeDto>
     {
         private readonly IEmployeeService _employeeService;

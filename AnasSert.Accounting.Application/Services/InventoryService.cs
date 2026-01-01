@@ -186,6 +186,18 @@ namespace AnasSert.Accounting.Application.Services
                 );
         }
 
+        public async Task<IReadOnlyList<InventoryItemDto>> GetAllItemsAsync()
+        {
+            var items = await _inventoryItemRepository.ListAllAsync();
+            return items.Select(MapToItemDto).ToList();
+        }
+
+        public async Task<InventoryItemDto?> GetItemByIdAsync(int id)
+        {
+            var item = await _inventoryItemRepository.GetByIdAsync(id);
+            return item != null ? MapToItemDto(item) : null;
+        }
+
         #endregion
 
         #region Mapping Methods
@@ -359,6 +371,28 @@ namespace AnasSert.Accounting.Application.Services
             transaction.TotalCost = transaction.Quantity * transaction.UnitCost;
         }
 
+        private static InventoryItemDto MapToItemDto(InventoryItem item)
+        {
+            return new InventoryItemDto
+            {
+                Id = item.Id,
+                ItemCode = item.ItemCode,
+                ItemNameAR = item.ItemNameAR,
+                ItemNameEN = item.ItemNameEN,
+                ItemType = item.ItemType,
+                UnitOfMeasure = item.UnitOfMeasure,
+                UnitCost = item.UnitCost,
+                SellingPrice = item.SellingPrice,
+                MinStockLevel = item.MinStockLevel,
+                MaxStockLevel = item.MaxStockLevel,
+                CurrentStock = item.CurrentStock,
+                CompanyId = item.CompanyId,
+                Status = item.Status,
+                CreatedAt = item.CreatedAt,
+                CreatedBy = item.CreatedBy
+            };
+        }
+
         #endregion
 
         #region Transaction Methods
@@ -412,6 +446,69 @@ namespace AnasSert.Accounting.Application.Services
                 throw new KeyNotFoundException($"Inventory transaction with id {id} not found");
 
             await _transactionRepository.DeleteAsync(transaction);
+        }
+
+        #endregion
+
+        #region Inventory Item Methods
+
+        public async Task<InventoryItemDto> CreateItemAsync(CreateInventoryItemDto dto)
+        {
+            var item = MapToItemEntity(dto);
+            await _inventoryItemRepository.AddAsync(item);
+            return MapToItemDto(item);
+        }
+
+        public async Task UpdateItemAsync(int id, UpdateInventoryItemDto dto)
+        {
+            var item = await _inventoryItemRepository.GetByIdAsync(id);
+            if (item == null)
+                throw new KeyNotFoundException($"Inventory item with id {id} not found");
+
+            MapToExistingItemEntity(dto, item);
+            await _inventoryItemRepository.UpdateAsync(item);
+        }
+
+        public async Task DeleteItemAsync(int id)
+        {
+            var item = await _inventoryItemRepository.GetByIdAsync(id);
+            if (item == null)
+                throw new KeyNotFoundException($"Inventory item with id {id} not found");
+
+            await _inventoryItemRepository.DeleteAsync(item);
+        }
+
+        private static InventoryItem MapToItemEntity(CreateInventoryItemDto dto)
+        {
+            return new InventoryItem
+            {
+                ItemCode = dto.ItemCode,
+                ItemNameAR = dto.ItemNameAR,
+                ItemNameEN = dto.ItemNameEN,
+                ItemType = dto.ItemType,
+                UnitOfMeasure = dto.UnitOfMeasure,
+                UnitCost = dto.UnitCost,
+                SellingPrice = dto.SellingPrice,
+                MinStockLevel = dto.MinStockLevel,
+                MaxStockLevel = dto.MaxStockLevel,
+                CurrentStock = 0, // Start with zero stock
+                CompanyId = dto.CompanyId,
+                Status = InventoryStatus.Active,
+                CreatedAt = DateTime.UtcNow
+            };
+        }
+
+        private static void MapToExistingItemEntity(UpdateInventoryItemDto dto, InventoryItem item)
+        {
+            if (!string.IsNullOrEmpty(dto.ItemNameAR)) item.ItemNameAR = dto.ItemNameAR;
+            if (!string.IsNullOrEmpty(dto.ItemNameEN)) item.ItemNameEN = dto.ItemNameEN;
+            if (dto.ItemType.HasValue) item.ItemType = dto.ItemType.Value;
+            if (!string.IsNullOrEmpty(dto.UnitOfMeasure)) item.UnitOfMeasure = dto.UnitOfMeasure;
+            if (dto.UnitCost.HasValue) item.UnitCost = dto.UnitCost.Value;
+            if (dto.SellingPrice.HasValue) item.SellingPrice = dto.SellingPrice.Value;
+            if (dto.MinStockLevel.HasValue) item.MinStockLevel = dto.MinStockLevel.Value;
+            if (dto.MaxStockLevel.HasValue) item.MaxStockLevel = dto.MaxStockLevel.Value;
+            if (dto.Status.HasValue) item.Status = dto.Status.Value;
         }
 
         #endregion

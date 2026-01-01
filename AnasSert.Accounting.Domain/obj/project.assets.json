@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj",
+      "projectUniqueName": "e:\\Anas Sert Company\\AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj",
       "projectName": "AnasSert.Accounting.Domain",
-      "projectPath": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj",
+      "projectPath": "e:\\Anas Sert Company\\AnasSert.Accounting.Domain\\AnasSert.Accounting.Domain.csproj",
       "packagesPath": "C:\\Users\\abdoprogramming\\.nuget\\packages\\",
-      "outputPath": "E:\\Anas Sert Company\\AnasSert.Accounting.Domain\\obj\\",
+      "outputPath": "e:\\Anas Sert Company\\AnasSert.Accounting.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

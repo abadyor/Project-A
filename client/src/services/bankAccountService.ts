@@ -23,6 +23,7 @@ export type BankAccountTypeNum = typeof BankAccountType[keyof typeof BankAccount
 export interface BankAccount extends BaseEntity {
     accountNumber: string;
     bankName: string;
+    bankNameAR: string;
     branchName?: string;
     accountType: BankAccountTypeNum;
     currencyCode: string;
@@ -36,6 +37,7 @@ export interface BankAccount extends BaseEntity {
 export interface CreateBankAccountDto {
     accountNumber: string;
     bankName: string;
+    bankNameAR: string;
     branchName?: string;
     accountType: BankAccountTypeNum;
     currencyCode: string;

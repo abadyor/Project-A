@@ -1,10 +1,13 @@
 import { GenericService, type BaseEntity } from './genericService';
 
 export const ProjectStatus = {
-    Active: 0,
-    Completed: 1,
-    OnHold: 2,
-    Cancelled: 3
+    Pending: 0,
+    Planning: 1,
+    Active: 2,
+    OnHold: 3,
+    Completed: 4,
+    Cancelled: 5,
+    Suspended: 6
 } as const;
 
 export type ProjectStatusNum = typeof ProjectStatus[keyof typeof ProjectStatus];
@@ -12,6 +15,7 @@ export type ProjectStatusNum = typeof ProjectStatus[keyof typeof ProjectStatus];
 export interface Project extends BaseEntity {
     projectCode: string;
     projectName: string;
+    projectNameAR: string;
     projectDescription?: string;
     contractNumber: string;
     contractValue: number;

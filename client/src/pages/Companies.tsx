@@ -6,6 +6,7 @@ import { GlassCard } from '../components/GlassCard';
 import { DataGrid } from '../components/DataGrid';
 import { Modal } from '../components/Modal';
 import { EntityForm, type FieldConfig } from '../components/EntityForm';
+import { PermissionGuard } from '../components/PermissionGuard';
 
 const Companies = () => {
     const queryClient = useQueryClient();
@@ -108,11 +109,20 @@ const Companies = () => {
     const editingCompany = editingId ? companies?.find(c => c.id === editingId) : undefined;
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <PermissionGuard module="Companies" permissionType="View" fallback={
+            <div className="flex items-center justify-center h-96">
+                <div className="text-center">
+                    <Shield className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+                    <h3 className="mb-2 text-lg font-medium text-gray-900">غير مصرح لك بالوصول</h3>
+                    <p className="text-gray-500">ليس لديك صلاحية لعرض صفحة الشركات</p>
+                </div>
+            </div>
+        }>
+            <div className="space-y-8 duration-700 animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <div>
                     <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">إدارة الشركات</h1>
-                    <p className="text-gray-500 mt-1">إدارة بيانات الشركات التابعة والقابضة في المجموعة.</p>
+                    <p className="mt-1 text-gray-500">إدارة بيانات الشركات التابعة والقابضة في المجموعة.</p>
                 </div>
                 <button
                     onClick={() => { setEditingId(null); setIsModalOpen(true); }}
@@ -122,13 +132,13 @@ const Companies = () => {
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {stats.map((s, i) => (
-                    <GlassCard key={i} className="py-4 px-6 flex items-center gap-4">
+                    <GlassCard key={i} className="flex items-center gap-4 px-6 py-4">
                         <div className={`p-3 rounded-2xl ${s.color}`}>{s.icon}</div>
                         <div>
-                            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">{s.label}</p>
-                            <p className="text-2xl font-black text-gray-900 leading-tight">{s.value}</p>
+                            <p className="text-xs font-bold tracking-wider text-gray-400 uppercase">{s.label}</p>
+                            <p className="text-2xl font-black leading-tight text-gray-900">{s.value}</p>
                         </div>
                     </GlassCard>
                 ))}
@@ -145,7 +155,7 @@ const Companies = () => {
                             accessor: (c: any) => (
                                 <div className="flex flex-col">
                                     <span className="font-bold text-gray-900">{c.companyName}</span>
-                                    <span className="text-xs text-blue-600 font-mono">{c.taxNumber}</span>
+                                    <span className="font-mono text-xs text-blue-600">{c.taxNumber}</span>
                                 </div>
                             )
                         },
@@ -189,7 +199,7 @@ const Companies = () => {
                     actions={(c: any) => (
                         <button
                             onClick={(e) => { e.stopPropagation(); handleDelete(c.id); }}
-                            className="p-2 hover:bg-red-50 text-red-400 hover:text-red-600 rounded-lg transition-colors"
+                            className="p-2 text-red-400 transition-colors rounded-lg hover:bg-red-50 hover:text-red-600"
                         >
                             ×
                         </button>
@@ -224,6 +234,7 @@ const Companies = () => {
                 />
             </Modal>
         </div>
+        </PermissionGuard>
     );
 };
 

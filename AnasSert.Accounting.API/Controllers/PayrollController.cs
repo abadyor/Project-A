@@ -8,23 +8,26 @@ using System.Security.Claims;
 namespace AnasSert.Accounting.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/HR/payrolls")]
     [Authorize]
-    public class PayrollController : BaseController<PayrollEntry, PayrollEntryDto, CreatePayrollEntryDto, UpdatePayrollEntryDto>
+    public class PayrollController : BaseController<Payroll, PayrollDto, CreatePayrollDto, UpdatePayrollDto>
     {
-        private readonly IGenericService<PayrollEntry, PayrollEntryDto, CreatePayrollEntryDto, UpdatePayrollEntryDto> _payrollService;
+        private readonly IGenericService<Payroll, PayrollDto, CreatePayrollDto, UpdatePayrollDto> _payrollService;
         private readonly IGenericService<PayrollComponent, PayrollComponentDto, CreatePayrollComponentDto, UpdatePayrollComponentDto> _componentService;
         private readonly IGenericService<PayrollPeriod, PayrollPeriodDto, CreatePayrollPeriodDto, UpdatePayrollPeriodDto> _periodService;
+        private readonly IHRService _hrService;
 
         public PayrollController(
-            IGenericService<PayrollEntry, PayrollEntryDto, CreatePayrollEntryDto, UpdatePayrollEntryDto> payrollService,
+            IGenericService<Payroll, PayrollDto, CreatePayrollDto, UpdatePayrollDto> payrollService,
             IGenericService<PayrollComponent, PayrollComponentDto, CreatePayrollComponentDto, UpdatePayrollComponentDto> componentService,
-            IGenericService<PayrollPeriod, PayrollPeriodDto, CreatePayrollPeriodDto, UpdatePayrollPeriodDto> periodService)
+            IGenericService<PayrollPeriod, PayrollPeriodDto, CreatePayrollPeriodDto, UpdatePayrollPeriodDto> periodService,
+            IHRService hrService)
             : base(payrollService)
         {
             _payrollService = payrollService;
             _componentService = componentService;
             _periodService = periodService;
+            _hrService = hrService;
         }
 
         [HttpGet("components")]
@@ -90,9 +93,8 @@ namespace AnasSert.Accounting.API.Controllers
         {
             try
             {
-                var entries = await _payrollService.GetAllAsync();
-                var employeePayroll = entries.Where(e =>
-                    e.EmployeeId == employeeId && e.PayrollPeriodId == periodId).ToList();
+                var entries = await _hrService.GetPayrollEntriesByPeriodAsync(periodId);
+                var employeePayroll = entries.Where(e => e.EmployeeId == employeeId).ToList();
                 return Ok(employeePayroll);
             }
             catch (Exception ex)
@@ -106,23 +108,8 @@ namespace AnasSert.Accounting.API.Controllers
         {
             try
             {
-                // This would typically be handled by a payroll calculation service
-                // For now, returning a basic calculation
-                var entries = await _payrollService.GetAllAsync();
-                var periodEntries = entries.Where(e =>
-                    e.EmployeeId == employeeId && e.PayrollPeriodId == periodId).ToList();
-
-                var result = new PayrollCalculationResultDto
-                {
-                    EmployeeId = employeeId,
-                    PayrollPeriodId = periodId,
-                    TotalEarnings = periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Earning).Sum(e => e.Amount),
-                    TotalDeductions = periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Deduction).Sum(e => e.Amount),
-                    NetPay = periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Earning).Sum(e => e.Amount) -
-                            periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Deduction).Sum(e => e.Amount)
-                };
-
-                return Ok();
+                var result = await _hrService.CalculatePayrollAsync(employeeId, periodId);
+                return Ok(result);
             }
             catch (Exception ex)
             {
@@ -138,25 +125,23 @@ namespace AnasSert.Accounting.API.Controllers
                 var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? User.Identity?.Name ?? "System";
 
                 // Get current period
-                var period = await _periodService.GetByIdAsync(periodId);
+                var period = await _hrService.GetPayrollPeriodByIdAsync(periodId);
                 if (period == null)
                     return NotFound("Payroll period not found");
 
-                // Calculate totals
-                var entries = await _payrollService.GetAllAsync();
-                var periodEntries = entries.Where(e => e.PayrollPeriodId == periodId).ToList();
+                // Get entries to calculate totals
+                var entries = await _hrService.GetPayrollEntriesByPeriodAsync(periodId);
 
                 var updateDto = new UpdatePayrollPeriodDto
                 {
                     IsClosed = true,
-                    TotalEarnings = periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Earning).Sum(e => e.Amount),
-                    TotalDeductions = periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Deduction).Sum(e => e.Amount),
-                    NetPay = periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Earning).Sum(e => e.Amount) -
-                            periodEntries.Where(e => e.Component?.ComponentType == ComponentType.Deduction).Sum(e => e.Amount)
+                    TotalEarnings = entries.Where(e => e.Component?.ComponentType == ComponentType.Earning).Sum(e => e.Amount),
+                    TotalDeductions = entries.Where(e => e.Component?.ComponentType == ComponentType.Deduction).Sum(e => e.Amount),
+                    NetPay = entries.Where(e => e.Component?.ComponentType == ComponentType.Earning).Sum(e => e.Amount) -
+                            entries.Where(e => e.Component?.ComponentType == ComponentType.Deduction).Sum(e => e.Amount)
                 };
 
-                await _periodService.UpdateAsync(periodId, updateDto, userId);
-                return Ok();
+                await _hrService.UpdatePayrollPeriodAsync(periodId, updateDto);
                 return Ok();
             }
             catch (Exception ex)

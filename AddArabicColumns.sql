@@ -1,0 +1,99 @@
+// SQL Script to add missing Arabic columns
+// Run this script directly on your database
+
+USE [AnasSertAccountingDB];
+GO
+
+-- Add ProjectNameAR to Projects table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Projects' AND COLUMN_NAME = 'ProjectNameAR')
+BEGIN
+    ALTER TABLE Projects ADD ProjectNameAR NVARCHAR(200) NOT NULL DEFAULT '';
+END
+GO
+
+-- Add CustomerNameAR to Customers table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Customers' AND COLUMN_NAME = 'CustomerNameAR')
+BEGIN
+    ALTER TABLE Customers ADD CustomerNameAR NVARCHAR(200) NOT NULL DEFAULT '';
+END
+GO
+
+-- Add SupplierNameAR to Suppliers table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Suppliers' AND COLUMN_NAME = 'SupplierNameAR')
+BEGIN
+    ALTER TABLE Suppliers ADD SupplierNameAR NVARCHAR(200) NOT NULL DEFAULT '';
+END
+GO
+
+-- Add AccountNameAR to ChartOfAccounts table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'ChartOfAccounts' AND COLUMN_NAME = 'AccountNameAR')
+BEGIN
+    ALTER TABLE ChartOfAccounts ADD AccountNameAR NVARCHAR(200) NOT NULL DEFAULT '';
+END
+GO
+
+-- Add EmployeeNameAR to Employees table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Employees' AND COLUMN_NAME = 'EmployeeNameAR')
+BEGIN
+    ALTER TABLE Employees ADD EmployeeNameAR NVARCHAR(200) NOT NULL DEFAULT '';
+END
+GO
+
+-- Add CurrentBalance to ChartOfAccounts table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'ChartOfAccounts' AND COLUMN_NAME = 'CurrentBalance')
+BEGIN
+    ALTER TABLE ChartOfAccounts ADD CurrentBalance DECIMAL(18,2) NOT NULL DEFAULT 0;
+END
+GO
+
+-- Add CompanyNameAR to Companies table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Companies' AND COLUMN_NAME = 'CompanyNameAR')
+BEGIN
+    ALTER TABLE Companies ADD CompanyNameAR NVARCHAR(200) NOT NULL DEFAULT '';
+END
+GO
+
+-- Add PaymentDate to CustomerInvoices table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CustomerInvoices' AND COLUMN_NAME = 'PaymentDate')
+BEGIN
+    ALTER TABLE CustomerInvoices ADD PaymentDate DATETIME NULL;
+END
+GO
+
+-- Add PaymentDate to SupplierInvoices table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'SupplierInvoices' AND COLUMN_NAME = 'PaymentDate')
+BEGIN
+    ALTER TABLE SupplierInvoices ADD PaymentDate DATETIME NULL;
+END
+GO
+
+-- Add NameAR to FixedAssets table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'FixedAssets' AND COLUMN_NAME = 'NameAR')
+BEGIN
+    ALTER TABLE FixedAssets ADD NameAR NVARCHAR(200) NULL;
+END
+GO
+
+-- Add NameAR to InventoryItems table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'InventoryItems' AND COLUMN_NAME = 'NameAR')
+BEGIN
+    ALTER TABLE InventoryItems ADD NameAR NVARCHAR(200) NULL;
+END
+GO
+
+-- Add NameAR to CostCenters table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CostCenters' AND COLUMN_NAME = 'NameAR')
+BEGIN
+    ALTER TABLE CostCenters ADD NameAR NVARCHAR(200) NULL;
+END
+GO
+
+-- Add NameAR to BankAccounts table
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'BankAccounts' AND COLUMN_NAME = 'NameAR')
+BEGIN
+    ALTER TABLE BankAccounts ADD NameAR NVARCHAR(200) NULL;
+END
+GO
+
+PRINT 'All missing columns added successfully!';
+GO

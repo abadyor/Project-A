@@ -7,6 +7,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public int Id { get; set; }
         public string CustomerCode { get; set; } = string.Empty;
         public string CustomerName { get; set; } = string.Empty;
+        public string CustomerNameAR { get; set; } = string.Empty;
         public CustomerType CustomerType { get; set; }
         public string? TaxNumber { get; set; }
         public string? City { get; set; }
@@ -21,6 +22,7 @@ namespace AnasSert.Accounting.Application.DTOs
     {
         public string CustomerCode { get; set; } = string.Empty;
         public string CustomerName { get; set; } = string.Empty;
+        public string CustomerNameAR { get; set; } = string.Empty;
         public CustomerType CustomerType { get; set; }
         public string? TaxNumber { get; set; }
         public string? City { get; set; }

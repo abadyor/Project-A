@@ -1,5 +1,6 @@
 using System;
 using AnasSert.Accounting.Domain.Common;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AnasSert.Accounting.Domain.Entities
 {
@@ -35,6 +36,14 @@ namespace AnasSert.Accounting.Domain.Entities
         public string ItemCode { get; set; } = string.Empty;
         public string ItemNameAR { get; set; } = string.Empty;
         public string? ItemNameEN { get; set; }
+
+        [NotMapped]
+        public string? NameAR 
+        { 
+            get => ItemNameAR; 
+            set => ItemNameAR = value ?? string.Empty; 
+        }
+
         public string ItemName => ItemNameEN ?? ItemNameAR;
         public ItemType ItemType { get; set; }
         public string UnitOfMeasure { get; set; } = string.Empty;
@@ -47,8 +56,12 @@ namespace AnasSert.Accounting.Domain.Entities
         
         public int CompanyId { get; set; }
         public Company? Company { get; set; }
+        
         public InventoryStatus Status { get; set; } = InventoryStatus.Active;
-        public bool IsActive => Status == InventoryStatus.Active;
+        
+        // Persisted column for queries
+        public bool IsActive { get; set; } = true;
+        
         public ICollection<InventoryTransaction> Transactions { get; set; } = new List<InventoryTransaction>();
     }
 

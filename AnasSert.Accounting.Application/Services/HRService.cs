@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace AnasSert.Accounting.Application.Services
 {
-    public class HRService : IHRService
+    public class HRService : IHRService, IGenericService<EmployeeAttendance, EmployeeAttendanceDto, CreateEmployeeAttendanceDto, UpdateEmployeeAttendanceDto>
     {
         private readonly IAsyncRepository<EmployeeAttendance> _attendanceRepository;
         private readonly IAsyncRepository<LeaveRequest> _leaveRequestRepository;
@@ -54,8 +54,27 @@ namespace AnasSert.Accounting.Application.Services
 
         public async Task<IReadOnlyList<EmployeeAttendanceDto>> GetAttendancesByDateRangeAsync(DateTime startDate, DateTime endDate)
         {
-            var spec = new AttendanceByDateRangeSpecification(startDate, endDate);
-            var attendances = await _attendanceRepository.ListAsync(spec);
+            var attendances = await _attendanceRepository.ListAsync();
+            var filteredAttendances = attendances
+                .Where(a => a.AttendanceDate >= startDate && a.AttendanceDate <= endDate)
+                .ToList();
+            return filteredAttendances.Select(MapToAttendanceDto).ToList();
+        }
+
+        public async Task<IReadOnlyList<EmployeeAttendanceDto>> GetAttendanceReportAsync(
+            int? employeeId, DateTime? startDate, DateTime? endDate)
+        {
+            var attendances = await _attendanceRepository.ListAsync();
+
+            if (employeeId.HasValue)
+                attendances = attendances.Where(a => a.EmployeeId == employeeId.Value).ToList();
+
+            if (startDate.HasValue)
+                attendances = attendances.Where(a => a.AttendanceDate >= startDate.Value).ToList();
+
+            if (endDate.HasValue)
+                attendances = attendances.Where(a => a.AttendanceDate <= endDate.Value).ToList();
+
             return attendances.Select(MapToAttendanceDto).ToList();
         }
 
@@ -64,7 +83,7 @@ namespace AnasSert.Accounting.Application.Services
             var attendance = new EmployeeAttendance
             {
                 EmployeeId = dto.EmployeeId,
-                CheckInTime = dto.CheckInTime,
+                CheckInTime = dto.CheckInTime ?? DateTime.UtcNow,
                 AttendanceType = dto.AttendanceType,
                 Notes = dto.Notes,
                 CreatedAt = DateTime.UtcNow
@@ -190,6 +209,30 @@ namespace AnasSert.Accounting.Application.Services
             return dto;
         }
 
+        public async Task UpdateLeaveRequestAsync(int id, UpdateLeaveRequestDto dto)
+        {
+            var leaveRequest = await _leaveRequestRepository.GetByIdAsync(id);
+            if (leaveRequest == null)
+                throw new KeyNotFoundException($"Leave request with id {id} not found");
+
+            if (dto.LeaveType.HasValue) leaveRequest.LeaveType = dto.LeaveType.Value;
+            if (dto.StartDate.HasValue) leaveRequest.StartDate = dto.StartDate.Value;
+            if (dto.EndDate.HasValue) leaveRequest.EndDate = dto.EndDate.Value;
+            if (dto.DaysRequested.HasValue) leaveRequest.DaysRequested = dto.DaysRequested.Value;
+            if (dto.Reason != null) leaveRequest.Reason = dto.Reason;
+
+            await _leaveRequestRepository.UpdateAsync(leaveRequest);
+        }
+
+        public async Task DeleteLeaveRequestAsync(int id)
+        {
+            var leaveRequest = await _leaveRequestRepository.GetByIdAsync(id);
+            if (leaveRequest == null)
+                throw new KeyNotFoundException($"Leave request with id {id} not found");
+
+            await _leaveRequestRepository.DeleteAsync(leaveRequest);
+        }
+
         #endregion
 
         #region Leave Balance Methods
@@ -313,6 +356,20 @@ namespace AnasSert.Accounting.Application.Services
                 throw new KeyNotFoundException($"Payroll component with id {id} not found");
 
             await _payrollComponentRepository.DeleteAsync(component);
+        }
+
+        public async Task<IReadOnlyList<PayrollComponentDto>> GetActivePayrollComponentsAsync()
+        {
+            var components = await _payrollComponentRepository.ListAsync();
+            var activeComponents = components.Where(c => c.IsActive).ToList();
+            return activeComponents.Select(MapToPayrollComponentDto).ToList();
+        }
+
+        public async Task<IReadOnlyList<PayrollComponentDto>> GetPayrollComponentsByTypeAsync(string componentType)
+        {
+            var components = await _payrollComponentRepository.ListAsync();
+            var filteredComponents = components.Where(c => c.ComponentType.ToString() == componentType).ToList();
+            return filteredComponents.Select(MapToPayrollComponentDto).ToList();
         }
 
         #endregion
@@ -511,6 +568,34 @@ namespace AnasSert.Accounting.Application.Services
             throw new NotImplementedException("Requires PayrollPeriod repository");
         }
 
+        #endregion
+
+        #region IGenericService<EmployeeAttendance> Implementation
+        async Task<IReadOnlyList<EmployeeAttendanceDto>> IGenericService<EmployeeAttendance, EmployeeAttendanceDto, CreateEmployeeAttendanceDto, UpdateEmployeeAttendanceDto>.GetAllAsync()
+        {
+            return await GetAllAttendancesAsync();
+        }
+
+        async Task<EmployeeAttendanceDto?> IGenericService<EmployeeAttendance, EmployeeAttendanceDto, CreateEmployeeAttendanceDto, UpdateEmployeeAttendanceDto>.GetByIdAsync(int id)
+        {
+            return await GetAttendanceByIdAsync(id);
+        }
+
+        async Task<EmployeeAttendanceDto> IGenericService<EmployeeAttendance, EmployeeAttendanceDto, CreateEmployeeAttendanceDto, UpdateEmployeeAttendanceDto>.CreateAsync(CreateEmployeeAttendanceDto dto, string createdBy)
+        {
+            var result = await CreateAttendanceAsync(dto);
+            return result;
+        }
+
+        async Task IGenericService<EmployeeAttendance, EmployeeAttendanceDto, CreateEmployeeAttendanceDto, UpdateEmployeeAttendanceDto>.UpdateAsync(int id, UpdateEmployeeAttendanceDto dto, string modifiedBy)
+        {
+            await UpdateAttendanceAsync(id, dto);
+        }
+
+        async Task IGenericService<EmployeeAttendance, EmployeeAttendanceDto, CreateEmployeeAttendanceDto, UpdateEmployeeAttendanceDto>.DeleteAsync(int id)
+        {
+            await DeleteAttendanceAsync(id);
+        }
         #endregion
     }
 }

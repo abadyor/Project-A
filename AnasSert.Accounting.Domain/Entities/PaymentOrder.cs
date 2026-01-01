@@ -44,6 +44,9 @@ namespace AnasSert.Accounting.Domain.Entities
         
         public PaymentStatus PaymentStatus { get; set; }
         
+        public int? PaymentBatchId { get; set; }
+        public PaymentBatch? PaymentBatch { get; set; }
+        
         public int? JournalId { get; set; }
         public GeneralJournal? Journal { get; set; }
         

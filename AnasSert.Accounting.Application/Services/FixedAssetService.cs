@@ -11,8 +11,7 @@ namespace AnasSert.Accounting.Application.Services
 {
     public interface IFixedAssetService : IGenericService<FixedAsset, FixedAssetDto, CreateFixedAssetDto, UpdateFixedAssetDto>
     {
-        Task<FixedAssetDto> CreateAsync(CreateFixedAssetDto createDto, string createdBy);
-        Task UpdateAsync(int id, UpdateFixedAssetDto updateDto, string modifiedBy);
+
         Task TransferAsync(int id, int newCostCenterId, string transferredBy);
         Task MaintenanceAsync(int id, string maintenanceBy, string notes);
         Task DisposeAsync(int id, string disposedBy, string reason);

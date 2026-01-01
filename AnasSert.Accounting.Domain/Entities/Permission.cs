@@ -13,7 +13,10 @@ namespace AnasSert.Accounting.Domain.Entities
         Post,
         Close,
         Export,
-        Import
+        Import,
+        Generate,
+        Manage,
+        Admin
     }
 
     public enum ModuleType
@@ -36,6 +39,13 @@ namespace AnasSert.Accounting.Domain.Entities
         Consolidation,
         Users,
         Roles,
+        Permissions,
+        Currencies,
+        Employees,
+        MasterData,
+        AuditLogs,
+        SecurityEvents,
+        System,
         Settings
     }
 
@@ -46,7 +56,7 @@ namespace AnasSert.Accounting.Domain.Entities
         public ModuleType Module { get; set; }
         public PermissionType PermissionType { get; set; }
         public string? Resource { get; set; } // Specific resource identifier
-        
+
         // Navigation properties
         public ICollection<RolePermission> RolePermissions { get; set; } = new List<RolePermission>();
     }

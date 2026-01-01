@@ -27,6 +27,7 @@ namespace AnasSert.Accounting.Domain.Entities
     {
         public string ProjectCode { get; set; } = string.Empty;
         public string ProjectName { get; set; } = string.Empty;
+        public string ProjectNameAR { get; set; } = string.Empty;
         public string? ProjectDescription { get; set; }
         
         public int CustomerId { get; set; }

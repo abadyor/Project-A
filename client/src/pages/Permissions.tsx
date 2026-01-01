@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import permissionService, { type Permission, type CreatePermissionDto } from '../services/permissionService';
+import permissionService, { type Permission, type CreatePermissionDto, type UpdatePermissionDto } from '../services/permissionService';
 import { Plus } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 import { DataGrid } from '../components/DataGrid';
@@ -27,7 +27,7 @@ const Permissions = () => {
     });
 
     const updateMutation = useMutation({
-        mutationFn: (data: any) => permissionService.update(data.id, data),
+        mutationFn: (data: { id: number } & UpdatePermissionDto) => permissionService.update(data.id, data),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['permissions'] });
             setIsModalOpen(false);
@@ -48,6 +48,23 @@ const Permissions = () => {
     const handleDelete = (id: number) => {
         if (confirm('هل أنت متأكد من حذف هذه الصلاحية؟')) {
             deleteMutation.mutate(id);
+        }
+    };
+
+    const handleFormSubmit = (data: CreatePermissionDto) => {
+        // Ensure data types match backend expectations
+        const dto = {
+            permissionName: data.permissionName,
+            description: data.description,
+            module: data.module, // Already a string
+            permissionType: data.permissionType, // Already a string
+            resource: data.resource
+        };
+
+        if (editingId) {
+            updateMutation.mutate({ id: editingId, ...dto });
+        } else {
+            createMutation.mutate(dto as CreatePermissionDto);
         }
     };
 
@@ -105,6 +122,16 @@ const Permissions = () => {
         { name: 'resource', label: 'المورد (اختياري)', type: 'text', placeholder: 'معرف المورد المحدد' },
     ];
 
+    const getModuleLabel = (module: string) => {
+        const option = moduleOptions.find(opt => opt.value === module);
+        return option ? option.label : module;
+    };
+
+    const getPermissionTypeLabel = (permissionType: string) => {
+        const option = permissionTypeOptions.find(opt => opt.value === permissionType);
+        return option ? option.label : permissionType;
+    };
+
     const columns = [
         {
             header: 'اسم الصلاحية',
@@ -116,11 +143,11 @@ const Permissions = () => {
         },
         {
             header: 'الوحدة',
-            accessor: (permission: Permission) => permission.module,
+            accessor: (permission: Permission) => getModuleLabel(permission.module),
         },
         {
             header: 'نوع الصلاحية',
-            accessor: (permission: Permission) => permission.permissionType,
+            accessor: (permission: Permission) => getPermissionTypeLabel(permission.permissionType),
         },
         {
             header: 'المورد',
@@ -135,14 +162,14 @@ const Permissions = () => {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900">إدارة الصلاحيات</h1>
-                    <p className="text-gray-500 mt-1">إدارة صلاحيات النظام</p>
+                    <p className="mt-1 text-gray-500">إدارة صلاحيات النظام</p>
                 </div>
                 <button
                     onClick={() => {
                         setEditingId(null);
                         setIsModalOpen(true);
                     }}
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-white transition-colors bg-blue-600 rounded-xl hover:bg-blue-700"
                 >
                     <Plus className="w-4 h-4" />
                     <span>صلاحية جديدة</span>
@@ -171,13 +198,7 @@ const Permissions = () => {
                     <EntityForm
                         fields={formFields}
                         initialData={editingPermission}
-                        onSubmit={(data) => {
-                            if (editingId) {
-                                updateMutation.mutate({ id: editingId, ...data });
-                            } else {
-                                createMutation.mutate(data as CreatePermissionDto);
-                            }
-                        }}
+                        onSubmit={handleFormSubmit}
                         onCancel={() => {
                             setIsModalOpen(false);
                             setEditingId(null);

@@ -391,7 +391,7 @@ class BankService extends GenericService<BankAccount, CreateBankAccountDto, Upda
 
 // Bank Reconciliation Service
 class BankReconciliationService {
-    private endpoint = '/Banking/reconciliations';
+    private endpoint = '/BankReconciliation';
 
     async getAll(): Promise<BankReconciliationDto[]> {
         const response = await api.get(this.endpoint);

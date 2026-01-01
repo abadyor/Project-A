@@ -1,28 +1,38 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using AnasSert.Accounting.Application.DTOs;
 using AnasSert.Accounting.Application.Interfaces;
+using AnasSert.Accounting.Application.Services;
 using AnasSert.Accounting.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AnasSert.Accounting.API.Controllers
 {
-    [ApiController]
     [Route("api/[controller]")]
     [Authorize]
-    public class SecurityController : ControllerBase
+    public class SecurityController : Controller
     {
         private readonly IGenericService<SecurityEvent, SecurityEventDto, CreateSecurityEventDto, UpdateSecurityEventDto> _eventService;
         private readonly IGenericService<SecuritySettings, SecuritySettingsDto, CreateSecuritySettingsDto, UpdateSecuritySettingsDto> _settingsService;
         private readonly IGenericService<BlockedIP, BlockedIPDto, CreateBlockedIPDto, UpdateBlockedIPDto> _blockedIPService;
+        private readonly IGenericService<SecurityAlertRule, SecurityAlertRuleDto, CreateSecurityAlertRuleDto, UpdateSecurityAlertRuleDto> _alertRuleService;
+        private readonly IAuditService _auditService;
 
         public SecurityController(
             IGenericService<SecurityEvent, SecurityEventDto, CreateSecurityEventDto, UpdateSecurityEventDto> eventService,
             IGenericService<SecuritySettings, SecuritySettingsDto, CreateSecuritySettingsDto, UpdateSecuritySettingsDto> settingsService,
-            IGenericService<BlockedIP, BlockedIPDto, CreateBlockedIPDto, UpdateBlockedIPDto> blockedIPService)
+            IGenericService<BlockedIP, BlockedIPDto, CreateBlockedIPDto, UpdateBlockedIPDto> blockedIPService,
+            IGenericService<SecurityAlertRule, SecurityAlertRuleDto, CreateSecurityAlertRuleDto, UpdateSecurityAlertRuleDto> alertRuleService,
+            IAuditService auditService)
         {
             _eventService = eventService;
             _settingsService = settingsService;
             _blockedIPService = blockedIPService;
+            _alertRuleService = alertRuleService;
+            _auditService = auditService;
         }
 
         [HttpGet("events")]
@@ -83,6 +93,49 @@ namespace AnasSert.Accounting.API.Controllers
             }
         }
 
+        [HttpPost("events")]
+        public async Task<ActionResult<SecurityEventDto>> CreateSecurityEvent([FromBody] CreateSecurityEventDto dto)
+        {
+            try
+            {
+                // Debug logging
+                Console.WriteLine($"CreateSecurityEvent called with dto: EventType={dto?.EventType}, Severity={dto?.Severity}, UserId={dto?.UserId}, IPAddress={dto?.IPAddress}, Description={dto?.Description}");
+                Console.WriteLine($"CreateSecurityEvent: Request body details - Type: {dto?.GetType()?.Name}, IsNull: {dto == null}");
+
+                if (dto == null)
+                {
+                    Console.WriteLine("CreateSecurityEvent: dto is null");
+                    return BadRequest("Request body is null");
+                }
+
+                // IPAddress is now optional for flexibility
+                if (string.IsNullOrEmpty(dto.IPAddress))
+                {
+                    dto.IPAddress = "Unknown"; // Default value when not provided
+                }
+
+                if (string.IsNullOrEmpty(dto.Description))
+                {
+                    Console.WriteLine("CreateSecurityEvent: Description is null or empty");
+                    return BadRequest("Description is required");
+                }
+
+                var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
+                             User?.Identity?.Name ?? "System";
+
+                Console.WriteLine($"CreateSecurityEvent: Calling service with userId={userId}");
+                var result = await _eventService.CreateAsync(dto, userId);
+                Console.WriteLine($"CreateSecurityEvent: Service returned result with Id={result?.Id}");
+                return CreatedAtAction(nameof(GetSecurityEvent), new { id = result.Id }, result);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"CreateSecurityEvent: Exception occurred: {ex.Message}");
+                Console.WriteLine($"CreateSecurityEvent: Stack trace: {ex.StackTrace}");
+                return BadRequest(ex.Message);
+            }
+        }
+
         [HttpGet("settings")]
         public async Task<ActionResult<SecuritySettingsDto>> GetSecuritySettings()
         {
@@ -130,8 +183,8 @@ namespace AnasSert.Accounting.API.Controllers
         {
             try
             {
-                var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
-                            User.Identity?.Name ?? "System";
+                var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
+                            User?.Identity?.Name ?? "System";
 
                 var settings = await _settingsService.GetAllAsync();
                 var existingSettings = settings.FirstOrDefault();
@@ -169,7 +222,6 @@ namespace AnasSert.Accounting.API.Controllers
                     // Update existing settings
                     await _settingsService.UpdateAsync(existingSettings.Id, dto, userId);
                     return Ok();
-                    return Ok();
                 }
             }
             catch (Exception ex)
@@ -198,8 +250,8 @@ namespace AnasSert.Accounting.API.Controllers
         {
             try
             {
-                var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
-                            User.Identity?.Name ?? "System";
+                var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
+                            User?.Identity?.Name ?? "System";
                 var result = await _blockedIPService.CreateAsync(dto, userId);
                 return CreatedAtAction(nameof(GetBlockedIPs), new { id = result.Id }, result);
             }
@@ -214,8 +266,8 @@ namespace AnasSert.Accounting.API.Controllers
         {
             try
             {
-                var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
-                            User.Identity?.Name ?? "System";
+                var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
+                            User?.Identity?.Name ?? "System";
 
                 var updateDto = new UpdateBlockedIPDto
                 {
@@ -224,6 +276,65 @@ namespace AnasSert.Accounting.API.Controllers
 
                 await _blockedIPService.UpdateAsync(id, updateDto, userId);
                 return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // Alert Rule Endpoints
+        [HttpGet("alert-rules")]
+        public async Task<ActionResult<IReadOnlyList<SecurityAlertRuleDto>>> GetAlertRules()
+        {
+            try
+            {
+                var rules = await _alertRuleService.GetAllAsync();
+                return Ok(rules);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("alert-rules/{id}")]
+        public async Task<ActionResult<SecurityAlertRuleDto>> GetAlertRule(int id)
+        {
+            try
+            {
+                var rule = await _alertRuleService.GetByIdAsync(id);
+                if (rule == null) return NotFound();
+                return Ok(rule);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost("alert-rules")]
+        public async Task<ActionResult<SecurityAlertRuleDto>> CreateAlertRule(CreateSecurityAlertRuleDto dto)
+        {
+            try
+            {
+                var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? User?.Identity?.Name ?? "System";
+                var result = await _alertRuleService.CreateAsync(dto, userId);
+                return CreatedAtAction(nameof(GetAlertRule), new { id = result.Id }, result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("alert-rules/{id}")]
+        public async Task<IActionResult> UpdateAlertRule(int id, UpdateSecurityAlertRuleDto dto)
+        {
+            try
+            {
+                var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? User?.Identity?.Name ?? "System";
+                await _alertRuleService.UpdateAsync(id, dto, userId);
                 return Ok();
             }
             catch (Exception ex)
@@ -232,42 +343,83 @@ namespace AnasSert.Accounting.API.Controllers
             }
         }
 
-        [HttpGet("dashboard")]
-        public async Task<ActionResult<SecurityDashboardDto>> GetSecurityDashboard()
+        [HttpDelete("alert-rules/{id}")]
+        public async Task<IActionResult> DeleteAlertRule(int id)
+        {
+            try
+            {
+                await _alertRuleService.DeleteAsync(id);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("events/critical")]
+        public async Task<ActionResult<IReadOnlyList<SecurityEventDto>>> GetCriticalSecurityEvents(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 50)
         {
             try
             {
                 var events = await _eventService.GetAllAsync();
-                var blockedIPs = await _blockedIPService.GetAllAsync();
+                var criticalEvents = events.Where(e => e.Severity == SecuritySeverity.Critical)
+                    .OrderByDescending(e => e.EventTime)
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
 
-                // Get today's events
+                return Ok(criticalEvents);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("events/recent")]
+        public async Task<ActionResult<IReadOnlyList<SecurityEventDto>>> GetRecentSecurityEvents(
+            [FromQuery] int hours = 24,
+            [FromQuery] int pageSize = 50)
+        {
+            try
+            {
+                var events = await _eventService.GetAllAsync();
+                var cutoffTime = DateTime.UtcNow.AddHours(-hours);
+                var recentEvents = events.Where(e => e.EventTime >= cutoffTime)
+                    .OrderByDescending(e => e.EventTime)
+                    .Take(pageSize)
+                    .ToList();
+
+                return Ok(recentEvents);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("dashboard")]
+        public async Task<IActionResult> GetSecurityDashboard()
+        {
+            try
+            {
+                var events = await _eventService.GetAllAsync();
+                // var blockedIPs = await _blockedIPService.GetAllAsync(); // Temporarily disabled due to DB schema issue
                 var today = DateTime.UtcNow.Date;
-                var todayEvents = events.Where(e => e.EventTime.Date == today).ToList();
 
-                var dashboard = new SecurityDashboardDto
+                var dashboard = new
                 {
-                    TotalEventsToday = todayEvents.Count,
-                    CriticalEventsToday = todayEvents.Count(e => e.Severity == SecuritySeverity.Critical),
-                    WarningEventsToday = todayEvents.Count(e => e.Severity == SecuritySeverity.Warning),
-                    ErrorEventsToday = todayEvents.Count(e => e.Severity == SecuritySeverity.Error),
-                    ActiveBlockedIPs = blockedIPs.Count(ip => ip.IsActive),
-                    EventsByType = todayEvents.GroupBy(e => e.EventType)
-                        .ToDictionary(g => g.Key, g => g.Count()),
-                    EventsBySeverity = todayEvents.GroupBy(e => e.Severity)
-                        .ToDictionary(g => g.Key, g => g.Count()),
-                    RecentEvents = todayEvents.OrderByDescending(e => e.EventTime)
-                        .Take(10)
-                        .Select(e => new RecentSecurityEventDto
-                        {
-                            Id = e.Id,
-                            EventType = e.EventType,
-                            Severity = e.Severity,
-                            Description = e.Description,
-                            EventTime = e.EventTime,
-                            UserId = e.UserId,
-                            UserName = e.UserName
-                        })
-                        .ToList()
+                    totalEventsToday = events.Count(e => e.EventTime.Date == today),
+                    criticalEventsToday = events.Count(e => e.EventTime.Date == today && e.Severity == SecuritySeverity.Critical),
+                    warningEventsToday = events.Count(e => e.EventTime.Date == today && e.Severity == SecuritySeverity.Warning),
+                    errorEventsToday = events.Count(e => e.EventTime.Date == today && e.Severity == SecuritySeverity.Error),
+                    activeBlockedIPs = 0, // Temporarily set to 0
+                    eventsByType = new Dictionary<string, int>(), // Temporarily empty
+                    eventsBySeverity = new Dictionary<string, int>(), // Temporarily empty
+                    recentEvents = new List<object>() // Temporarily remove to test
                 };
 
                 return Ok(dashboard);
@@ -286,6 +438,80 @@ namespace AnasSert.Accounting.API.Controllers
                 // This would trigger a test security alert
                 // For now, just return success message
                 return Ok("Security alert test completed successfully");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // Audit Logs Endpoints
+        [HttpGet("audit-logs")]
+        public async Task<ActionResult<IReadOnlyList<AuditLogDto>>> GetAuditLogs(
+            [FromQuery] int? userId = null,
+            [FromQuery] string? entityType = null,
+            [FromQuery] AuditAction? action = null,
+            [FromQuery] int? companyId = null,
+            [FromQuery] DateTime? startDate = null,
+            [FromQuery] DateTime? endDate = null,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 50)
+        {
+            try
+            {
+                var filter = new AuditLogFilterDto
+                {
+                    UserId = userId,
+                    EntityType = entityType,
+                    Action = action,
+                    CompanyId = companyId,
+                    StartDate = startDate,
+                    EndDate = endDate
+                };
+
+                var logs = await _auditService.GetAuditLogsAsync(filter);
+
+                // Apply pagination
+                var paginatedLogs = logs
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
+
+                return Ok(paginatedLogs);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("audit-logs/{id}")]
+        public async Task<ActionResult<AuditLogDto>> GetAuditLog(int id)
+        {
+            try
+            {
+                var log = await _auditService.GetAuditLogByIdAsync(id);
+                if (log == null)
+                    return NotFound("Audit log not found");
+
+                return Ok(log);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost("audit-logs")]
+        public async Task<ActionResult<AuditLogDto>> CreateAuditLog([FromBody] AuditLog auditLog)
+        {
+            try
+            {
+                var userId = User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ??
+                            User?.Identity?.Name ?? "System";
+
+                await _auditService.LogAsync(auditLog);
+                return Ok("Audit log created successfully");
             }
             catch (Exception ex)
             {

@@ -53,7 +53,7 @@ namespace AnasSert.Accounting.Domain.Entities
         public SecurityEventType EventType { get; set; }
         public SecuritySeverity Severity { get; set; } = SecuritySeverity.Information;
 
-        public string? UserId { get; set; }
+        public int? UserId { get; set; }
         public string? UserName { get; set; }
         public int? CompanyId { get; set; }
         public Company? Company { get; set; }

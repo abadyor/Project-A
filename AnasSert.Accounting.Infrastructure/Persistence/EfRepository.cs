@@ -18,7 +18,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
 
         public virtual async Task<T?> GetByIdAsync(int id)
         {
-            return await _dbContext.Set<T>().FindAsync(id);
+            return await _dbContext.Set<T>().FirstOrDefaultAsync(e => e.Id == id);
         }
 
         public async Task<IReadOnlyList<T>> ListAllAsync()
@@ -30,7 +30,7 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
         {
             // Simplified implementation (ignoring spec evaluation for brevity, normally requires SpecificationEvaluator)
             // returning all for now to avoid compilation error until Evaluator is built
-            return await _dbContext.Set<T>().ToListAsync(); 
+            return await _dbContext.Set<T>().ToListAsync();
         }
 
         public async Task<T> AddAsync(T entity)

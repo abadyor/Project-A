@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -12,7 +13,7 @@ namespace AnasSert.Accounting.Application.Services
         Task<TaxRateDto> CreateTaxRateAsync(CreateTaxRateDto taxRateDto);
         Task<IReadOnlyList<TaxRateDto>> GetTaxRatesAsync(int companyId);
         Task<IReadOnlyList<FinancialPeriodDto>> GetAllPeriodsAsync();
-        Task<FinancialPeriodDto> CreatePeriodAsync(CreateFinancialPeriodDto periodDto); 
+        Task<FinancialPeriodDto> CreatePeriodAsync(CreateFinancialPeriodDto periodDto);
         Task<FinancialPeriodDto> GetPeriodByIdAsync(int id);
         Task UpdatePeriodAsync(int id, UpdateFinancialPeriodDto periodDto);
         Task DeletePeriodAsync(int id);
@@ -58,7 +59,7 @@ namespace AnasSert.Accounting.Application.Services
                 TaxNameAR = taxRateDto.TaxNameAR,
                 TaxNameEN = taxRateDto.TaxNameEN,
                 TaxRateValue = taxRateDto.TaxRateValue,
-                TaxType = taxRateDto.TaxType,
+                TaxType = (TaxType)taxRateDto.TaxType,
                 EffectiveDate = taxRateDto.EffectiveDate,
                 IsActive = true,
                 CompanyId = taxRateDto.CompanyId
@@ -152,8 +153,8 @@ namespace AnasSert.Accounting.Application.Services
             {
                 PeriodId = closingDto.PeriodId,
                 ClosingDate = closingDto.ClosingDate,
-                ClosingJournalId = closingDto.ClosingJournalId,
-                ClosingType = closingDto.ClosingType
+                ClosingJournalId = (int)closingDto.ClosingJournalId!,
+                ClosingType = (ClosingType)Enum.Parse(typeof(ClosingType), closingDto.ClosingType)
             };
 
             await _closingRepository.AddAsync(entity);
@@ -174,12 +175,12 @@ namespace AnasSert.Accounting.Application.Services
             var entity = await _closingRepository.GetByIdAsync(id);
             if (entity != null)
             {
-                 entity.PeriodId = closingDto.PeriodId;
-                 entity.ClosingDate = closingDto.ClosingDate;
-                 entity.ClosingJournalId = closingDto.ClosingJournalId;
-                 entity.ClosingType = closingDto.ClosingType;
-                 
-                 await _closingRepository.UpdateAsync(entity);
+                entity.PeriodId = closingDto.PeriodId;
+                entity.ClosingDate = closingDto.ClosingDate;
+                entity.ClosingJournalId = (int)closingDto.ClosingJournalId!;
+                entity.ClosingType = (ClosingType)Enum.Parse(typeof(ClosingType), closingDto.ClosingType);
+
+                await _closingRepository.UpdateAsync(entity);
             }
         }
 
@@ -201,17 +202,17 @@ namespace AnasSert.Accounting.Application.Services
 
         public async Task<IntercompanySettlementDto> GetSettlementByIdAsync(int id)
         {
-             var entity = await _settlementRepository.GetByIdAsync(id);
-             return entity == null ? null! : MapToSettlementDto(entity);
+            var entity = await _settlementRepository.GetByIdAsync(id);
+            return entity == null ? null! : MapToSettlementDto(entity);
         }
 
         public async Task<IntercompanySettlementDto> CreateSettlementAsync(IntercompanySettlementDto settlementDto)
         {
-             // Should ideally use CreateIntercompanySettlementDto but keeping original signature for compatibility if needed.
-             // Actually I can overload or replace. I'll replace with CreateDto if possible but I need to check interface match.
-             // The interface had IntercompanySettlementDto as input. I'll stick to that for this specific existing method, OR better: change to CreateDto.
-             
-             var entity = new IntercompanySettlement
+            // Should ideally use CreateIntercompanySettlementDto but keeping original signature for compatibility if needed.
+            // Actually I can overload or replace. I'll replace with CreateDto if possible but I need to check interface match.
+            // The interface had IntercompanySettlementDto as input. I'll stick to that for this specific existing method, OR better: change to CreateDto.
+
+            var entity = new IntercompanySettlement
             {
                 SettlementNumber = settlementDto.SettlementNumber,
                 FromCompanyId = settlementDto.FromCompanyId,
@@ -264,7 +265,7 @@ namespace AnasSert.Accounting.Application.Services
                 TaxNameAR = e.TaxNameAR,
                 TaxNameEN = e.TaxNameEN,
                 TaxRateValue = e.TaxRateValue,
-                TaxType = e.TaxType,
+                TaxType = (int)e.TaxType,
                 EffectiveDate = e.EffectiveDate,
                 IsActive = e.IsActive,
                 CompanyId = e.CompanyId
@@ -292,7 +293,7 @@ namespace AnasSert.Accounting.Application.Services
                 PeriodId = e.PeriodId,
                 ClosingDate = e.ClosingDate,
                 ClosingJournalId = e.ClosingJournalId,
-                ClosingType = e.ClosingType
+                ClosingType = e.ClosingType.ToString()
             };
         }
 

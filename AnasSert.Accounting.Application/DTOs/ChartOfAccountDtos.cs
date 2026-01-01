@@ -8,6 +8,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public string AccountCode { get; set; } = string.Empty;
         public string AccountNameAR { get; set; } = string.Empty;
         public string? AccountNameEN { get; set; }
+        public string AccountName => AccountNameEN ?? AccountNameAR;
         public AccountType Type { get; set; }
         public AccountNature AccountNature { get; set; }
         public int? ParentAccountId { get; set; }
@@ -15,6 +16,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public int Level { get; set; }
         public bool IsActive { get; set; }
         public bool Taxable { get; set; }
+        public decimal CurrentBalance { get; set; }
     }
 
     public class CreateChartOfAccountDto

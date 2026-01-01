@@ -21,6 +21,11 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
             _context = context ?? throw new ArgumentNullException(nameof(context));
         }
 
+        public IRepository<T> Repository<T>() where T : class
+        {
+            return new SimpleRepository<T>(_context);
+        }
+
         public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             return await _context.SaveChangesAsync(cancellationToken);
@@ -124,13 +129,64 @@ namespace AnasSert.Accounting.Infrastructure.Persistence
             _transaction?.Dispose();
         }
     }
+
+    public class SimpleRepository<T> : IRepository<T> where T : class
+    {
+        protected readonly ApplicationDbContext _context;
+
+        public SimpleRepository(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<T?> GetByIdAsync(int id)
+        {
+            return await _context.Set<T>().FindAsync(id);
+        }
+
+        public async Task<IReadOnlyList<T>> ListAllAsync()
+        {
+            return await _context.Set<T>().ToListAsync();
+        }
+
+        public async Task<IReadOnlyList<T>> ListAsync()
+        {
+            return await _context.Set<T>().ToListAsync();
+        }
+
+        public async Task<IEnumerable<T>> ListAsync(System.Linq.Expressions.Expression<Func<T, bool>> predicate)
+        {
+            return await _context.Set<T>().Where(predicate).ToListAsync();
+        }
+
+        public async Task AddAsync(T entity)
+        {
+            await _context.Set<T>().AddAsync(entity);
+        }
+
+        public void Update(T entity)
+        {
+            _context.Entry(entity).State = EntityState.Modified;
+        }
+
+        public void Delete(T entity)
+        {
+            _context.Set<T>().Remove(entity);
+        }
+
+        public async Task<bool> AnyAsync(System.Linq.Expressions.Expression<Func<T, bool>> predicate)
+        {
+            return await _context.Set<T>().AnyAsync(predicate);
+        }
+
+        public async Task<int> CountAsync(System.Linq.Expressions.Expression<Func<T, bool>> predicate)
+        {
+            return await _context.Set<T>().CountAsync(predicate);
+        }
+
+        public async Task<IEnumerable<T>> GetAllAsync()
+        {
+            return await _context.Set<T>().ToListAsync();
+        }
+    }
 }
-
-
-
-
-
-
-
-
-

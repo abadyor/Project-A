@@ -16,13 +16,47 @@ namespace AnasSert.Accounting.API.Controllers
             _authService = authService;
         }
 
+        private string GetRealIPAddress()
+        {
+            // Check for X-Forwarded-For header first (for reverse proxies)
+            var forwardedFor = HttpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+            if (!string.IsNullOrEmpty(forwardedFor))
+            {
+                // X-Forwarded-For can contain multiple IPs, take the first one
+                var ip = forwardedFor.Split(',').First().Trim();
+                if (!string.IsNullOrEmpty(ip) && ip != "::1" && ip != "127.0.0.1" && ip != "localhost")
+                {
+                    return ip;
+                }
+            }
+
+            // Check for X-Real-IP header
+            var realIp = HttpContext.Request.Headers["X-Real-IP"].FirstOrDefault();
+            if (!string.IsNullOrEmpty(realIp) && realIp != "::1" && realIp != "127.0.0.1" && realIp != "localhost")
+            {
+                return realIp;
+            }
+
+            // Fallback to RemoteIpAddress
+            var remoteIp = HttpContext.Connection.RemoteIpAddress?.ToString();
+            if (!string.IsNullOrEmpty(remoteIp) && remoteIp != "::1" && remoteIp != "127.0.0.1" && remoteIp != "localhost")
+            {
+                return remoteIp;
+            }
+
+            // Default fallback
+            return "127.0.0.1";
+        }
+
         [HttpPost("login")]
         [AllowAnonymous]
         public async Task<ActionResult<LoginResponseDto>> Login(LoginRequestDto request)
         {
             try
             {
-                var result = await _authService.LoginAsync(request);
+                var ipAddress = GetRealIPAddress();
+                var userAgent = HttpContext.Request.Headers["User-Agent"].ToString();
+                var result = await _authService.LoginAsync(request, ipAddress, userAgent);
                 return Ok(result);
             }
             catch (UnauthorizedAccessException ex)
@@ -37,7 +71,9 @@ namespace AnasSert.Accounting.API.Controllers
         {
             try
             {
-                var result = await _authService.RegisterAsync(request);
+                var ipAddress = GetRealIPAddress();
+                var userAgent = HttpContext.Request.Headers["User-Agent"].ToString();
+                var result = await _authService.RegisterAsync(request, ipAddress, userAgent);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -52,7 +88,9 @@ namespace AnasSert.Accounting.API.Controllers
         {
             try
             {
-                await _authService.ChangePasswordAsync(userId, request);
+                var ipAddress = GetRealIPAddress();
+                var userAgent = HttpContext.Request.Headers["User-Agent"].ToString();
+                await _authService.ChangePasswordAsync(userId, request, ipAddress, userAgent);
                 return NoContent();
             }
             catch (Exception ex)

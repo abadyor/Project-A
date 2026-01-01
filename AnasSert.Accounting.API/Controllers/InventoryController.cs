@@ -20,6 +20,42 @@ namespace AnasSert.Accounting.API.Controllers
             _inventoryService = inventoryService;
         }
 
+        [HttpGet]
+        public async Task<ActionResult<IReadOnlyList<InventoryItemDto>>> GetAllItems()
+        {
+            var items = await _inventoryService.GetAllItemsAsync();
+            return Ok(items);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<InventoryItemDto>> CreateItem(CreateInventoryItemDto dto)
+        {
+            var item = await _inventoryService.CreateItemAsync(dto);
+            return CreatedAtAction(nameof(GetAllItems), new { id = item.Id }, item);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<InventoryItemDto>> GetItemById(int id)
+        {
+            var item = await _inventoryService.GetItemByIdAsync(id);
+            if (item == null) return NotFound();
+            return Ok(item);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateItem(int id, UpdateInventoryItemDto dto)
+        {
+            await _inventoryService.UpdateItemAsync(id, dto);
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteItem(int id)
+        {
+            await _inventoryService.DeleteItemAsync(id);
+            return NoContent();
+        }
+
         #region Inventory Batch Endpoints
 
         [HttpGet("batches")]

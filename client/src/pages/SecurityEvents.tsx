@@ -1,9 +1,14 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useEffect } from 'react';
-import { securityEventService, SecurityEventDto, CreateSecurityEventDto, UpdateSecurityEventDto } from '../services/auditService';
-import DataGrid from '../components/DataGrid';
-import Modal from '../components/Modal';
-import EntityForm from '../components/EntityForm';
-import GlassCard from '../components/GlassCard';
+import { useQuery } from '@tanstack/react-query';
+import { securityEventService } from '../services/auditService';
+import type { SecurityEventDto, UpdateSecurityEventDto } from '../services/auditService';
+import userService from '../services/userService';
+import companyService from '../services/companyService';
+import { DataGrid, type Column } from '../components/DataGrid';
+import { Modal } from '../components/Modal';
+import { EntityForm, type FieldConfig } from '../components/EntityForm';
+import { GlassCard } from '../components/GlassCard';
 
 const SecurityEvents: React.FC = () => {
     const [events, setEvents] = useState<SecurityEventDto[]>([]);
@@ -13,6 +18,16 @@ const SecurityEvents: React.FC = () => {
     const [showEditModal, setShowEditModal] = useState(false);
     const [showDashboardModal, setShowDashboardModal] = useState(false);
     const [dashboard, setDashboard] = useState<any>(null);
+
+    const { data: users } = useQuery({
+        queryKey: ['users'],
+        queryFn: userService.getAll
+    });
+
+    const { data: companies } = useQuery({
+        queryKey: ['companies'],
+        queryFn: companyService.getAll
+    });
 
     useEffect(() => {
         loadEvents();
@@ -58,13 +73,66 @@ const SecurityEvents: React.FC = () => {
         }
     };
 
-    const handleCreate = async (data: CreateSecurityEventDto) => {
+    const handleCreate = async (data: any) => {
         try {
-            await securityEventService.create(data);
+            // Validate required fields first
+            if (!data.eventType || !data.severity || !data.description) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            // Convert data types to match backend expectations
+            const dto: any = {
+                eventType: data.eventType,
+                severity: data.severity,
+                ipAddress: data.ipAddress,
+                description: data.description,
+                riskScore: Number(data.riskScore) || 0,
+                isBlocked: Boolean(data.isBlocked),
+                alertSent: Boolean(data.alertSent)
+            };
+
+            // Add optional fields only if they have valid values
+            if (data.userId && !isNaN(parseInt(data.userId))) {
+                dto.userId = parseInt(data.userId);
+            }
+            if (data.companyId && !isNaN(parseInt(data.companyId))) {
+                dto.companyId = parseInt(data.companyId);
+            }
+            if (data.userAgent && data.userAgent.trim()) {
+                dto.userAgent = data.userAgent.trim();
+            }
+            if (data.sessionId && data.sessionId.trim()) {
+                dto.sessionId = data.sessionId.trim();
+            }
+            if (data.details && data.details.trim()) {
+                dto.details = data.details.trim();
+            }
+            if (data.location && data.location.trim()) {
+                dto.location = data.location.trim();
+            }
+            if (data.blockReason && data.blockReason.trim()) {
+                dto.blockReason = data.blockReason.trim();
+            }
+            if (data.responseAction && data.responseAction.trim()) {
+                dto.responseAction = data.responseAction.trim();
+            }
+            if (data.correlationId && data.correlationId.trim()) {
+                dto.correlationId = data.correlationId.trim();
+            }
+
+            console.log('Sending security event data:', dto);
+
+            await securityEventService.create(dto);
             setShowCreateModal(false);
             loadEvents();
-        } catch (error) {
+            alert('تم إضافة حدث الأمان بنجاح');
+        } catch (error: any) {
             console.error('Error creating security event:', error);
+            const errorMessage = error.response?.data?.message ||
+                               error.message ||
+                               'حدث خطأ أثناء إضافة حدث الأمان';
+            alert(`خطأ: ${errorMessage}`);
         }
     };
 
@@ -91,52 +159,58 @@ const SecurityEvents: React.FC = () => {
         }
     };
 
-    const columns = [
-        { key: 'id', title: 'الرقم', width: 80 },
-        { key: 'eventType', title: 'نوع الحدث', width: 120 },
-        { key: 'severity', title: 'الخطورة', width: 100 },
-        { key: 'user', title: 'المستخدم', width: 120 },
-        { key: 'ipAddress', title: 'عنوان IP', width: 120 },
-        { key: 'description', title: 'الوصف', width: 200 },
+    const columns: Column<SecurityEventDto>[] = [
+        { header: 'الرقم', accessor: (item) => item.id },
+        { header: 'نوع الحدث', accessor: (item) => item.eventType },
+        { header: 'الخطورة', accessor: (item) => item.severityText || item.severity },
+        { header: 'المستخدم', accessor: (item) => item.user || item.userId || '-' },
+        { header: 'عنوان IP', accessor: (item) => item.ipAddress },
+        { header: 'الوصف', accessor: (item) => item.description },
         {
-            key: 'eventTime',
-            title: 'وقت الحدث',
-            width: 150,
-            format: (value: string) => new Date(value).toLocaleString('ar-SA')
+            header: 'وقت الحدث',
+            accessor: (item) => new Date(item.eventTime).toLocaleString('ar-SA')
         },
-        { key: 'isBlocked', title: 'محظور', width: 80, render: (value: boolean) => value ? 'نعم' : 'لا' },
-        { key: 'requiresAttention', title: 'يحتاج انتباه', width: 120, render: (value: boolean) => value ? 'نعم' : 'لا' }
+        { header: 'محظور', accessor: (item) => item.isBlocked ? 'نعم' : 'لا' },
+        { header: 'يحتاج انتباه', accessor: (item) => item.requiresAttention ? 'نعم' : 'لا' }
     ];
 
-    const createFields = [
-        { name: 'eventType', label: 'نوع الحدث', type: 'select', options: [
-            { value: 'LoginSuccess', label: 'دخول ناجح' },
-            { value: 'LoginFailed', label: 'دخول فاشل' },
-            { value: 'Logout', label: 'خروج' },
-            { value: 'PasswordChange', label: 'تغيير كلمة المرور' },
-            { value: 'AccessDenied', label: 'وصول مرفوض' },
-            { value: 'DataBreachAttempt', label: 'محاولة اختراق' },
-            { value: 'SystemError', label: 'خطأ نظام' },
-            { value: 'ConfigurationChange', label: 'تغيير إعدادات' },
-            { value: 'SuspiciousActivity', label: 'نشاط مشبوه' },
-            { value: 'IPBlocked', label: 'حظر IP' },
-            { value: 'UserBlocked', label: 'حظر مستخدم' }
-        ], required: true },
-        { name: 'severity', label: 'الخطورة', type: 'select', options: [
-            { value: 'Information', label: 'معلومات' },
-            { value: 'Warning', label: 'تحذير' },
-            { value: 'Error', label: 'خطأ' },
-            { value: 'Critical', label: 'حرج' }
-        ], required: true },
-        { name: 'userId', label: 'رقم المستخدم', type: 'number' },
-        { name: 'companyId', label: 'رقم الشركة', type: 'number' },
-        { name: 'ipAddress', label: 'عنوان IP', type: 'text', required: true },
+    const createFields: FieldConfig[] = [
+        {
+            name: 'eventType', label: 'نوع الحدث', type: 'select', options: [
+                { value: 'LoginSuccess', label: 'دخول ناجح' },
+                { value: 'LoginFailed', label: 'دخول فاشل' },
+                { value: 'Logout', label: 'خروج' },
+                { value: 'PasswordChange', label: 'تغيير كلمة المرور' },
+                { value: 'AccessDenied', label: 'وصول مرفوض' },
+                { value: 'DataBreachAttempt', label: 'محاولة اختراق' },
+                { value: 'SystemError', label: 'خطأ نظام' },
+                { value: 'ConfigurationChange', label: 'تغيير إعدادات' },
+                { value: 'SuspiciousActivity', label: 'نشاط مشبوه' },
+                { value: 'IPBlocked', label: 'حظر IP' },
+                { value: 'UserBlocked', label: 'حظر مستخدم' }
+            ], required: true
+        },
+        {
+            name: 'severity', label: 'الخطورة', type: 'select', options: [
+                { value: 'Information', label: 'معلومات' },
+                { value: 'Warning', label: 'تحذير' },
+                { value: 'Error', label: 'خطأ' },
+                { value: 'Critical', label: 'حرج' }
+            ], required: true
+        },
+        {
+            name: 'userId', label: 'المستخدم', type: 'select', options: users?.map(u => ({ value: u.id.toString(), label: `${u.firstName} ${u.lastName} (${u.username})` })) || []
+        },
+        {
+            name: 'companyId', label: 'الشركة', type: 'select', options: companies?.map(c => ({ value: c.id.toString(), label: c.companyName })) || []
+        },
+        { name: 'ipAddress', label: 'عنوان IP', type: 'text' },
         { name: 'userAgent', label: 'وكيل المستخدم', type: 'text' },
         { name: 'sessionId', label: 'رقم الجلسة', type: 'text' },
         { name: 'description', label: 'الوصف', type: 'textarea', required: true },
         { name: 'details', label: 'التفاصيل', type: 'textarea' },
         { name: 'location', label: 'الموقع', type: 'text' },
-        { name: 'riskScore', label: 'درجة المخاطر', type: 'number', min: 0, max: 100 },
+        { name: 'riskScore', label: 'درجة المخاطر', type: 'number' },
         { name: 'isBlocked', label: 'محظور', type: 'checkbox' },
         { name: 'blockReason', label: 'سبب الحظر', type: 'text' },
         { name: 'alertSent', label: 'تم إرسال تنبيه', type: 'checkbox' },
@@ -144,29 +218,33 @@ const SecurityEvents: React.FC = () => {
         { name: 'correlationId', label: 'معرف الارتباط', type: 'text' }
     ];
 
-    const editFields = [
-        { name: 'eventType', label: 'نوع الحدث', type: 'select', options: [
-            { value: 'LoginSuccess', label: 'دخول ناجح' },
-            { value: 'LoginFailed', label: 'دخول فاشل' },
-            { value: 'Logout', label: 'خروج' },
-            { value: 'PasswordChange', label: 'تغيير كلمة المرور' },
-            { value: 'AccessDenied', label: 'وصول مرفوض' },
-            { value: 'DataBreachAttempt', label: 'محاولة اختراق' },
-            { value: 'SystemError', label: 'خطأ نظام' },
-            { value: 'ConfigurationChange', label: 'تغيير إعدادات' },
-            { value: 'SuspiciousActivity', label: 'نشاط مشبوه' },
-            { value: 'IPBlocked', label: 'حظر IP' },
-            { value: 'UserBlocked', label: 'حظر مستخدم' }
-        ] },
-        { name: 'severity', label: 'الخطورة', type: 'select', options: [
-            { value: 'Information', label: 'معلومات' },
-            { value: 'Warning', label: 'تحذير' },
-            { value: 'Error', label: 'خطأ' },
-            { value: 'Critical', label: 'حرج' }
-        ] },
+    const editFields: FieldConfig[] = [
+        {
+            name: 'eventType', label: 'نوع الحدث', type: 'select', options: [
+                { value: 'LoginSuccess', label: 'دخول ناجح' },
+                { value: 'LoginFailed', label: 'دخول فاشل' },
+                { value: 'Logout', label: 'خروج' },
+                { value: 'PasswordChange', label: 'تغيير كلمة المرور' },
+                { value: 'AccessDenied', label: 'وصول مرفوض' },
+                { value: 'DataBreachAttempt', label: 'محاولة اختراق' },
+                { value: 'SystemError', label: 'خطأ نظام' },
+                { value: 'ConfigurationChange', label: 'تغيير إعدادات' },
+                { value: 'SuspiciousActivity', label: 'نشاط مشبوه' },
+                { value: 'IPBlocked', label: 'حظر IP' },
+                { value: 'UserBlocked', label: 'حظر مستخدم' }
+            ]
+        },
+        {
+            name: 'severity', label: 'الخطورة', type: 'select', options: [
+                { value: 'Information', label: 'معلومات' },
+                { value: 'Warning', label: 'تحذير' },
+                { value: 'Error', label: 'خطأ' },
+                { value: 'Critical', label: 'حرج' }
+            ]
+        },
         { name: 'description', label: 'الوصف', type: 'textarea' },
         { name: 'details', label: 'التفاصيل', type: 'textarea' },
-        { name: 'riskScore', label: 'درجة المخاطر', type: 'number', min: 0, max: 100 },
+        { name: 'riskScore', label: 'درجة المخاطر', type: 'number' },
         { name: 'isBlocked', label: 'محظور', type: 'checkbox' },
         { name: 'blockReason', label: 'سبب الحظر', type: 'text' },
         { name: 'alertSent', label: 'تم إرسال تنبيه', type: 'checkbox' },
@@ -176,36 +254,36 @@ const SecurityEvents: React.FC = () => {
     return (
         <div className="p-6">
             <GlassCard>
-                <div className="flex justify-between items-center mb-6">
+                <div className="flex items-center justify-between mb-6">
                     <h1 className="text-2xl font-bold text-white">أحداث الأمان</h1>
                     <div className="flex gap-2">
                         <button
                             onClick={loadDashboard}
-                            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+                            className="px-4 py-2 text-white transition-colors bg-blue-600 rounded hover:bg-blue-700"
                         >
                             لوحة التحكم
                         </button>
                         <button
                             onClick={loadCriticalEvents}
-                            className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
+                            className="px-4 py-2 text-white transition-colors bg-red-600 rounded hover:bg-red-700"
                         >
                             الأحداث الحرجة
                         </button>
                         <button
                             onClick={loadRecentEvents}
-                            className="px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700 transition-colors"
+                            className="px-4 py-2 text-white transition-colors bg-yellow-600 rounded hover:bg-yellow-700"
                         >
                             الأحداث الأخيرة
                         </button>
                         <button
                             onClick={loadEvents}
-                            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
+                            className="px-4 py-2 text-white transition-colors bg-green-600 rounded hover:bg-green-700"
                         >
                             جميع الأحداث
                         </button>
                         <button
                             onClick={() => setShowCreateModal(true)}
-                            className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors"
+                            className="px-4 py-2 text-white transition-colors bg-purple-600 rounded hover:bg-purple-700"
                         >
                             إضافة حدث
                         </button>
@@ -215,17 +293,17 @@ const SecurityEvents: React.FC = () => {
                 <DataGrid
                     data={events}
                     columns={columns}
-                    loading={loading}
+                    isLoading={loading}
                     onEdit={(event) => {
                         setSelectedEvent(event);
                         setShowEditModal(true);
                     }}
-                    customActions={(event) => (
+                    actions={(event: SecurityEventDto) => (
                         <div className="flex gap-2">
                             {event.ipAddress && !event.isBlocked && (
                                 <button
                                     onClick={() => handleBlockIP(event.ipAddress, `Blocked due to ${event.eventType}`)}
-                                    className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 transition-colors text-sm"
+                                    className="px-3 py-1 text-sm text-white transition-colors bg-red-600 rounded hover:bg-red-700"
                                 >
                                     حظر IP
                                 </button>
@@ -275,44 +353,43 @@ const SecurityEvents: React.FC = () => {
                 isOpen={showDashboardModal}
                 onClose={() => setShowDashboardModal(false)}
                 title="لوحة تحكم الأمان"
-                size="large"
+                maxWidth="4xl"
             >
                 {dashboard && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-white">
-                        <div className="bg-red-600 p-4 rounded-lg">
-                            <h3 className="text-lg font-bold">الأحداث الحرجة</h3>
-                            <p className="text-2xl">{dashboard.criticalEvents}</p>
+                    <div className="grid grid-cols-1 gap-4 text-white md:grid-cols-2 lg:grid-cols-4">
+                        <div className="p-4 bg-red-600 rounded-lg">
+                            <h3 className="text-lg font-bold">الأحداث الحرجة اليوم</h3>
+                            <p className="text-2xl">{dashboard.criticalEventsToday}</p>
                         </div>
-                        <div className="bg-orange-600 p-4 rounded-lg">
-                            <h3 className="text-lg font-bold">إجمالي الأحداث</h3>
-                            <p className="text-2xl">{dashboard.totalEvents}</p>
+                        <div className="p-4 bg-orange-600 rounded-lg">
+                            <h3 className="text-lg font-bold">إجمالي الأحداث اليوم</h3>
+                            <p className="text-2xl">{dashboard.totalEventsToday}</p>
                         </div>
-                        <div className="bg-yellow-600 p-4 rounded-lg">
+                        <div className="p-4 bg-yellow-600 rounded-lg">
                             <h3 className="text-lg font-bold">العناوين المحظورة</h3>
-                            <p className="text-2xl">{dashboard.blockedIPs}</p>
+                            <p className="text-2xl">{dashboard.activeBlockedIPs}</p>
                         </div>
-                        <div className="bg-green-600 p-4 rounded-lg">
-                            <h3 className="text-lg font-bold">التنبيهات النشطة</h3>
-                            <p className="text-2xl">{dashboard.activeAlerts}</p>
+                        <div className="p-4 bg-green-600 rounded-lg">
+                            <h3 className="text-lg font-bold">تحذيرات اليوم</h3>
+                            <p className="text-2xl">{dashboard.warningEventsToday}</p>
                         </div>
 
-                        <div className="col-span-full mt-6">
-                            <h3 className="text-xl font-bold mb-4">أحدث الأحداث</h3>
+                        <div className="mt-6 col-span-full">
+                            <h3 className="mb-4 text-xl font-bold">أحدث الأحداث</h3>
                             <div className="space-y-2">
                                 {dashboard.recentEvents?.slice(0, 10).map((event: any) => (
-                                    <div key={event.id} className="bg-gray-700 p-3 rounded">
+                                    <div key={event.eventId} className="p-3 bg-gray-700 rounded">
                                         <div className="flex justify-between">
                                             <span>{event.description}</span>
-                                            <span className={`px-2 py-1 rounded text-xs ${
-                                                event.severity === 'Critical' ? 'bg-red-600' :
+                                            <span className={`px-2 py-1 rounded text-xs ${event.severity === 'Critical' ? 'bg-red-600' :
                                                 event.severity === 'Warning' ? 'bg-yellow-600' :
-                                                'bg-blue-600'
-                                            }`}>
+                                                    'bg-blue-600'
+                                                }`}>
                                                 {event.severity}
                                             </span>
                                         </div>
-                                        <div className="text-sm text-gray-300 mt-1">
-                                            {event.user} - {new Date(event.eventTime).toLocaleString('ar-SA')}
+                                        <div className="mt-1 text-sm text-gray-300">
+                                            {event.userName || event.userId} - {new Date(event.eventTime).toLocaleString('ar-SA')}
                                         </div>
                                     </div>
                                 ))}

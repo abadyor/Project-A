@@ -11,8 +11,7 @@ namespace AnasSert.Accounting.Application.Services
 {
     public interface IBankService : IGenericService<BankAccount, BankAccountDto, CreateBankAccountDto, UpdateBankAccountDto>
     {
-        Task<BankAccountDto> CreateAsync(CreateBankAccountDto createDto, string createdBy);
-        Task UpdateAsync(int id, UpdateBankAccountDto updateDto, string modifiedBy);
+
         Task DepositAsync(int id, BankTransactionDto transactionDto, string depositedBy);
         Task WithdrawAsync(int id, BankTransactionDto transactionDto, string withdrawnBy);
         Task TransferAsync(int fromAccountId, int toAccountId, BankTransactionDto transactionDto, string transferredBy);
@@ -34,7 +33,7 @@ namespace AnasSert.Accounting.Application.Services
         Task DeleteStatementAsync(int statementId);
     }
 
-    public class BankService : IBankService
+    public class BankService : IBankService, IGenericService<BankReconciliation, BankReconciliationDto, CreateBankReconciliationDto, UpdateBankReconciliationDto>
     {
         private readonly IAsyncRepository<BankAccount> _repository;
         private readonly IAsyncRepository<BankStatement> _statementRepository;
@@ -42,6 +41,9 @@ namespace AnasSert.Accounting.Application.Services
         private readonly IAsyncRepository<EntryDetail> _entryDetailRepository;
         private readonly IGeneralJournalService _journalService;
         private readonly IUnitOfWork _unitOfWork;
+        
+        // Added for generic service
+        private readonly IAsyncRepository<BankReconciliation> _reconciliationRepository;
 
         public BankService(
             IAsyncRepository<BankAccount> repository,
@@ -49,7 +51,8 @@ namespace AnasSert.Accounting.Application.Services
             IAsyncRepository<GeneralJournal> journalRepository,
             IAsyncRepository<EntryDetail> entryDetailRepository,
             IGeneralJournalService journalService,
-            IUnitOfWork unitOfWork)
+            IUnitOfWork unitOfWork,
+            IAsyncRepository<BankReconciliation> reconciliationRepository)
         {
             _repository = repository;
             _statementRepository = statementRepository;
@@ -57,8 +60,10 @@ namespace AnasSert.Accounting.Application.Services
             _entryDetailRepository = entryDetailRepository;
             _journalService = journalService;
             _unitOfWork = unitOfWork;
+            _reconciliationRepository = reconciliationRepository;
         }
 
+        #region IBankService Implementation (BankAccount)
         public async Task<IReadOnlyList<BankAccountDto>> GetAllAsync()
         {
             var entities = await _repository.ListAllAsync();
@@ -147,7 +152,9 @@ namespace AnasSert.Accounting.Application.Services
                 await _repository.DeleteAsync(entity);
             }
         }
+        #endregion
 
+        #region Bank Operations
         public async Task DepositAsync(int id, BankTransactionDto transactionDto, string depositedBy)
         {
             var account = await _repository.GetByIdAsync(id);
@@ -377,5 +384,80 @@ namespace AnasSert.Accounting.Application.Services
 
             await _statementRepository.DeleteAsync(statement);
         }
+        #endregion
+
+        #region IGenericService<BankReconciliation> Implementation
+        async Task<IReadOnlyList<BankReconciliationDto>> IGenericService<BankReconciliation, BankReconciliationDto, CreateBankReconciliationDto, UpdateBankReconciliationDto>.GetAllAsync()
+        {
+            var entities = await _reconciliationRepository.ListAllAsync();
+            return entities.Select(e => new BankReconciliationDto
+            {
+                Id = e.Id,
+                BankAccountId = e.BankAccountId,
+                StatementDate = e.StatementDate,
+                StatementBalance = e.StatementBalance,
+                BookBalance = e.BookBalance,
+                Difference = e.Difference,
+                Status = e.Status,
+                ReconciledDate = e.ReconciledDate,
+                Notes = e.Notes,
+                IsBalanced = e.IsBalanced,
+                AbsoluteDifference = Math.Abs(e.Difference)
+            }).ToList();
+        }
+
+        async Task<BankReconciliationDto?> IGenericService<BankReconciliation, BankReconciliationDto, CreateBankReconciliationDto, UpdateBankReconciliationDto>.GetByIdAsync(int id)
+        {
+            var e = await _reconciliationRepository.GetByIdAsync(id);
+            if (e == null) return null;
+            return new BankReconciliationDto
+            {
+                Id = e.Id,
+                BankAccountId = e.BankAccountId,
+                StatementDate = e.StatementDate,
+                StatementBalance = e.StatementBalance,
+                BookBalance = e.BookBalance,
+                Difference = e.Difference,
+                Status = e.Status,
+                ReconciledDate = e.ReconciledDate,
+                Notes = e.Notes,
+                IsBalanced = e.IsBalanced,
+                AbsoluteDifference = Math.Abs(e.Difference)
+            };
+        }
+
+        async Task<BankReconciliationDto> IGenericService<BankReconciliation, BankReconciliationDto, CreateBankReconciliationDto, UpdateBankReconciliationDto>.CreateAsync(CreateBankReconciliationDto dto, string createdBy)
+        {
+            var entity = new BankReconciliation
+            {
+                BankAccountId = dto.BankAccountId,
+                StatementDate = dto.StatementDate,
+                StatementBalance = dto.StatementBalance,
+                BookBalance = dto.BookBalance,
+                Notes = dto.Notes,
+                Status = ReconciliationStatus.Open
+            };
+            await _reconciliationRepository.AddAsync(entity);
+            return (await ((IGenericService<BankReconciliation, BankReconciliationDto, CreateBankReconciliationDto, UpdateBankReconciliationDto>)this).GetByIdAsync(entity.Id))!;
+        }
+
+        async Task IGenericService<BankReconciliation, BankReconciliationDto, CreateBankReconciliationDto, UpdateBankReconciliationDto>.UpdateAsync(int id, UpdateBankReconciliationDto dto, string modifiedBy)
+        {
+            var e = await _reconciliationRepository.GetByIdAsync(id);
+            if (e != null)
+            {
+                if (dto.Status.HasValue) e.Status = dto.Status.Value;
+                if (dto.ReconciledDate.HasValue) e.ReconciledDate = dto.ReconciledDate.Value;
+                if (dto.Notes != null) e.Notes = dto.Notes;
+                await _reconciliationRepository.UpdateAsync(e);
+            }
+        }
+
+        async Task IGenericService<BankReconciliation, BankReconciliationDto, CreateBankReconciliationDto, UpdateBankReconciliationDto>.DeleteAsync(int id)
+        {
+            var e = await _reconciliationRepository.GetByIdAsync(id);
+            if (e != null) await _reconciliationRepository.DeleteAsync(e);
+        }
+        #endregion
     }
 }

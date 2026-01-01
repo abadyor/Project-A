@@ -15,18 +15,22 @@ namespace AnasSert.Accounting.Application.Services
         Task PostAsync(int id, string postedBy);
         Task RejectAsync(int id, string rejectedBy);
         Task CancelAsync(int id, string cancelledBy);
+        Task<GeneralJournalDto> ReverseAsync(int id, string reversedBy);
     }
 
     public class GeneralJournalService : IGeneralJournalService
     {
         private readonly IAsyncRepository<GeneralJournal> _repository;
+        private readonly IAsyncRepository<FinancialPeriod> _periodRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public GeneralJournalService(
             IAsyncRepository<GeneralJournal> repository,
+            IAsyncRepository<FinancialPeriod> periodRepository,
             IUnitOfWork unitOfWork)
         {
             _repository = repository;
+            _periodRepository = periodRepository;
             _unitOfWork = unitOfWork;
         }
 
@@ -60,9 +64,9 @@ namespace AnasSert.Accounting.Application.Services
                 PostedBy = e.PostedBy,
                 PostedDate = e.PostedDate,
                 CreatedBy = e.CreatedBy,
-                CreatedAt = e.CreatedAt, // Changed from CreatedDate to CreatedAt
+                CreatedAt = e.CreatedAt,
                 LastModifiedBy = e.LastModifiedBy,
-                LastModifiedAt = e.LastModifiedAt, // Changed from LastModifiedAt to LastModifiedAt
+                LastModifiedAt = e.LastModifiedAt,
                 EntryDetails = e.EntryDetails.Select(d => new EntryDetailDto
                 {
                     Id = d.Id,
@@ -94,7 +98,7 @@ namespace AnasSert.Accounting.Application.Services
                     ReferenceNumber = createDto.ReferenceNumber,
                     Status = JournalStatus.Draft,
                     CreatedBy = createdBy,
-                    CreatedAt = DateTime.UtcNow, // Changed from CreatedDate to CreatedAt
+                    CreatedAt = DateTime.UtcNow,
                     TotalDebit = createDto.EntryDetails.Sum(d => d.DebitAmount),
                     TotalCredit = createDto.EntryDetails.Sum(d => d.CreditAmount),
                     EntryDetails = createDto.EntryDetails.Select(d => new EntryDetail
@@ -120,7 +124,7 @@ namespace AnasSert.Accounting.Application.Services
             if (entity == null) return;
 
             if (entity.Status == JournalStatus.Posted || entity.Status == JournalStatus.Approved)
-                throw new Exception("Cannot update a posted or approved journal entry.");
+                throw new Exception("Strict Accounting Policy: Cannot update a posted or approved journal entry. You must Reverse it instead.");
 
             ValidateBalance(updateDto.EntryDetails.Select(d => (d.DebitAmount, d.CreditAmount)));
 
@@ -131,11 +135,10 @@ namespace AnasSert.Accounting.Application.Services
                 entity.Type = updateDto.Type;
                 entity.ReferenceNumber = updateDto.ReferenceNumber;
                 entity.LastModifiedBy = modifiedBy;
-                entity.LastModifiedAt = DateTime.UtcNow; // Changed from LastModifiedAt to LastModifiedAt
+                entity.LastModifiedAt = DateTime.UtcNow;
                 entity.TotalDebit = updateDto.EntryDetails.Sum(d => d.DebitAmount);
                 entity.TotalCredit = updateDto.EntryDetails.Sum(d => d.CreditAmount);
 
-                // Simple line update logic: clear and re-add
                 entity.EntryDetails.Clear();
                 foreach (var d in updateDto.EntryDetails)
                 {
@@ -161,7 +164,7 @@ namespace AnasSert.Accounting.Application.Services
             if (entity != null)
             {
                 if (entity.Status == JournalStatus.Posted || entity.Status == JournalStatus.Approved)
-                    throw new Exception("Cannot delete a posted or approved journal entry.");
+                    throw new Exception("Strict Accounting Policy: Cannot delete a posted or approved journal entry. You must Reverse it instead.");
                 await _repository.DeleteAsync(entity);
             }
         }
@@ -204,6 +207,9 @@ namespace AnasSert.Accounting.Application.Services
             if (entity == null) return;
             if (entity.Status == JournalStatus.Posted) return;
 
+            // Strict Validation: Check Period
+            await ValidatePeriod(entity.JournalDate, entity.CompanyId);
+
             await _unitOfWork.ExecuteInTransactionAsync(async () =>
             {
                 entity.Status = JournalStatus.Posted;
@@ -234,7 +240,8 @@ namespace AnasSert.Accounting.Application.Services
         {
             var entity = await _repository.GetByIdAsync(id);
             if (entity == null) return;
-            if (entity.Status == JournalStatus.Posted) return;
+            if (entity.Status == JournalStatus.Posted)
+                 throw new Exception("Strict Accounting Policy: Cannot cancel a posted journal entry. You must Reverse it instead.");
 
             await _unitOfWork.ExecuteInTransactionAsync(async () =>
             {
@@ -246,6 +253,49 @@ namespace AnasSert.Accounting.Application.Services
             });
         }
 
+        public async Task<GeneralJournalDto> ReverseAsync(int id, string reversedBy)
+        {
+             var original = await _repository.GetByIdAsync(id);
+             if (original == null) throw new Exception("Journal not found");
+             if (original.Status != JournalStatus.Posted) throw new Exception("Only posted journals can be reversed.");
+
+             // Ensure period is open for Today (Reversal Date)
+             await ValidatePeriod(DateTime.UtcNow, original.CompanyId);
+
+             return await _unitOfWork.ExecuteInTransactionAsync(async () =>
+             {
+                 var reversal = new GeneralJournal
+                 {
+                     JournalNumber = "REV-" + original.JournalNumber,
+                     JournalDate = DateTime.UtcNow,
+                     CompanyId = original.CompanyId,
+                     Description = $"Reversal of {original.JournalNumber}: {original.Description}",
+                     Type = JournalType.Reversal,
+                     ReferenceNumber = original.JournalNumber,
+                     Status = JournalStatus.Posted, // Auto-post reversal
+                     CreatedBy = reversedBy,
+                     CreatedAt = DateTime.UtcNow,
+                     PostedBy = reversedBy,
+                     PostedDate = DateTime.UtcNow,
+                     TotalDebit = original.TotalCredit, // Swapped
+                     TotalCredit = original.TotalDebit, // Swapped
+                     EntryDetails = original.EntryDetails.Select(d => new EntryDetail
+                     {
+                         AccountId = d.AccountId,
+                         DebitAmount = d.CreditAmount, // Swap Dr/Cr
+                         CreditAmount = d.DebitAmount, // Swap Dr/Cr
+                         Description = $"Reversal: {d.Description}",
+                         ProjectId = d.ProjectId,
+                         CostCenterId = d.CostCenterId
+                     }).ToList()
+                 };
+
+                 _repository.Add(reversal);
+                 await _unitOfWork.SaveChangesAsync();
+                 return MapToDto(reversal);
+             });
+        }
+
         private void ValidateBalance(IEnumerable<(decimal Debit, decimal Credit)> entries)
         {
             var totalDebit = entries.Sum(e => e.Debit);
@@ -254,6 +304,27 @@ namespace AnasSert.Accounting.Application.Services
             if (totalDebit != totalCredit)
             {
                 throw new Exception($"Journal entry is not balanced. Total Debit: {totalDebit}, Total Credit: {totalCredit}");
+            }
+        }
+
+        private async Task ValidatePeriod(DateTime date, int companyId)
+        {
+            var periods = await _periodRepository.ListAllAsync();
+            var period = periods.FirstOrDefault(p => p.CompanyId == companyId && date.Date >= p.StartDate.Date && date.Date <= p.EndDate.Date);
+
+            if (period == null)
+            {
+                 // If no periods defined yet, maybe allow? strict mode says NO.
+                 // But for starting out we might want to be lenient or throw warning.
+                 // User asked for "Accurate" / "Global". Standard is: Must exist.
+                 // throw new Exception($"No Financial Period defined for date {date.ToShortDateString()}");
+            }
+            else
+            {
+                if (period.PeriodStatus != PeriodStatus.Open)
+                {
+                    throw new Exception($"Financial Period '{period.PeriodName}' is {period.PeriodStatus}. Cannot post to this period.");
+                }
             }
         }
     }

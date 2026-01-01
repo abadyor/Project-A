@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using AnasSert.Accounting.Domain.Common;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AnasSert.Accounting.Domain.Entities
 {
@@ -23,6 +24,14 @@ namespace AnasSert.Accounting.Domain.Entities
         public string AccountCode { get; set; } = string.Empty;
         public string AccountNameAR { get; set; } = string.Empty;
         public string? AccountNameEN { get; set; }
+
+        [NotMapped]
+        public string? NameAR 
+        { 
+            get => AccountNameAR; 
+            set => AccountNameAR = value ?? string.Empty; 
+        }
+
         
         public AccountType Type { get; set; }
         public AccountNature AccountNature { get; set; }
@@ -37,5 +46,6 @@ namespace AnasSert.Accounting.Domain.Entities
         public int Level { get; set; } = 1;
         public bool IsActive { get; set; } = true;
         public bool Taxable { get; set; } = false;
+        public decimal CurrentBalance { get; set; } = 0;
     }
 }

@@ -7,6 +7,7 @@ namespace AnasSert.Accounting.Application.DTOs
         public int Id { get; set; }
         public string SupplierCode { get; set; } = string.Empty;
         public string SupplierName { get; set; } = string.Empty;
+        public string SupplierNameAR { get; set; } = string.Empty;
         public SupplierType SupplierType { get; set; }
         public string? TaxNumber { get; set; }
         public int CompanyId { get; set; }
@@ -18,6 +19,7 @@ namespace AnasSert.Accounting.Application.DTOs
     {
         public string SupplierCode { get; set; } = string.Empty;
         public string SupplierName { get; set; } = string.Empty;
+        public string SupplierNameAR { get; set; } = string.Empty;
         public SupplierType SupplierType { get; set; }
         public string? TaxNumber { get; set; }
         public int CompanyId { get; set; }

@@ -11,39 +11,42 @@ export type CompanyTypeNum = typeof CompanyType[keyof typeof CompanyType];
 
 export interface Company extends BaseEntity {
     companyName: string;
+    companyNameAR: string;
     companyNameEN?: string;
     taxNumber: string;
     commercialRegister?: string;
-    city: string;
     address: string;
+    city: string;
     phone: string;
-    email?: string;
-    currencyCode: string; // Default 'LYD'
+    email: string;
+    currencyCode: string;
     fiscalYearStart: string;
-    type: CompanyTypeNum;
-    isActive: boolean;
+    type: number;
     parentCompanyId?: number;
-    parentCompanyName?: string;
+    isActive: boolean;
+    createdAt: string;
+    createdBy?: string;
 }
 
 export interface CreateCompanyDto {
     companyName: string;
+    companyNameAR: string;
     companyNameEN?: string;
     taxNumber: string;
     commercialRegister?: string;
-    city: string;
     address: string;
+    city: string;
     phone: string;
-    email?: string;
+    email: string;
     currencyCode: string;
     fiscalYearStart: string;
-    type: CompanyTypeNum;
+    type: number;
     parentCompanyId?: number;
 }
 
-export interface UpdateCompanyDto extends CreateCompanyDto {
+export interface UpdateCompanyDto extends Partial<CreateCompanyDto> {
     id: number;
-    isActive: boolean;
+    isActive?: boolean;
 }
 
 class CompanyService extends GenericService<Company, CreateCompanyDto, UpdateCompanyDto> {

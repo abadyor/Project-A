@@ -1,25 +1,26 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { accountService } from '../services/masterDataService';
+import { chartOfAccountsService } from '../services/chart-of-accounts-api';
 import companyService from '../services/companyService';
 import { Plus, Edit2, Trash2, ChevronLeft, Scale } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 import { DataGrid } from '../components/DataGrid';
 import { Modal } from '../components/Modal';
 import { EntityForm, type FieldConfig } from '../components/EntityForm';
+import { PermissionGuard } from '../components/PermissionGuard';
 
 const ChartOfAccounts = () => {
     const queryClient = useQueryClient();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<any>(null);
 
-    const { data: accounts, isLoading } = useQuery({ queryKey: ['accounts'], queryFn: accountService.getAll });
+    const { data: accounts, isLoading } = useQuery({ queryKey: ['accounts'], queryFn: chartOfAccountsService.getAll });
     const { data: companies } = useQuery({ queryKey: ['companies'], queryFn: companyService.getAll });
 
     const mutation = useMutation({
         mutationFn: (data: any) => (editingItem
-            ? accountService.update(editingItem.id, data)
-            : accountService.create(data)) as any,
+            ? chartOfAccountsService.update(editingItem.id, data)
+            : chartOfAccountsService.create(data)) as any,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['accounts'] });
             setIsModalOpen(false);
@@ -72,21 +73,31 @@ const ChartOfAccounts = () => {
     const sortedAccounts = accounts?.sort((a, b) => a.accountCode.localeCompare(b.accountCode));
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-8 duration-700 animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <div>
                     <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">دليل الحسابات</h1>
-                    <p className="text-gray-500 mt-1">تنظيم وهيكلة الشجرة المحاسبية للنظام.</p>
+                    <p className="mt-1 text-gray-500">تنظيم وهيكلة الشجرة المحاسبية للنظام.</p>
                 </div>
-                <button
-                    onClick={() => { setEditingItem(null); setIsModalOpen(true); }}
-                    className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-2xl font-bold premium-shadow hover:scale-[1.02] active:scale-[0.98] transition-all"
+                <PermissionGuard
+                    module="ChartOfAccounts"
+                    permissionType="Create"
+                    fallback={
+                        <div className="px-4 py-2 text-sm text-gray-500 bg-gray-100 rounded-lg">
+                            ليس لديك صلاحية إضافة حسابات
+                        </div>
+                    }
                 >
-                    <Plus size={20} /> إضافة حساب
-                </button>
+                    <button
+                        onClick={() => { setEditingItem(null); setIsModalOpen(true); }}
+                        className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-2xl font-bold premium-shadow hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    >
+                        <Plus size={20} /> إضافة حساب
+                    </button>
+                </PermissionGuard>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <GlassCard className="lg:col-span-2" title="شجرة الحسابات">
                     <DataGrid
                         isLoading={isLoading}
@@ -124,33 +135,39 @@ const ChartOfAccounts = () => {
                         ]}
                         actions={(item) => (
                             <div className="flex items-center gap-2">
-                                <button
-                                    onClick={(e) => { e.stopPropagation(); setEditingItem(item); setIsModalOpen(true); }}
-                                    className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors"
-                                >
-                                    <Edit2 size={16} />
-                                </button>
-                                <button
-                                    onClick={(e) => { e.stopPropagation(); if (confirm('حذف؟')) accountService.delete(item.id).then(() => queryClient.invalidateQueries({ queryKey: ['accounts'] })); }}
-                                    className="p-2 hover:bg-red-50 text-red-600 rounded-lg transition-colors"
-                                >
-                                    <Trash2 size={16} />
-                                </button>
+                                <PermissionGuard module="ChartOfAccounts" permissionType="Update">
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); setEditingItem(item); setIsModalOpen(true); }}
+                                        className="p-2 text-blue-600 transition-colors rounded-lg hover:bg-blue-50"
+                                        title="تعديل"
+                                    >
+                                        <Edit2 size={16} />
+                                    </button>
+                                </PermissionGuard>
+                                <PermissionGuard module="ChartOfAccounts" permissionType="Delete">
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); if (confirm('حذف؟')) chartOfAccountsService.delete(item.id).then(() => queryClient.invalidateQueries({ queryKey: ['accounts'] })); }}
+                                        className="p-2 text-red-600 transition-colors rounded-lg hover:bg-red-50"
+                                        title="حذف"
+                                    >
+                                        <Trash2 size={16} />
+                                    </button>
+                                </PermissionGuard>
                             </div>
                         )}
                     />
                 </GlassCard>
 
                 <div className="space-y-6">
-                    <GlassCard title="إحصائيات الملف" className="bg-blue-600 text-white border-none shadow-blue-200">
+                    <GlassCard title="إحصائيات الملف" className="text-white bg-blue-600 border-none shadow-blue-200">
                         <div className="flex items-center justify-between mb-4">
                             <Scale size={32} className="opacity-50" />
                             <div className="text-right">
-                                <p className="text-blue-100 text-xs font-bold uppercase tracking-widest">إجمالي الحسابات</p>
+                                <p className="text-xs font-bold tracking-widest text-blue-100 uppercase">إجمالي الحسابات</p>
                                 <p className="text-4xl font-black">{accounts?.length || 0}</p>
                             </div>
                         </div>
-                        <div className="space-y-3 pt-4 border-t border-blue-500/30 text-sm">
+                        <div className="pt-4 space-y-3 text-sm border-t border-blue-500/30">
                             <div className="flex justify-between">
                                 <span className="text-blue-100">حسابات رئيسية</span>
                                 <span className="font-bold">{accounts?.filter(a => a.level < 4).length || 0}</span>
@@ -164,13 +181,13 @@ const ChartOfAccounts = () => {
 
                     <GlassCard title="روابط سريعة">
                         <div className="space-y-2">
-                            <button className="w-full p-3 text-right text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-xl transition-colors flex items-center justify-between group">
+                            <button className="flex items-center justify-between w-full p-3 text-sm font-medium text-right text-gray-600 transition-colors hover:bg-gray-50 rounded-xl group">
                                 طباعة الدليل كامل
-                                <ChevronLeft size={16} className="text-gray-300 group-hover:text-blue-600 transition-colors" />
+                                <ChevronLeft size={16} className="text-gray-300 transition-colors group-hover:text-blue-600" />
                             </button>
-                            <button className="w-full p-3 text-right text-sm font-medium text-gray-600 hover:bg-gray-50 rounded-xl transition-colors flex items-center justify-between group">
+                            <button className="flex items-center justify-between w-full p-3 text-sm font-medium text-right text-gray-600 transition-colors hover:bg-gray-50 rounded-xl group">
                                 تصدير إلى Excel
-                                <ChevronLeft size={16} className="text-gray-300 group-hover:text-blue-600 transition-colors" />
+                                <ChevronLeft size={16} className="text-gray-300 transition-colors group-hover:text-blue-600" />
                             </button>
                         </div>
                     </GlassCard>
@@ -187,7 +204,7 @@ const ChartOfAccounts = () => {
                     fields={fields}
                     initialData={editingItem ? editingItem : { type: 0, accountNature: 0, companyId: 0, taxable: false }}
                     onSubmit={(data) => {
-                        const { company, parentAccount, subAccounts, entryDetails, ...rest } = data;
+                        const { ...rest } = data;
                         const sanitizedData = {
                             ...rest,
                             parentAccountId: data.parentAccountId && data.parentAccountId !== '' ? Number(data.parentAccountId) : null,

@@ -11,6 +11,11 @@ namespace AnasSert.Accounting.Application.Interfaces
     public interface IUnitOfWork : IDisposable
     {
         /// <summary>
+        /// Gets repository for specified entity type
+        /// </summary>
+        IRepository<T> Repository<T>() where T : class;
+
+        /// <summary>
         /// Saves all changes made in this unit of work to the database within a transaction
         /// </summary>
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

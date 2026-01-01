@@ -7,6 +7,7 @@ namespace AnasSert.Accounting.Application.DTOs
     {
         public int Id { get; set; }
         public string CompanyName { get; set; } = string.Empty;
+        public string CompanyNameAR { get; set; } = string.Empty;
         public string? CompanyNameEN { get; set; }
         public string TaxNumber { get; set; } = string.Empty;
         public string? CommercialRegister { get; set; }
@@ -24,6 +25,7 @@ namespace AnasSert.Accounting.Application.DTOs
     public class CreateCompanyDto
     {
         public string CompanyName { get; set; } = string.Empty;
+        public string CompanyNameAR { get; set; } = string.Empty;
         public string? CompanyNameEN { get; set; }
         public string TaxNumber { get; set; } = string.Empty;
         public string? CommercialRegister { get; set; }

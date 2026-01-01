@@ -8,7 +8,7 @@ using System.Security.Claims;
 namespace AnasSert.Accounting.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/HR/leave-requests")]
     [Authorize]
     public class LeaveRequestsController : BaseController<LeaveRequest, LeaveRequestDto, CreateLeaveRequestDto, UpdateLeaveRequestDto>
     {

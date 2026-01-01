@@ -24,6 +24,7 @@ namespace AnasSert.Accounting.Domain.Entities
     {
         public string AccountNumber { get; set; } = string.Empty;
         public string BankName { get; set; } = string.Empty;
+        public string BankNameAR { get; set; } = string.Empty;
         public string? BranchName { get; set; }
         public BankAccountType AccountType { get; set; }
         public string CurrencyCode { get; set; } = "LYD";
